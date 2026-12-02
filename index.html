@@ -69,6 +69,16 @@
         .author-tag { text-align: center; color: #BEBEBE; font-size: 13px; margin-bottom: 35px; display: block; }
 
         label { font-weight: 600; color: #7B7B7B; display: block; margin-top: 22px; font-size: 14px; }
+        .form-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 16px;
+            align-items: end;
+        }
+        .form-group { min-width: 0; }
+        @media (max-width: 400px) {
+            .form-row { grid-template-columns: 1fr; gap: 0; }
+        }
         select, input { 
             width: 100%; padding: 14px; margin-top: 10px; border: 2px solid #fcf2d1; 
             border-radius: 15px; background-color: #fffdf5; font-size: 15px; outline: none;
@@ -136,43 +146,61 @@
     <h2 data-i18n="title">Dog Profile</h2>
     <span class="author-tag">Made by Poppy H.</span>
 
-    <label data-i18n="label-breed">🐾 Dog Breed</label>
-    <select id="breed" onchange="generateAdvice()">
-        <option value="" data-i18n="opt-breed">Select Breed...</option>
-    </select>
+    <div class="form-row">
+        <div class="form-group">
+            <label data-i18n="label-breed">🐾 Dog Breed</label>
+            <select id="breed" onchange="generateAdvice()">
+                <option value="" data-i18n="opt-breed">Select Breed...</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label data-i18n="label-age">🎂 Dog Age</label>
+            <select id="age" onchange="generateAdvice()">
+                <option value="" data-i18n="opt-age">Select Age...</option>
+                <option value="1" data-i18n="age-1">0-1 year (Baby)</option>
+                <option value="2" data-i18n="age-2">2 years (Young adult)</option>
+                <option value="4" data-i18n="age-4">3-5 years (Prime)</option>
+                <option value="10" data-i18n="age-10">7-10 years (Senior)</option>
+                <option value="15" data-i18n="age-15">10+ years (Elderly baby)</option>
+            </select>
+        </div>
+    </div>
 
-    <label data-i18n="label-age">🎂 Dog Age</label>
-    <select id="age" onchange="generateAdvice()">
-        <option value="" data-i18n="opt-age">Select Age...</option>
-        <option value="1" data-i18n="age-1">0-1 year (Baby)</option>
-        <option value="2" data-i18n="age-2">2 years (Young adult)</option>
-        <option value="4" data-i18n="age-4">3-5 years (Prime)</option>
-        <option value="10" data-i18n="age-10">7-10 years (Senior)</option>
-        <option value="15" data-i18n="age-15">10+ years (Elderly baby)</option>
-    </select>
+    <div class="form-row">
+        <div class="form-group">
+            <label data-i18n="label-size">🔢 Body Size</label>
+            <select id="bodySize" onchange="generateAdvice()">
+                <option value="" data-i18n="opt-size">Select Size...</option>
+                <option value="mini" data-i18n="size-mini">Mini (<4kg)</option>
+                <option value="small" data-i18n="size-s">Small (<10kg)</option>
+                <option value="medium" data-i18n="size-m">Medium (11-25kg)</option>
+                <option value="large" data-i18n="size-l">Large (26-45kg)</option>
+                <option value="giant" data-i18n="size-giant">Giant (>45kg)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label data-i18n="label-activity">🐕‍🦺 Activity</label>
+            <select id="activity" onchange="generateAdvice()">
+                <option value="" data-i18n="opt-activity">Select Level...</option>
+                <option value="old" data-i18n="act-old">Too old to walk</option>
+                <option value="lazy" data-i18n="act-lazy">Lazy piggy (< 10min/day)</option>
+                <option value="good" data-i18n="act-good">Good puppy (30-90min/day)</option>
+                <option value="hyper" data-i18n="act-hyper">Hyperactive (2hr+/day)</option>
+                <option value="boss" data-i18n="act-boss">Boss level (Unlimited energy)</option>
+            </select>
+        </div>
+    </div>
 
-    <label data-i18n="label-size">🔢 Body Size</label>
-    <select id="bodySize" onchange="generateAdvice()">
-        <option value="" data-i18n="opt-size">Select Size...</option>
-        <option value="mini" data-i18n="size-mini">Mini (<4kg)</option>
-        <option value="small" data-i18n="size-s">Small (<10kg)</option>
-        <option value="medium" data-i18n="size-m">Medium (11-25kg)</option>
-        <option value="large" data-i18n="size-l">Large (26-45kg)</option>
-        <option value="giant" data-i18n="size-giant">Giant (>45kg)</option>
-    </select>
-
-    <label data-i18n="label-activity">🐕‍🦺 Activity</label>
-    <select id="activity" onchange="generateAdvice()">
-        <option value="" data-i18n="opt-activity">Select Level...</option>
-        <option value="old" data-i18n="act-old">Too old to walk</option>
-        <option value="lazy" data-i18n="act-lazy">Lazy piggy (< 10min/day)</option>
-        <option value="good" data-i18n="act-good">Good puppy (30-90min/day)</option>
-        <option value="hyper" data-i18n="act-hyper">Hyperactive (2hr+/day)</option>
-        <option value="boss" data-i18n="act-boss">Boss level (Unlimited energy)</option>
-    </select>
-
-    <label data-i18n="label-weight">🦴 Current Weight (kg)</label>
-    <input type="number" id="weight" placeholder="Enter weight" oninput="generateAdvice()">
+    <div class="form-row">
+        <div class="form-group">
+            <label data-i18n="label-weight">🦴 Current Weight (kg)</label>
+            <input type="number" id="weight" placeholder="Enter weight" oninput="generateAdvice()">
+        </div>
+        <div class="form-group">
+            <label data-i18n="label-notes">📝 Additional Notes</label>
+            <input type="text" id="notes" placeholder="Enter notes">
+        </div>
+    </div>
 
     <div id="result-box"></div>
 
@@ -207,6 +235,7 @@ const i18n = {
         "act-old": "Too old to walk", "act-lazy": "Lazy piggy (< 10min/day)", 
         "act-good": "Good puppy (30-90min/day)", "act-hyper": "Hyperactive (2hr+/day)",
         "act-boss": "Boss level (Unlimited energy)", "label-weight": "🦴 Current Weight (kg)",
+        "label-notes": "📝 Additional Notes",
         "game-title": "✨ Doggy Mood Quiz", "game-desc": "Pick a number (0-100) to see how your dog feels!",
         "game-btn": "Check Mood", "quick-advice": "⭐️ A small suggestion",
         "error-num": "Please enter 0-100!", "logo-bubble": "Woof! ❤️", "logo-done": "Awesome! ✨", 
@@ -223,6 +252,7 @@ const i18n = {
         "act-old": "年紀太大了，走不動了", "act-lazy": "懶惰的小豬 (< 10min/day)", 
         "act-good": "正常乖寶寶 (30-90min/day)", "act-hyper": "過動兒 (2HR以上)",
         "act-boss": "大魔王等級 (用不完的體力)", "label-weight": "🦴 目前體重 (kg)",
+        "label-notes": "📝 其他備註",
         "game-title": "✨ Doggy Mood Quiz", "game-desc": "輸入 0-100 的數字，看看狗狗今天的心情！",
         "game-btn": "查看心情", "quick-advice": "⭐️ 小小建議",
         "error-num": "請輸入 0-100 之間的數字！", "logo-bubble": "汪！我愛你 ❤️", "logo-done": "填得好棒！✨", 
