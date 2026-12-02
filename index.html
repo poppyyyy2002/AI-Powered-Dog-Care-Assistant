@@ -42,14 +42,31 @@
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
         .dog-logo-container { width: 180px; margin: 0 auto 15px auto; text-align: center; position: relative; }
+        .dog-logo { position: relative; z-index: 2; width: 180px; margin: 0 auto; transition: transform 0.2s ease-out; will-change: transform; }
         .dog-logo img { width: 180px; height: auto; display: block; transition: transform 0.3s ease; cursor: pointer; }
         .dog-logo img:hover { animation: shake 0.5s ease-in-out; }
+
+        .welcome-tag {
+            position: absolute; top: 42%; right: calc(100% + 10px);
+            transform: translateY(-50%);
+            font-size: 14px; font-weight: 700; color: #444;
+            white-space: nowrap; pointer-events: none; z-index: 6;
+            opacity: 1; transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .dog-logo:hover .welcome-tag,
+        .bubble.show ~ .welcome-tag {
+            opacity: 0;
+            transform: translateY(-50%) translateX(6px);
+        }
+        @media (max-width: 440px) {
+            .welcome-tag { font-size: 12px; right: calc(100% + 4px); }
+        }
 
         .bubble {
             position: absolute; top: -20px; right: -30px; background: #3ebc8e; color: white;
             padding: 8px 15px; border-radius: 20px; font-size: 12px; font-weight: 600;
             opacity: 0; transform: translateY(10px); transition: 0.3s; pointer-events: none;
-            white-space: nowrap;
+            white-space: nowrap; z-index: 6;
         }
         .dog-logo:hover .bubble, .bubble.show { opacity: 1; transform: translateY(0); }
 
@@ -58,8 +75,8 @@
             animation: floatUp 1s ease-out forwards; z-index: 100;
         }
         @keyframes floatUp {
-            0% { transform: translateY(0) scale(1); opacity: 1; }
-            100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--drift, 0px), -100px) scale(1.45); opacity: 0; }
         }
 
         @keyframes shake {
@@ -70,8 +87,8 @@
             100% { transform: rotate(0deg); }
         }
 
-        h2 { text-align: center; color: #3ebc8e; font-family: 'Fredoka', sans-serif; font-size: 42px; margin: 10px 0 5px 0; }
-        .author-tag { text-align: center; color: #BEBEBE; font-size: 13px; margin-bottom: 35px; display: block; }
+        h2 { text-align: center; color: #3ebc8e; font-family: 'Fredoka', sans-serif; font-size: 42px; margin: 10px 0 5px 0; position: relative; z-index: 1; }
+        .author-tag { text-align: center; color: #BEBEBE; font-size: 13px; margin-bottom: 35px; display: block; position: relative; z-index: 1; }
 
         label { font-weight: 600; color: #7B7B7B; display: block; margin-top: 22px; font-size: 14px; }
         .form-row {
@@ -168,6 +185,7 @@
     <div class="dog-logo-container">
         <div class="dog-logo" onclick="createHeart(event)">
             <div id="dog-bubble" class="bubble" data-i18n="logo-bubble">Woof! ❤️</div>
+            <div id="welcome-tag" class="welcome-tag">Welcome!!❤️</div>
             <img src="S__155754498-removebg-preview.png" alt="Dog Logo">
         </div>
     </div>
@@ -448,6 +466,37 @@ const moodDatabase = {
     zh: [ "今天我覺得我簡直是國王！👑", "那是開零食包裝的聲音嗎？🦴", "我現在只想黏在你身邊。❤️" ]
 };
 
+const dogQuotes = {
+    en: [
+        "Woof! ❤️",
+        "Any treats today? 🦴",
+        "Walkies soon? 🐾",
+        "You're my favorite human! ✨",
+        "Pat my head please! 🐶"
+    ],
+    zh: [
+        "汪！我愛你 ❤️",
+        "今天有零食嗎？🦴",
+        "等一下去散步好不好？🐾",
+        "你是我最喜歡的主人！✨",
+        "多摸摸我的頭嘛～🐶"
+    ]
+};
+
+let lastQuoteIndex = 0;
+let isFormCompleted = false;
+
+function rotateDogQuote() {
+    if (isFormCompleted) return;
+    const list = dogQuotes[currentLang];
+    let idx = Math.floor(Math.random() * list.length);
+    if (list.length > 1 && idx === lastQuoteIndex) {
+        idx = (idx + 1) % list.length;
+    }
+    lastQuoteIndex = idx;
+    document.getElementById('dog-bubble').innerText = list[idx];
+}
+
 function populateBreeds() {
     const breedSelect = document.getElementById('breed');
     const currentValue = breedSelect.value;
@@ -472,13 +521,19 @@ function changeLang(lang) {
 
 function createHeart(e) {
     const dogLogo = document.querySelector('.dog-logo');
+    const icons = ['❤️', '🦴', '✨', '🐾', '💛'];
     const heart = document.createElement('div');
-    heart.innerHTML = '❤️'; heart.classList.add('heart');
+    heart.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+    heart.classList.add('heart');
+    const drift = (Math.random() * 48 - 24).toFixed(0);
+    heart.style.setProperty('--drift', `${drift}px`);
     const rect = dogLogo.getBoundingClientRect();
     heart.style.left = (e.clientX - rect.left) + 'px';
     heart.style.top = (e.clientY - rect.top) + 'px';
     dogLogo.appendChild(heart);
     setTimeout(() => heart.remove(), 1000);
+
+    rotateDogQuote();
 }
 
 function calculateHumanAge(dogAge, size) {
@@ -498,11 +553,13 @@ function generateAdvice() {
     const bubble = document.getElementById('dog-bubble');
 
     if (!breed || isNaN(ageVal) || !bodySize || !activityVal || isNaN(weight)) {
+        isFormCompleted = false;
         resultBox.style.display = "none";
         bubble.classList.remove('show');
         return;
     }
 
+    isFormCompleted = true;
     bubble.innerText = i18n[currentLang]['logo-done'];
     bubble.classList.add('show');
     resultBox.style.display = "block";
@@ -545,6 +602,35 @@ function selectFeedback(el) {
     document.querySelectorAll('.draw-face').forEach(face => face.classList.remove('selected'));
     el.classList.add('selected');
 }
+
+const dogContainer = document.querySelector('.dog-logo-container');
+const dogLogoEl = document.querySelector('.dog-logo');
+const cardEl = document.querySelector('.card');
+
+dogLogoEl.addEventListener('mouseenter', rotateDogQuote);
+
+cardEl.addEventListener('mousemove', (e) => {
+    const rect = dogContainer.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    const dx = e.clientX - centerX;
+    const dy = e.clientY - centerY;
+    const dist = Math.hypot(dx, dy);
+    const maxRange = 180;
+
+    if (dist < maxRange) {
+        const strength = 1 - dist / maxRange;
+        const moveX = Math.max(-12, Math.min(12, dx * 0.22 * strength));
+        const moveY = Math.max(-10, Math.min(10, dy * 0.22 * strength));
+        dogLogoEl.style.transform = `translate(${moveX.toFixed(1)}px, ${moveY.toFixed(1)}px)`;
+    } else {
+        dogLogoEl.style.transform = 'translate(0px, 0px)';
+    }
+});
+
+cardEl.addEventListener('mouseleave', () => {
+    dogLogoEl.style.transform = 'translate(0px, 0px)';
+});
 
 window.onload = populateBreeds;
 </script>
