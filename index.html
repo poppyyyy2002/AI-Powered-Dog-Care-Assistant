@@ -10,13 +10,18 @@
     <style>
         body { 
             background-color: #faefba; 
-            /* 優化：腳印背景裝飾（確保不交疊） */
+            /* 優化：腳印背景裝飾（對稱雙腳印 + 微動態漫步效果） */
             background-image: 
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M30 40c2 0 4-2 4-4s-2-4-4-4-4 2-4 4 2 4 4 4zm20-5c2 0 4-2 4-4s-2-4-4-4-4 2-4 4 2 4 4 4zm-30 5c3 0 6-3 6-6s-3-6-6-6-6 3-6 6 3 6 6 6zm40 5c3 0 6-3 6-6s-3-6-6-6-6 3-6 6 3 6 6 6zm-20 15c5 0 10-4 10-9s-4-9-10-9-10 4-10 9 4 9 10 9z' fill='%23fcd979' fill-opacity='0.2' transform='rotate(15 50 50) scale(0.6)'/%3E%3C/svg%3E");
-            background-size: 150px 150px;
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg transform='translate(45 45) rotate(-14) scale(0.54) translate(-50 -50)' fill='%23eab338' fill-opacity='0.34'%3E%3Cellipse cx='28' cy='44' rx='5.5' ry='7.5' transform='rotate(-22 28 44)'/%3E%3Cellipse cx='41' cy='33' rx='5.5' ry='8' transform='rotate(-8 41 33)'/%3E%3Cellipse cx='59' cy='33' rx='5.5' ry='8' transform='rotate(8 59 33)'/%3E%3Cellipse cx='72' cy='44' rx='5.5' ry='7.5' transform='rotate(22 72 44)'/%3E%3Cpath d='M50 47c7 0 15 8 15 16 0 6-5 9-10 8-3-.5-4-2-5-2s-2 1.5-5 2c-5 1-10-2-10-8 0-8 8-16 15-16z'/%3E%3C/g%3E%3Cg transform='translate(135 135) rotate(16) scale(0.54) translate(-50 -50)' fill='%23eab338' fill-opacity='0.34'%3E%3Cellipse cx='28' cy='44' rx='5.5' ry='7.5' transform='rotate(-22 28 44)'/%3E%3Cellipse cx='41' cy='33' rx='5.5' ry='8' transform='rotate(-8 41 33)'/%3E%3Cellipse cx='59' cy='33' rx='5.5' ry='8' transform='rotate(8 59 33)'/%3E%3Cellipse cx='72' cy='44' rx='5.5' ry='7.5' transform='rotate(22 72 44)'/%3E%3Cpath d='M50 47c7 0 15 8 15 16 0 6-5 9-10 8-3-.5-4-2-5-2s-2 1.5-5 2c-5 1-10-2-10-8 0-8 8-16 15-16z'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 180px 180px;
             background-repeat: repeat;
+            animation: pawWalk 22s linear infinite;
             font-family: 'Poppins', sans-serif;
             display: flex; flex-direction: column; align-items: center; padding: 20px; margin: 0;
+        }
+        @keyframes pawWalk {
+            from { background-position: 0 0; }
+            to { background-position: 180px 180px; }
         }
 
         .lang-switch { position: absolute; top: 20px; right: 20px; display: flex; gap: 10px; z-index: 10; }
@@ -102,6 +107,18 @@
         .age-table th { background-color: #f9f9f9; color: #7B7B7B; }
         .match-highlight { background-color: rgba(247, 191, 110, 0.2); color: #e67e22; font-weight: 600; border: 2.5px solid #f7bf6e !important; }
 
+        .vet-list { list-style: none; padding: 0; margin: 10px 0 0 0; }
+        .vet-list li { position: relative; padding: 6px 12px 6px 26px; margin-bottom: 8px; border-radius: 12px; line-height: 1.65; }
+        .vet-list li::before { content: '•'; position: absolute; left: 10px; color: #3ebc8e; font-weight: bold; }
+        .vet-list li.vet-important {
+            background-color: #fff4e0;
+            border-left: 4px solid #e67e22;
+            color: #a84300;
+            font-weight: 600;
+            padding: 8px 12px 8px 14px;
+        }
+        .vet-list li.vet-important::before { content: none; }
+
         .game-section { border-top: 2.5px solid #faefba; margin-top: 40px; padding-top: 30px; text-align: center; }
         .game-title { font-family: 'Fredoka', sans-serif; color: #f7bf6e; font-size: 26px; margin-bottom: 10px; font-weight: bold; }
         .game-desc { font-size: 13px; color: #999; margin-bottom: 20px; }
@@ -113,19 +130,31 @@
 
         /* 優化：自定義繪製表情反饋機制 */
         .feedback-group { display: none; justify-content: center; gap: 25px; margin-top: 20px; }
-        .draw-face { width: 40px; height: 40px; border: 3px solid #6D4C41; border-radius: 50%; position: relative; cursor: pointer; transition: 0.2s; }
-        .draw-face:hover { transform: scale(1.15); border-color: #3ebc8e; }
-        .draw-face::before, .draw-face::after { content: ''; position: absolute; background: #6D4C41; height: 3px; border-radius: 3px; }
+        .draw-face { width: 40px; height: 40px; border: 3px solid #000; border-radius: 50%; position: relative; cursor: pointer; transition: 0.2s; }
+        .draw-face::before, .draw-face::after { content: ''; position: absolute; background: #000; height: 3px; border-radius: 3px; transition: 0.2s; }
         
-        /* 開心 */
-        .happy::before { width: 6px; height: 6px; border-radius: 50%; left: 9px; top: 12px; box-shadow: 16px 0 0 #6D4C41; }
-        .happy::after { width: 18px; height: 9px; border: 3px solid #6D4C41; border-top: 0; border-radius: 0 0 15px 15px; left: 50%; transform: translateX(-50%); top: 22px; background: transparent; }
-        /* 沒表情 */
-        .neutral::before { width: 6px; height: 6px; border-radius: 50%; left: 9px; top: 12px; box-shadow: 16px 0 0 #6D4C41; }
+        /* 開心（預設黑色，滑入/選取變綠色） */
+        .happy::before { width: 6px; height: 6px; border-radius: 50%; left: 9px; top: 12px; box-shadow: 16px 0 0 #000; }
+        .happy::after { width: 18px; height: 9px; border: 3px solid #000; border-top: 0; border-radius: 0 0 15px 15px; left: 50%; transform: translateX(-50%); top: 22px; background: transparent; }
+        .happy:hover, .happy.selected { border-color: #3ebc8e; }
+        .happy:hover::before, .happy.selected::before { background: #3ebc8e; box-shadow: 16px 0 0 #3ebc8e; }
+        .happy:hover::after, .happy.selected::after { border-color: #3ebc8e; }
+
+        /* 沒表情（預設黑色，滑入/選取變橘黃色） */
+        .neutral::before { width: 6px; height: 6px; border-radius: 50%; left: 9px; top: 12px; box-shadow: 16px 0 0 #000; }
         .neutral::after { width: 16px; left: 50%; transform: translateX(-50%); top: 26px; }
-        /* 生氣 */
-        .angry::before { width: 10px; height: 3px; left: 6px; top: 14px; transform: rotate(20deg); box-shadow: 18px -6px 0 #6D4C41; }
-        .angry-after { position: absolute; width: 14px; height: 7px; border: 3px solid #6D4C41; border-bottom: 0; border-radius: 10px 10px 0 0; left: 50%; transform: translateX(-50%); top: 24px; }
+        .neutral:hover, .neutral.selected { border-color: #f39c12; }
+        .neutral:hover::before, .neutral.selected::before { background: #f39c12; box-shadow: 16px 0 0 #f39c12; }
+        .neutral:hover::after, .neutral.selected::after { background: #f39c12; }
+
+        /* 生氣（預設黑色，滑入/選取變紅色） */
+        .angry::before { width: 10px; height: 3px; left: 6px; top: 14px; transform: rotate(20deg); box-shadow: 18px -6px 0 #000; }
+        .angry-after { position: absolute; width: 14px; height: 7px; border: 3px solid #000; border-bottom: 0; border-radius: 10px 10px 0 0; left: 50%; transform: translateX(-50%); top: 24px; transition: 0.2s; }
+        .angry:hover, .angry.selected { border-color: #e74c3c; }
+        .angry:hover::before, .angry.selected::before { background: #e74c3c; box-shadow: 18px -6px 0 #e74c3c; }
+        .angry:hover .angry-after, .angry.selected .angry-after { border-color: #e74c3c; }
+
+        .draw-face:hover { transform: scale(1.15); }
     </style>
 </head>
 <body>
@@ -276,18 +305,141 @@ const breeds = {
 
 const breedData = {
     en: {
-        shiba: ["They are such independent thinkers.", "Check joints and skin sensitivity."],
-        poodle: ["Clever companions needing mental puzzles.", "Watch for tracheal health."],
-        corgi: ["Protect their long backs from jumping.", "Strict weight control is vital."],
-        maltese: ["Monitor heart health as they age.", "Filtered water helps tear stains."],
-        golden: ["Start joint support early.", "Regular full-body checks for lumps."]
+        shiba: [
+            { text: "They are independent thinkers; use positive reinforcement and patience in training." },
+            { text: "Brush their double coat regularly during seasonal shedding to keep skin breathable." },
+            { text: "Check ears and paws after walks for allergies or moisture buildup." },
+            { text: "⚠️ Important: Watch closely for patellar luxation (knee issues) and skin allergies.", important: true }
+        ],
+        poodle: [
+            { text: "Clever companions that thrive on puzzle feeders and daily mental enrichment." },
+            { text: "Brush coat gently and schedule regular grooming to prevent painful matting." },
+            { text: "Keep teeth clean with daily brushing, as small-to-medium poodles are prone to tartar." },
+            { text: "⚠️ Important: Use a chest harness instead of a neck collar to protect their sensitive trachea.", important: true }
+        ],
+        corgi: [
+            { text: "Consistent daily walks help burn energy without high-impact jumping." },
+            { text: "Keep nails trimmed short to support proper posture and paw comfort." },
+            { text: "⚠️ Important: Protect their long spine—use pet ramps and avoid stairs or jumping off sofas.", important: true },
+            { text: "⚠️ Important: Strict weight control is vital to prevent intervertebral disc disease (IVDD).", important: true }
+        ],
+        maltese: [
+            { text: "Offer filtered water and gently wipe eye corners daily to reduce tear stains." },
+            { text: "Feed small, balanced meals to avoid low blood sugar in petite pups." },
+            { text: "Brush teeth frequently to prevent early periodontal disease." },
+            { text: "⚠️ Important: Schedule regular heart murmur checks, especially as they enter senior years.", important: true }
+        ],
+        golden: [
+            { text: "Provide swimming or gentle low-impact exercise to build muscle around joints." },
+            { text: "Dry their floppy ears and dense coat thoroughly after bathing or swimming." },
+            { text: "⚠️ Important: Start joint support early and maintain a lean weight to protect hips and elbows.", important: true },
+            { text: "⚠️ Important: Perform regular full-body checks for unusual skin lumps as they mature.", important: true }
+        ],
+        labrador: [
+            { text: "Use slow-feeder bowls and measure portions carefully—Labs love food!" },
+            { text: "Check and clean floppy ears weekly to prevent yeast or bacterial ear infections." },
+            { text: "Daily fetch or brisk walks satisfy their retrieving instinct and keep weight healthy." },
+            { text: "⚠️ Important: Guard against obesity and hip/elbow dysplasia by keeping meals strictly portioned.", important: true }
+        ],
+        frenchie: [
+            { text: "Clean facial skin folds daily and keep them dry to prevent skin irritation." },
+            { text: "Prefer short, calm walks during cooler morning or evening hours." },
+            { text: "Use a comfortable, well-fitted harness to ease breathing during walks." },
+            { text: "⚠️ Important: High heatstroke risk—never exercise outdoors in hot or humid weather.", important: true }
+        ],
+        dachshund: [
+            { text: "Provide puzzle toys and scent games to engage their keen hunting nose." },
+            { text: "Keep ears clean and dry, and brush teeth regularly to prevent dental issues." },
+            { text: "⚠️ Important: Always support both chest and hindquarters when lifting to protect their long back.", important: true },
+            { text: "⚠️ Important: Prevent jumping on/off furniture and keep weight lean to avoid spinal injury.", important: true }
+        ],
+        schnauzer: [
+            { text: "Maintain beard hygiene after meals and schedule routine coat grooming." },
+            { text: "Provide consistent training and interactive play for their alert, lively mind." },
+            { text: "⚠️ Important: Feed a low-fat, balanced diet and avoid table scraps to reduce pancreatitis risk.", important: true },
+            { text: "⚠️ Important: Monitor urine frequency and water intake for early signs of bladder stones.", important: true }
+        ],
+        pomeranian: [
+            { text: "Brush their fluffy double coat several times a week down to the skin." },
+            { text: "Keep dental care consistent—tiny jaws easily accumulate plaque." },
+            { text: "Use pet steps for beds or sofas to avoid accidental fractures from jumping." },
+            { text: "⚠️ Important: Always use a soft harness (never pull on a collar) to protect their delicate trachea.", important: true }
+        ]
     },
     zh: {
-        shiba: ["柴柴很有主見，像貓一樣獨立。", "注意皮膚潮濕引發的發炎與膝蓋保護。"],
-        poodle: ["非常聰明，需要益智玩具。", "留意氣管健康，建議使用胸背帶。"],
-        corgi: ["脊椎負擔重，禁止跳沙發。", "體重控制是健康首要任務。"],
-        maltese: ["熟齡後注意心臟瓣膜。", "喝過濾水可改善淚腺問題。"],
-        golden: ["大狗關節保養要趁早。", "洗澡時常摸全身檢查有無腫塊。"]
+        shiba: [
+            { text: "柴柴很有主見，建議以正向鼓勵搭配耐心進行日常訓練。" },
+            { text: "換毛季勤於梳毛，有助維持雙層毛透氣與皮膚健康。" },
+            { text: "散步回家後檢查腳掌與耳朵，避免潮濕引起發炎。" },
+            { text: "⚠️ 重要提醒：留意膝關節異位與季節性皮膚過敏，避免頻繁跳躍或潮濕悶熱。", important: true }
+        ],
+        poodle: [
+            { text: "非常聰明，適合搭配益智玩具與嗅聞遊戲消耗腦力。" },
+            { text: "定期梳毛與美容修剪，避免毛髮打結拉扯皮膚。" },
+            { text: "小型犬容易累積牙結石，建議養成每天刷牙的習慣。" },
+            { text: "⚠️ 重要提醒：散步請使用胸背帶而非項圈，保護敏感的氣管健康。", important: true }
+        ],
+        corgi: [
+            { text: "每天安排穩定的平面散步，既能放電又不會過度衝擊關節。" },
+            { text: "定期修剪指甲，幫助維持正確步態與腳掌舒適。" },
+            { text: "⚠️ 重要提醒：脊椎負擔重，務必使用寵物階梯或斜坡，嚴禁跳沙發與上下樓梯。", important: true },
+            { text: "⚠️ 重要提醒：嚴格控制體重是預防椎間盤突出（IVDD）的首要任務。", important: true }
+        ],
+        maltese: [
+            { text: "建議飲用過濾水並每天擦拭眼周，有助改善淚腺與淚痕。" },
+            { text: "少量多餐、營養均衡，避免體型嬌小的狗狗出現低血糖。" },
+            { text: "注重口腔清潔與定期洗牙，減少牙周病風險。" },
+            { text: "⚠️ 重要提醒：進入熟齡後需定期聽診檢查心臟瓣膜，留意呼吸與咳嗽狀況。", important: true }
+        ],
+        golden: [
+            { text: "可安排游泳或溫和散步，幫助強化關節周圍肌肉。" },
+            { text: "戲水或洗澡後務必徹底吹乾垂耳與厚實毛髮，預防濕疹。" },
+            { text: "⚠️ 重要提醒：大型犬關節保養要趁早，維持精實身材以減輕髖肘關節負擔。", important: true },
+            { text: "⚠️ 重要提醒：洗澡或撫摸時常檢查全身皮膚是否有異常腫塊，及早發現及早追蹤。", important: true }
+        ],
+        labrador: [
+            { text: "食慾極佳，建議使用慢食碗並精準秤量每日飼料份量。" },
+            { text: "每週定期檢查並清潔垂耳，避免悶熱引發耳道發炎。" },
+            { text: "每天拋接或快走運動能滿足巡回天性並維持理想體態。" },
+            { text: "⚠️ 重要提醒：嚴禁過量餵食或人類零食，避免肥胖加重髖關節與膝蓋退化。", important: true }
+        ],
+        frenchie: [
+            { text: "每天清潔並擦乾臉部皺摺處，預防皮膚紅腫與細菌滋生。" },
+            { text: "挑選清晨或傍晚涼爽時段進行短時間、步調溫和的散步。" },
+            { text: "散步時使用透氣合身的胸背帶，減少頸部壓迫。" },
+            { text: "⚠️ 重要提醒：短吻犬極易中暑！炎熱或悶熱天氣切勿在戶外劇烈活動。", important: true }
+        ],
+        dachshund: [
+            { text: "可多玩尋寶與嗅聞墊遊戲，滿足敏銳的獵犬天性。" },
+            { text: "維持垂耳乾燥清潔與定期刷牙，預防耳炎與牙結石。" },
+            { text: "⚠️ 重要提醒：抱起時務必同時托住胸口與臀部，讓脊椎保持水平不受壓。", important: true },
+            { text: "⚠️ 重要提醒：禁止跳上跳下家具並嚴格控管體重，避免造成脊椎損傷。", important: true }
+        ],
+        schnauzer: [
+            { text: "飯後擦拭嘴邊鬍鬚保持乾爽，並定期梳理毛髮避免打結。" },
+            { text: "警覺性高且聰明，適合建立規律作息與互動訓練。" },
+            { text: "⚠️ 重要提醒：飲食務必低脂清淡、不餵高油人類食物，預防急性胰臟炎。", important: true },
+            { text: "⚠️ 重要提醒：多鼓勵喝水並觀察排尿頻率，留意泌尿道與膀胱結石問題。", important: true }
+        ],
+        pomeranian: [
+            { text: "每週多次梳理蓬鬆雙層毛至毛根，維持皮膚透氣健康。" },
+            { text: "極小型犬齒列緊密，建議每天潔牙預防牙菌斑堆積。" },
+            { text: "可在床邊或沙發旁放置寵物階梯，避免高處跳下造成骨折。" },
+            { text: "⚠️ 重要提醒：外出務必穿戴柔軟胸背帶，切勿拉扯項圈以免引發氣管塌陷。", important: true }
+        ]
+    }
+};
+
+const extraReminders = {
+    en: {
+        puppy: "⚠️ Puppy Reminder: Stay on schedule with core vaccinations and monthly parasite prevention.",
+        senior: "⚠️ Senior Reminder: Schedule bi-annual vet checkups and bloodwork to monitor organs and joints.",
+        active: "⚠️ Activity Reminder: Bring fresh water on long outings and check paw pads on hot pavement."
+    },
+    zh: {
+        puppy: "⚠️ 幼犬重要提醒：請依獸醫時程完成基礎疫苗接種，並定期進行體內外驅蟲。",
+        senior: "⚠️ 高齡犬重要提醒：建議每半年安排一次健康檢查與血液檢驗，追蹤心腎與關節狀況。",
+        active: "⚠️ 高活動量提醒：外出長時間運動務必隨身補充水分，並留意柏油路高溫避免燙傷肉墊。"
     }
 };
 
@@ -359,9 +511,16 @@ function generateAdvice() {
     let html = `<span class="advice-header">${i18n[currentLang]['quick-advice']}</span>`;
     html += `<b>📊 ${i18n[currentLang].human_age}</b>`;
     html += `<table class="age-table"><tr><th>Age</th><th>Human</th></tr><tr class="match-highlight"><td>${ageVal}</td><td>~ ${hAge}</td></tr></table><br>`;
-    html += `<b>🩺 ${i18n[currentLang].vet_title}</b><ul>`;
-    const tips = breedData[currentLang][breed] || [];
-    tips.forEach(t => { html += `<li>${t}</li>`; });
+    html += `<b>🩺 ${i18n[currentLang].vet_title}</b><ul class="vet-list">`;
+    const tips = [...(breedData[currentLang][breed] || [])];
+    if (ageVal <= 1) tips.push({ text: extraReminders[currentLang].puppy, important: true });
+    else if (ageVal >= 10) tips.push({ text: extraReminders[currentLang].senior, important: true });
+    if (activityVal === 'hyper' || activityVal === 'boss') tips.push({ text: extraReminders[currentLang].active, important: true });
+
+    tips.forEach(t => {
+        const cls = t.important ? ' class="vet-important"' : '';
+        html += `<li${cls}>${t.text}</li>`;
+    });
     html += `</ul>`;
     resultBox.innerHTML = html;
 }
@@ -383,8 +542,8 @@ function readDogMood() {
 }
 
 function selectFeedback(el) {
-    document.querySelectorAll('.draw-face').forEach(face => face.style.borderColor = "#6D4C41");
-    el.style.borderColor = "#3ebc8e";
+    document.querySelectorAll('.draw-face').forEach(face => face.classList.remove('selected'));
+    el.classList.add('selected');
 }
 
 window.onload = populateBreeds;
