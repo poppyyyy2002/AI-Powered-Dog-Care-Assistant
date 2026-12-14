@@ -136,6 +136,26 @@
         }
         .vet-list li.vet-important::before { content: none; }
 
+        .ai-btn {
+            width: 100%; margin-top: 22px; padding: 13px 20px; border: none; border-radius: 15px;
+            background-color: #3ebc8e; color: white; font-family: 'Poppins', sans-serif;
+            font-size: 15px; font-weight: 600; cursor: pointer; transition: 0.3s;
+            box-shadow: 0 6px 15px rgba(62, 188, 142, 0.22);
+        }
+        .ai-btn:hover { background-color: #32a379; transform: translateY(-2px); }
+        .ai-btn:disabled { background-color: #a8dcc7; cursor: not-allowed; transform: none; }
+
+        #ai-result-box {
+            margin-top: 20px; padding: 24px; border-radius: 25px;
+            background-color: #f6fcf9; border: 2px solid #b8ebd5;
+            color: #444; line-height: 1.75; display: none; font-size: 14.5px;
+        }
+        .ai-result-title {
+            font-weight: 600; color: #2d9670; margin-bottom: 10px;
+            display: flex; align-items: center; gap: 6px; font-size: 15px;
+        }
+        .ai-reply-body { white-space: pre-wrap; }
+
         .game-section { border-top: 2.5px solid #faefba; margin-top: 40px; padding-top: 30px; text-align: center; }
         .game-title { font-family: 'Fredoka', sans-serif; color: #f7bf6e; font-size: 26px; margin-bottom: 10px; font-weight: bold; }
         .game-desc { font-size: 13px; color: #999; margin-bottom: 20px; }
@@ -249,6 +269,13 @@
         </div>
     </div>
 
+    <button type="button" class="ai-btn" id="ai-btn" onclick="askAiAdvice()" data-i18n="ai-btn">✨ Ask AI Vet Advice</button>
+
+    <div id="ai-result-box">
+        <div class="ai-result-title" data-i18n="ai-title">🤖 AI Personalized Advice</div>
+        <div id="ai-reply-body" class="ai-reply-body"></div>
+    </div>
+
     <div id="result-box"></div>
 
     <div class="game-section">
@@ -287,7 +314,11 @@ const i18n = {
         "game-btn": "Check Mood", "quick-advice": "⭐️ A small suggestion",
         "error-num": "Please enter 0-100!", "logo-bubble": "Woof! ❤️", "logo-done": "Awesome! ✨", 
         "human_age": "Dog & Human Age Comparison", "age_col1": "Dog Age", "age_col2": "Human Age",
-        "vet_title": "Professional Veterinary Advice"
+        "vet_title": "Professional Veterinary Advice",
+        "ai-btn": "✨ Ask AI Vet Advice", "ai-loading": "⏳ AI is thinking...",
+        "ai-title": "🤖 AI Personalized Advice",
+        "ai-need-info": "Please fill in the dog's breed, age, size, activity, and weight above first!",
+        "ai-error": "Sorry, could not reach AI right now. Please try again later."
     },
     zh: {
         title: "狗狗檔案", "label-breed": "🐾 狗狗品種", "opt-breed": "請選擇品種...",
@@ -304,7 +335,11 @@ const i18n = {
         "game-btn": "查看心情", "quick-advice": "⭐️ 小小建議",
         "error-num": "請輸入 0-100 之間的數字！", "logo-bubble": "汪！我愛你 ❤️", "logo-done": "填得好棒！✨", 
         "human_age": "狗與人類年齡對照表", "age_col1": "狗狗年齡", "age_col2": "人類年齡",
-        "vet_title": "專業獸醫建議"
+        "vet_title": "專業獸醫建議",
+        "ai-btn": "✨ AI 綜合分析建議", "ai-loading": "⏳ AI 正在分析建議中...",
+        "ai-title": "🤖 AI 專屬照護建議",
+        "ai-need-info": "請先填寫上方狗狗的品種、年齡、體型、活動量與體重，再點選 AI 分析喔！",
+        "ai-error": "暫時無法連線到 AI 服務，請稍後再試。"
     }
 };
 
@@ -327,17 +362,26 @@ const breedData = {
             { text: "They are independent thinkers; use positive reinforcement and patience in training." },
             { text: "Brush their double coat regularly during seasonal shedding to keep skin breathable." },
             { text: "Check ears and paws after walks for allergies or moisture buildup." },
-            { text: "⚠️ Important: Watch closely for patellar luxation (knee issues) and skin allergies.", important: true }
+            { text: "Provide puzzle toys and sniff walks to prevent boredom and stubborn habits." },
+            { text: "Keep nail trimming gentle and consistent from a young age to reduce grooming stress." },
+            { text: "⚠️ Important: Watch closely for patellar luxation (knee issues) and seasonal skin allergies.", important: true },
+            { text: "⚠️ Important: Always use a secure harness—Shibas are clever escape artists when startled.", important: true }
         ],
         poodle: [
-            { text: "Clever companions that thrive on puzzle feeders and daily mental enrichment." },
-            { text: "Brush coat gently and schedule regular grooming to prevent painful matting." },
+            { text: "Clever companions that thrive on puzzle feeders, trick training, and daily mental enrichment." },
+            { text: "Brush coat gently every few days and schedule regular grooming to prevent painful matting." },
             { text: "Keep teeth clean with daily brushing, as small-to-medium poodles are prone to tartar." },
-            { text: "⚠️ Important: Use a chest harness instead of a neck collar to protect their sensitive trachea.", important: true }
+            { text: "Check ear canals weekly and keep hair inside ears tidy and dry to prevent ear infections." },
+            { text: "Include varied walking routes to satisfy their curiosity and social intelligence." },
+            { text: "⚠️ Important: Use a chest harness instead of a neck collar to protect their sensitive trachea.", important: true },
+            { text: "⚠️ Important: Monitor eye clarity and tear ducts regularly, as poodles can develop cataracts or PRA with age.", important: true }
         ],
         corgi: [
             { text: "Consistent daily walks help burn energy without high-impact jumping." },
             { text: "Keep nails trimmed short to support proper posture and paw comfort." },
+            { text: "Brush their thick double coat 2–3 times a week to manage heavy shedding." },
+            { text: "Use herding-style games or snuffle mats to channel their high intelligence." },
+            { text: "Check paw pads and belly fur after rainy walks to avoid damp skin irritation." },
             { text: "⚠️ Important: Protect their long spine—use pet ramps and avoid stairs or jumping off sofas.", important: true },
             { text: "⚠️ Important: Strict weight control is vital to prevent intervertebral disc disease (IVDD).", important: true }
         ],
@@ -345,11 +389,17 @@ const breedData = {
             { text: "Offer filtered water and gently wipe eye corners daily to reduce tear stains." },
             { text: "Feed small, balanced meals to avoid low blood sugar in petite pups." },
             { text: "Brush teeth frequently to prevent early periodontal disease." },
-            { text: "⚠️ Important: Schedule regular heart murmur checks, especially as they enter senior years.", important: true }
+            { text: "Comb their silky coat gently each day to prevent tangles around ears and legs." },
+            { text: "Provide warm indoor resting spots away from cold drafts, especially in winter." },
+            { text: "⚠️ Important: Schedule regular heart murmur checks, especially as they enter senior years.", important: true },
+            { text: "⚠️ Important: Handle gently and avoid jumping from beds or couches to prevent fragile leg fractures.", important: true }
         ],
         golden: [
             { text: "Provide swimming or gentle low-impact exercise to build muscle around joints." },
             { text: "Dry their floppy ears and dense coat thoroughly after bathing or swimming." },
+            { text: "Brush their feathering and undercoat weekly to prevent hot spots and mats." },
+            { text: "Use slow-feeder bowls to encourage healthy digestion and prevent gulping." },
+            { text: "Keep teeth clean with regular brushing and vet-approved dental chews." },
             { text: "⚠️ Important: Start joint support early and maintain a lean weight to protect hips and elbows.", important: true },
             { text: "⚠️ Important: Perform regular full-body checks for unusual skin lumps as they mature.", important: true }
         ],
@@ -357,23 +407,35 @@ const breedData = {
             { text: "Use slow-feeder bowls and measure portions carefully—Labs love food!" },
             { text: "Check and clean floppy ears weekly to prevent yeast or bacterial ear infections." },
             { text: "Daily fetch or brisk walks satisfy their retrieving instinct and keep weight healthy." },
-            { text: "⚠️ Important: Guard against obesity and hip/elbow dysplasia by keeping meals strictly portioned.", important: true }
+            { text: "Brush weekly with a deshedding tool to keep their water-resistant coat healthy." },
+            { text: "Provide sturdy chew toys to satisfy their mouthy, playful nature safely." },
+            { text: "⚠️ Important: Guard against obesity and hip/elbow dysplasia by keeping meals strictly portioned.", important: true },
+            { text: "⚠️ Important: Avoid strenuous exercise right before or after meals to reduce bloat risk.", important: true }
         ],
         frenchie: [
             { text: "Clean facial skin folds daily and keep them dry to prevent skin irritation." },
             { text: "Prefer short, calm walks during cooler morning or evening hours." },
             { text: "Use a comfortable, well-fitted harness to ease breathing during walks." },
-            { text: "⚠️ Important: High heatstroke risk—never exercise outdoors in hot or humid weather.", important: true }
+            { text: "Wipe paws and tail pocket gently to keep sensitive skin clean and rash-free." },
+            { text: "Keep indoor spaces cool and well-ventilated with fresh water always available." },
+            { text: "⚠️ Important: High heatstroke risk—never exercise outdoors in hot or humid weather.", important: true },
+            { text: "⚠️ Important: Watch for loud snoring, gagging, or labored breathing (BOAS) and consult your vet promptly.", important: true }
         ],
         dachshund: [
             { text: "Provide puzzle toys and scent games to engage their keen hunting nose." },
             { text: "Keep ears clean and dry, and brush teeth regularly to prevent dental issues." },
+            { text: "Keep nails short so their weight distributes evenly across all four paws." },
+            { text: "Offer steady, moderate walks on flat ground rather than steep inclines." },
+            { text: "Provide supportive orthopedic bedding to cushion their back and joints." },
             { text: "⚠️ Important: Always support both chest and hindquarters when lifting to protect their long back.", important: true },
             { text: "⚠️ Important: Prevent jumping on/off furniture and keep weight lean to avoid spinal injury.", important: true }
         ],
         schnauzer: [
             { text: "Maintain beard hygiene after meals and schedule routine coat grooming." },
             { text: "Provide consistent training and interactive play for their alert, lively mind." },
+            { text: "Check ears and trim excess hair around paws for comfort and traction." },
+            { text: "Brush teeth daily to prevent tartar buildup common in small-to-medium terriers." },
+            { text: "Encourage steady hydration throughout the day with fresh water bowls." },
             { text: "⚠️ Important: Feed a low-fat, balanced diet and avoid table scraps to reduce pancreatitis risk.", important: true },
             { text: "⚠️ Important: Monitor urine frequency and water intake for early signs of bladder stones.", important: true }
         ],
@@ -381,7 +443,10 @@ const breedData = {
             { text: "Brush their fluffy double coat several times a week down to the skin." },
             { text: "Keep dental care consistent—tiny jaws easily accumulate plaque." },
             { text: "Use pet steps for beds or sofas to avoid accidental fractures from jumping." },
-            { text: "⚠️ Important: Always use a soft harness (never pull on a collar) to protect their delicate trachea.", important: true }
+            { text: "Clean eye corners gently and trim paw pad fur so they don't slip on smooth floors." },
+            { text: "Keep portions measured—extra grams add up fast on a tiny frame." },
+            { text: "⚠️ Important: Always use a soft harness (never pull on a collar) to protect their delicate trachea.", important: true },
+            { text: "⚠️ Important: Watch for patellar luxation (skipping gait) and keep coat dry to prevent alopecia.", important: true }
         ]
     },
     zh: {
@@ -389,17 +454,26 @@ const breedData = {
             { text: "柴柴很有主見，建議以正向鼓勵搭配耐心進行日常訓練。" },
             { text: "換毛季勤於梳毛，有助維持雙層毛透氣與皮膚健康。" },
             { text: "散步回家後檢查腳掌與耳朵，避免潮濕引起發炎。" },
-            { text: "⚠️ 重要提醒：留意膝關節異位與季節性皮膚過敏，避免頻繁跳躍或潮濕悶熱。", important: true }
+            { text: "可安排嗅聞散步與益智玩具，消耗精力並減少固執行為。" },
+            { text: "從小溫和練習剪指甲與觸摸腳掌，能大幅降低未來美容抗拒。" },
+            { text: "⚠️ 重要提醒：留意膝關節異位與季節性皮膚過敏，避免頻繁跳躍或潮濕悶熱。", important: true },
+            { text: "⚠️ 重要提醒：外出務必使用合身防掙脫胸背帶，柴犬受驚時非常容易掙脫走失。", important: true }
         ],
         poodle: [
-            { text: "非常聰明，適合搭配益智玩具與嗅聞遊戲消耗腦力。" },
+            { text: "非常聰明，適合搭配益智玩具、指令訓練與嗅聞遊戲消耗腦力。" },
             { text: "定期梳毛與美容修剪，避免毛髮打結拉扯皮膚。" },
             { text: "小型犬容易累積牙結石，建議養成每天刷牙的習慣。" },
-            { text: "⚠️ 重要提醒：散步請使用胸背帶而非項圈，保護敏感的氣管健康。", important: true }
+            { text: "每週檢查耳道並保持耳內乾爽清潔，減少耳炎發生。" },
+            { text: "散步時多變換路線與環境刺激，能讓貴賓犬更開心穩定。" },
+            { text: "⚠️ 重要提醒：散步請使用胸背帶而非項圈，保護敏感的氣管健康。", important: true },
+            { text: "⚠️ 重要提醒：隨年齡增長需定期檢查眼睛水晶體與視網膜健康，留意白內障徵兆。", important: true }
         ],
         corgi: [
             { text: "每天安排穩定的平面散步，既能放電又不會過度衝擊關節。" },
             { text: "定期修剪指甲，幫助維持正確步態與腳掌舒適。" },
+            { text: "每週梳理厚實雙層毛 2～3 次，有效減少廢毛堆積與皮膚悶熱。" },
+            { text: "透過嗅聞墊或追逐滾球等平面遊戲，滿足牧羊犬的高智商需求。" },
+            { text: "雨天外出後記得擦乾腹部與腳底毛髮，避免潮濕引發指間炎。" },
             { text: "⚠️ 重要提醒：脊椎負擔重，務必使用寵物階梯或斜坡，嚴禁跳沙發與上下樓梯。", important: true },
             { text: "⚠️ 重要提醒：嚴格控制體重是預防椎間盤突出（IVDD）的首要任務。", important: true }
         ],
@@ -407,11 +481,17 @@ const breedData = {
             { text: "建議飲用過濾水並每天擦拭眼周，有助改善淚腺與淚痕。" },
             { text: "少量多餐、營養均衡，避免體型嬌小的狗狗出現低血糖。" },
             { text: "注重口腔清潔與定期洗牙，減少牙周病風險。" },
-            { text: "⚠️ 重要提醒：進入熟齡後需定期聽診檢查心臟瓣膜，留意呼吸與咳嗽狀況。", important: true }
+            { text: "每天輕柔梳理絲質長毛，特別注意耳後與腋下避免打結。" },
+            { text: "秋冬或冷氣房內提供溫暖窩墊，避免小型犬著涼。" },
+            { text: "⚠️ 重要提醒：進入熟齡後需定期聽診檢查心臟瓣膜，留意呼吸與咳嗽狀況。", important: true },
+            { text: "⚠️ 重要提醒：抱起與落地要輕柔，避免從高處跳下造成細小四肢骨折。", important: true }
         ],
         golden: [
             { text: "可安排游泳或溫和散步，幫助強化關節周圍肌肉。" },
             { text: "戲水或洗澡後務必徹底吹乾垂耳與厚實毛髮，預防濕疹。" },
+            { text: "每週梳理飾毛與底毛，保持皮膚透氣並預防急性濕疹（熱點）。" },
+            { text: "可使用慢食碗減緩進食速度，幫助腸胃消化更順暢。" },
+            { text: "搭配刷牙與合適潔牙骨，維持大型犬口腔與牙齦健康。" },
             { text: "⚠️ 重要提醒：大型犬關節保養要趁早，維持精實身材以減輕髖肘關節負擔。", important: true },
             { text: "⚠️ 重要提醒：洗澡或撫摸時常檢查全身皮膚是否有異常腫塊，及早發現及早追蹤。", important: true }
         ],
@@ -419,23 +499,35 @@ const breedData = {
             { text: "食慾極佳，建議使用慢食碗並精準秤量每日飼料份量。" },
             { text: "每週定期檢查並清潔垂耳，避免悶熱引發耳道發炎。" },
             { text: "每天拋接或快走運動能滿足巡回天性並維持理想體態。" },
-            { text: "⚠️ 重要提醒：嚴禁過量餵食或人類零食，避免肥胖加重髖關節與膝蓋退化。", important: true }
+            { text: "每週使用去廢毛梳整理防水短毛，有助皮膚透氣與減少掉毛。" },
+            { text: "準備耐咬安全的啃咬玩具，滿足愛咬東西的天性。" },
+            { text: "⚠️ 重要提醒：嚴禁過量餵食或人類零食，避免肥胖加重髖關節與膝蓋退化。", important: true },
+            { text: "⚠️ 重要提醒：飯前飯後 1 小時內避免劇烈奔跑，降低大型犬胃扭轉風險。", important: true }
         ],
         frenchie: [
             { text: "每天清潔並擦乾臉部皺摺處，預防皮膚紅腫與細菌滋生。" },
             { text: "挑選清晨或傍晚涼爽時段進行短時間、步調溫和的散步。" },
             { text: "散步時使用透氣合身的胸背帶，減少頸部壓迫。" },
-            { text: "⚠️ 重要提醒：短吻犬極易中暑！炎熱或悶熱天氣切勿在戶外劇烈活動。", important: true }
+            { text: "留意腳掌指縫與尾巴根部皺摺清潔，避免過敏或濕疹。" },
+            { text: "室內保持涼爽通風並隨時提供乾淨飲水。" },
+            { text: "⚠️ 重要提醒：短吻犬極易中暑！炎熱或悶熱天氣切勿在戶外劇烈活動。", important: true },
+            { text: "⚠️ 重要提醒：若出現呼吸費力、劇烈打呼或乾嘔，應盡早請獸醫評估呼吸道狀況。", important: true }
         ],
         dachshund: [
             { text: "可多玩尋寶與嗅聞墊遊戲，滿足敏銳的獵犬天性。" },
             { text: "維持垂耳乾燥清潔與定期刷牙，預防耳炎與牙結石。" },
+            { text: "定期修剪指甲，讓四肢受力均勻、行走更省力。" },
+            { text: "選擇平坦路線進行溫和散步，減少陡坡對腰椎的壓力。" },
+            { text: "準備支撐力佳的寵物床墊，保護背部與關節。" },
             { text: "⚠️ 重要提醒：抱起時務必同時托住胸口與臀部，讓脊椎保持水平不受壓。", important: true },
             { text: "⚠️ 重要提醒：禁止跳上跳下家具並嚴格控管體重，避免造成脊椎損傷。", important: true }
         ],
         schnauzer: [
             { text: "飯後擦拭嘴邊鬍鬚保持乾爽，並定期梳理毛髮避免打結。" },
             { text: "警覺性高且聰明，適合建立規律作息與互動訓練。" },
+            { text: "定期檢查耳道並修剪腳底毛，讓室內行走更防滑。" },
+            { text: "養成每天刷牙習慣，預防中小型梗犬常見的牙結石問題。" },
+            { text: "全天提供充足乾淨飲水，鼓勵多喝水維持代謝。" },
             { text: "⚠️ 重要提醒：飲食務必低脂清淡、不餵高油人類食物，預防急性胰臟炎。", important: true },
             { text: "⚠️ 重要提醒：多鼓勵喝水並觀察排尿頻率，留意泌尿道與膀胱結石問題。", important: true }
         ],
@@ -443,21 +535,32 @@ const breedData = {
             { text: "每週多次梳理蓬鬆雙層毛至毛根，維持皮膚透氣健康。" },
             { text: "極小型犬齒列緊密，建議每天潔牙預防牙菌斑堆積。" },
             { text: "可在床邊或沙發旁放置寵物階梯，避免高處跳下造成骨折。" },
-            { text: "⚠️ 重要提醒：外出務必穿戴柔軟胸背帶，切勿拉扯項圈以免引發氣管塌陷。", important: true }
+            { text: "每日輕拭眼周並修剪腳底毛，防止在磁磚或木地板滑倒。" },
+            { text: "精準控管每日點心與飼料份量，避免小小身軀負擔過重。" },
+            { text: "⚠️ 重要提醒：外出務必穿戴柔軟胸背帶，切勿拉扯項圈以免引發氣管塌陷。", important: true },
+            { text: "⚠️ 重要提醒：留意走路是否偶爾單腳縮起（膝關節異位），並保持毛髮乾燥預防皮膚問題。", important: true }
         ]
     }
 };
 
 const extraReminders = {
     en: {
-        puppy: "⚠️ Puppy Reminder: Stay on schedule with core vaccinations and monthly parasite prevention.",
-        senior: "⚠️ Senior Reminder: Schedule bi-annual vet checkups and bloodwork to monitor organs and joints.",
-        active: "⚠️ Activity Reminder: Bring fresh water on long outings and check paw pads on hot pavement."
+        puppy: "⚠️ Puppy Important: Stay on schedule with core vaccinations, monthly parasite prevention, and safe chew supervision.",
+        adult: "💡 Prime Care: Schedule an annual wellness exam and dental check to build a healthy baseline.",
+        senior: "⚠️ Senior Important: Schedule bi-annual vet checkups, bloodwork, and heart/joint monitoring.",
+        lowActivity: "💡 Gentle Routine: Keep daily low-impact sniff walks and adjust meal calories to match lower energy output.",
+        active: "⚠️ Activity Important: Bring fresh water on long outings, take shade breaks, and check paw pads on hot pavement.",
+        smallSize: "⚠️ Small-Dog Important: Watch for low blood sugar between meals and use ramps to protect fragile joints.",
+        largeSize: "⚠️ Large-Dog Important: Rest 60 minutes before and after meals to lower bloat (GDV) risk and support hips early."
     },
     zh: {
-        puppy: "⚠️ 幼犬重要提醒：請依獸醫時程完成基礎疫苗接種，並定期進行體內外驅蟲。",
+        puppy: "⚠️ 幼犬重要提醒：請依獸醫時程完成基礎疫苗與體內外驅蟲，並留意居家啃咬安全。",
+        adult: "💡 壯年期照護：建議每年安排一次全身健康檢查與口腔評估，建立完整健康基準。",
         senior: "⚠️ 高齡犬重要提醒：建議每半年安排一次健康檢查與血液檢驗，追蹤心腎與關節狀況。",
-        active: "⚠️ 高活動量提醒：外出長時間運動務必隨身補充水分，並留意柏油路高溫避免燙傷肉墊。"
+        lowActivity: "💡 溫和日常：活動量較少時可安排短程嗅聞散步，並適度調整熱量攝取避免發胖。",
+        active: "⚠️ 高活動量重要提醒：外出長時間運動務必隨身補充水分，留意柏油路高溫避免燙傷肉墊。",
+        smallSize: "⚠️ 小型犬重要提醒：注意少量多餐預防低血糖，並避免從沙發或高處跳下傷及關節。",
+        largeSize: "⚠️ 大型犬重要提醒：飯前飯後建議休息 1 小時避免劇烈運動以防胃扭轉，並及早保養關節。"
     }
 };
 
@@ -572,7 +675,13 @@ function generateAdvice() {
     const tips = [...(breedData[currentLang][breed] || [])];
     if (ageVal <= 1) tips.push({ text: extraReminders[currentLang].puppy, important: true });
     else if (ageVal >= 10) tips.push({ text: extraReminders[currentLang].senior, important: true });
-    if (activityVal === 'hyper' || activityVal === 'boss') tips.push({ text: extraReminders[currentLang].active, important: true });
+    else tips.push({ text: extraReminders[currentLang].adult });
+
+    if (activityVal === 'old' || activityVal === 'lazy') tips.push({ text: extraReminders[currentLang].lowActivity });
+    else if (activityVal === 'hyper' || activityVal === 'boss') tips.push({ text: extraReminders[currentLang].active, important: true });
+
+    if (bodySize === 'mini' || bodySize === 'small') tips.push({ text: extraReminders[currentLang].smallSize, important: true });
+    else if (bodySize === 'large' || bodySize === 'giant') tips.push({ text: extraReminders[currentLang].largeSize, important: true });
 
     tips.forEach(t => {
         const cls = t.important ? ' class="vet-important"' : '';
@@ -580,6 +689,59 @@ function generateAdvice() {
     });
     html += `</ul>`;
     resultBox.innerHTML = html;
+}
+
+const AI_WORKER_URL = "https://dog-profile-ai.a0976742137.workers.dev/";
+
+async function askAiAdvice() {
+    const breedEl = document.getElementById('breed');
+    const ageEl = document.getElementById('age');
+    const bodySizeEl = document.getElementById('bodySize');
+    const activityEl = document.getElementById('activity');
+    const weightVal = document.getElementById('weight').value.trim();
+    const notesVal = document.getElementById('notes').value.trim();
+
+    const aiBox = document.getElementById('ai-result-box');
+    const aiBody = document.getElementById('ai-reply-body');
+    const aiBtn = document.getElementById('ai-btn');
+
+    if (!breedEl.value || !ageEl.value || !bodySizeEl.value || !activityEl.value || !weightVal) {
+        aiBox.style.display = "block";
+        aiBody.textContent = i18n[currentLang]['ai-need-info'];
+        return;
+    }
+
+    aiBtn.disabled = true;
+    aiBtn.innerText = i18n[currentLang]['ai-loading'];
+    aiBox.style.display = "block";
+    aiBody.textContent = i18n[currentLang]['ai-loading'];
+
+    try {
+        const res = await fetch(AI_WORKER_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                breed: breedEl.options[breedEl.selectedIndex].text,
+                age: ageEl.options[ageEl.selectedIndex].text,
+                bodySize: bodySizeEl.options[bodySizeEl.selectedIndex].text,
+                activity: activityEl.options[activityEl.selectedIndex].text,
+                weight: weightVal,
+                notes: notesVal,
+                lang: currentLang
+            })
+        });
+
+        const data = await res.json();
+        if (!res.ok || !data.reply) {
+            throw new Error(data.error || "No reply");
+        }
+        aiBody.textContent = data.reply.replace(/\*\*/g, "").trim();
+    } catch (err) {
+        aiBody.textContent = `${i18n[currentLang]['ai-error']} (${err.message})`;
+    } finally {
+        aiBtn.disabled = false;
+        aiBtn.innerText = i18n[currentLang]['ai-btn'];
+    }
 }
 
 function readDogMood() {
