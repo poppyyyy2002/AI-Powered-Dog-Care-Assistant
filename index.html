@@ -269,7 +269,7 @@
         </div>
     </div>
 
-    <button type="button" class="ai-btn" id="ai-btn" onclick="askAiAdvice()" data-i18n="ai-btn">✨ Ask AI Vet Advice</button>
+    <button type="button" class="ai-btn" id="ai-btn" onclick="askAiAdvice()" data-i18n="ai-btn">👨🏻‍⚕️ AI Vet Advice</button>
 
     <div id="ai-result-box">
         <div class="ai-result-title" data-i18n="ai-title">🤖 AI Personalized Advice</div>
@@ -315,7 +315,7 @@ const i18n = {
         "error-num": "Please enter 0-100!", "logo-bubble": "Woof! ❤️", "logo-done": "Awesome! ✨", 
         "human_age": "Dog & Human Age Comparison", "age_col1": "Dog Age", "age_col2": "Human Age",
         "vet_title": "Professional Veterinary Advice",
-        "ai-btn": "✨ Ask AI Vet Advice", "ai-loading": "⏳ AI is thinking...",
+        "ai-btn": "👨🏻‍⚕️ AI Vet Advice", "ai-loading": "⏳ AI is thinking...",
         "ai-title": "🤖 AI Personalized Advice",
         "ai-need-info": "Please fill in the dog's breed, age, size, activity, and weight above first!",
         "ai-error": "Sorry, could not reach AI right now. Please try again later."
@@ -336,7 +336,7 @@ const i18n = {
         "error-num": "請輸入 0-100 之間的數字！", "logo-bubble": "汪！我愛你 ❤️", "logo-done": "填得好棒！✨", 
         "human_age": "狗與人類年齡對照表", "age_col1": "狗狗年齡", "age_col2": "人類年齡",
         "vet_title": "專業獸醫建議",
-        "ai-btn": "✨ AI 綜合分析建議", "ai-loading": "⏳ AI 正在分析建議中...",
+        "ai-btn": "👨🏻‍⚕️ AI 獸醫小建議", "ai-loading": "⏳ AI 正在分析建議中...",
         "ai-title": "🤖 AI 專屬照護建議",
         "ai-need-info": "請先填寫上方狗狗的品種、年齡、體型、活動量與體重，再點選 AI 分析喔！",
         "ai-error": "暫時無法連線到 AI 服務，請稍後再試。"
@@ -818,6 +818,8 @@ function populateBreeds() {
 
 function changeLang(lang) {
     currentLang = lang;
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if(i18n[lang][key]) el.innerText = i18n[lang][key];
