@@ -9,10 +9,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
     <style>
         body { 
-            background-color: #faefba; 
+            background-color: #FAA49A; 
             /* 優化：腳印背景裝飾（對稱雙腳印 + 微動態漫步效果） */
             background-image: 
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg transform='translate(45 45) rotate(-14) scale(0.54) translate(-50 -50)' fill='%23eab338' fill-opacity='0.34'%3E%3Cellipse cx='28' cy='44' rx='5.5' ry='7.5' transform='rotate(-22 28 44)'/%3E%3Cellipse cx='41' cy='33' rx='5.5' ry='8' transform='rotate(-8 41 33)'/%3E%3Cellipse cx='59' cy='33' rx='5.5' ry='8' transform='rotate(8 59 33)'/%3E%3Cellipse cx='72' cy='44' rx='5.5' ry='7.5' transform='rotate(22 72 44)'/%3E%3Cpath d='M50 47c7 0 15 8 15 16 0 6-5 9-10 8-3-.5-4-2-5-2s-2 1.5-5 2c-5 1-10-2-10-8 0-8 8-16 15-16z'/%3E%3C/g%3E%3Cg transform='translate(135 135) rotate(16) scale(0.54) translate(-50 -50)' fill='%23eab338' fill-opacity='0.34'%3E%3Cellipse cx='28' cy='44' rx='5.5' ry='7.5' transform='rotate(-22 28 44)'/%3E%3Cellipse cx='41' cy='33' rx='5.5' ry='8' transform='rotate(-8 41 33)'/%3E%3Cellipse cx='59' cy='33' rx='5.5' ry='8' transform='rotate(8 59 33)'/%3E%3Cellipse cx='72' cy='44' rx='5.5' ry='7.5' transform='rotate(22 72 44)'/%3E%3Cpath d='M50 47c7 0 15 8 15 16 0 6-5 9-10 8-3-.5-4-2-5-2s-2 1.5-5 2c-5 1-10-2-10-8 0-8 8-16 15-16z'/%3E%3C/g%3E%3C/svg%3E");
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg transform='translate(45 45) rotate(-14) scale(0.54) translate(-50 -50)' fill='%23C4391D' fill-opacity='0.16'%3E%3Cellipse cx='28' cy='44' rx='5.5' ry='7.5' transform='rotate(-22 28 44)'/%3E%3Cellipse cx='41' cy='33' rx='5.5' ry='8' transform='rotate(-8 41 33)'/%3E%3Cellipse cx='59' cy='33' rx='5.5' ry='8' transform='rotate(8 59 33)'/%3E%3Cellipse cx='72' cy='44' rx='5.5' ry='7.5' transform='rotate(22 72 44)'/%3E%3Cpath d='M50 47c7 0 15 8 15 16 0 6-5 9-10 8-3-.5-4-2-5-2s-2 1.5-5 2c-5 1-10-2-10-8 0-8 8-16 15-16z'/%3E%3C/g%3E%3Cg transform='translate(135 135) rotate(16) scale(0.54) translate(-50 -50)' fill='%23C4391D' fill-opacity='0.16'%3E%3Cellipse cx='28' cy='44' rx='5.5' ry='7.5' transform='rotate(-22 28 44)'/%3E%3Cellipse cx='41' cy='33' rx='5.5' ry='8' transform='rotate(-8 41 33)'/%3E%3Cellipse cx='59' cy='33' rx='5.5' ry='8' transform='rotate(8 59 33)'/%3E%3Cellipse cx='72' cy='44' rx='5.5' ry='7.5' transform='rotate(22 72 44)'/%3E%3Cpath d='M50 47c7 0 15 8 15 16 0 6-5 9-10 8-3-.5-4-2-5-2s-2 1.5-5 2c-5 1-10-2-10-8 0-8 8-16 15-16z'/%3E%3C/g%3E%3C/svg%3E");
             background-size: 180px 180px;
             background-repeat: repeat;
             animation: pawWalk 22s linear infinite;
@@ -26,16 +26,16 @@
 
         .lang-switch { position: absolute; top: 20px; right: 20px; display: flex; gap: 10px; z-index: 10; }
         .lang-btn {
-            background: white; border: 2px solid #3ebc8e; color: #3ebc8e;
+            background: #FCE4E0; border: 2px solid #C4391D; color: #C4391D;
             padding: 6px 15px; border-radius: 20px; cursor: pointer;
             font-weight: 600; font-size: 13px; transition: 0.3s;
         }
-        .lang-btn.active { background: #3ebc8e; color: white; }
+        .lang-btn.active { background: #C4391D; color: #FAA49A; }
 
         .card { 
-            background: rgba(255, 255, 255, 0.95); width: 100%; max-width: 550px;
-            border-radius: 35px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
-            padding: 40px; border: 4px solid #fff; box-sizing: border-box; margin-bottom: 20px;
+            background: #FCE4E0; width: 100%; max-width: 550px;
+            border-radius: 35px; box-shadow: 0 15px 35px rgba(196, 57, 29, 0.16);
+            padding: 40px; border: 4px solid #C4391D; box-sizing: border-box; margin-bottom: 20px;
             position: relative; animation: fadeInUp 0.6s ease-out;
         }
 
@@ -63,7 +63,7 @@
         }
 
         .bubble {
-            position: absolute; top: -20px; right: -30px; background: #3ebc8e; color: white;
+            position: absolute; top: -20px; right: -30px; background: #C4391D; color: #FCE4E0;
             padding: 8px 15px; border-radius: 20px; font-size: 12px; font-weight: 600;
             opacity: 0; transform: translateY(10px); transition: 0.3s; pointer-events: none;
             white-space: nowrap; z-index: 6;
@@ -71,7 +71,7 @@
         .dog-logo:hover .bubble, .bubble.show { opacity: 1; transform: translateY(0); }
 
         .heart {
-            position: absolute; font-size: 20px; color: #ff6b6b; pointer-events: none;
+            position: absolute; font-size: 20px; color: #C4391D; pointer-events: none;
             animation: floatUp 1s ease-out forwards; z-index: 100;
         }
         @keyframes floatUp {
@@ -87,10 +87,10 @@
             100% { transform: rotate(0deg); }
         }
 
-        h2 { text-align: center; color: #3ebc8e; font-family: 'Fredoka', sans-serif; font-size: 42px; margin: 10px 0 5px 0; position: relative; z-index: 1; }
-        .author-tag { text-align: center; color: #BEBEBE; font-size: 13px; margin-bottom: 35px; display: block; position: relative; z-index: 1; }
+        h2 { text-align: center; color: #C4391D; font-family: 'Fredoka', sans-serif; font-size: 42px; margin: 10px 0 5px 0; position: relative; z-index: 1; }
+        .author-tag { text-align: center; color: rgba(196, 57, 29, 0.65); font-size: 13px; margin-bottom: 35px; display: block; position: relative; z-index: 1; }
 
-        label { font-weight: 600; color: #7B7B7B; display: block; margin-top: 22px; font-size: 14px; }
+        label { font-weight: 600; color: #9e2c15; display: block; margin-top: 22px; font-size: 14px; }
         .form-row {
             display: grid;
             grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -102,35 +102,35 @@
             .form-row { grid-template-columns: 1fr; gap: 0; }
         }
         select, input { 
-            width: 100%; padding: 14px; margin-top: 10px; border: 2px solid #fcf2d1; 
-            border-radius: 15px; background-color: #fffdf5; font-size: 15px; outline: none;
+            width: 100%; padding: 14px; margin-top: 10px; border: 2px solid #FAA49A; 
+            border-radius: 15px; background-color: #fff6f4; font-size: 15px; outline: none;
             font-family: 'Poppins', sans-serif; color: #444; box-sizing: border-box; transition: 0.3s;
         }
-        select:focus, input:focus { border-color: #f7bf6e; background-color: #fff; }
+        select:focus, input:focus { border-color: #C4391D; background-color: #fff; }
 
         #result-box { 
-            margin-top: 40px; padding: 30px; border-radius: 25px; background-color: #fff; 
-            border: 2px dashed #3ebc8e; color: #444; line-height: 1.8; display: none; font-size: 15px;
+            margin-top: 40px; padding: 30px; border-radius: 25px; background-color: #fff6f4; 
+            border: 2px dashed #C4391D; color: #444; line-height: 1.8; display: none; font-size: 15px;
         }
 
         .advice-header {
             text-align: center; font-weight: 600; padding: 10px 20px; border-radius: 50px; 
             display: block; width: fit-content; margin: 0 auto 20px auto; font-size: 15px;
-            background-color: #fef4d1; color: #b58105; border: 1px solid #f7bf6e;
+            background-color: #FAA49A; color: #C4391D; border: 1px solid #C4391D;
         }
 
         .age-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 13px; }
-        .age-table th, .age-table td { border: 1px solid #eee; padding: 10px; text-align: center; }
-        .age-table th { background-color: #f9f9f9; color: #7B7B7B; }
-        .match-highlight { background-color: rgba(247, 191, 110, 0.2); color: #e67e22; font-weight: 600; border: 2.5px solid #f7bf6e !important; }
+        .age-table th, .age-table td { border: 1px solid #FAA49A; padding: 10px; text-align: center; }
+        .age-table th { background-color: #FAA49A; color: #C4391D; }
+        .match-highlight { background-color: rgba(250, 164, 154, 0.35); color: #C4391D; font-weight: 600; border: 2.5px solid #C4391D !important; }
 
         .vet-list { list-style: none; padding: 0; margin: 10px 0 0 0; }
         .vet-list li { position: relative; padding: 6px 12px 6px 26px; margin-bottom: 8px; border-radius: 12px; line-height: 1.65; }
-        .vet-list li::before { content: '•'; position: absolute; left: 10px; color: #3ebc8e; font-weight: bold; }
+        .vet-list li::before { content: '•'; position: absolute; left: 10px; color: #C4391D; font-weight: bold; }
         .vet-list li.vet-important {
-            background-color: #fff4e0;
-            border-left: 4px solid #e67e22;
-            color: #a84300;
+            background-color: rgba(250, 164, 154, 0.45);
+            border-left: 4px solid #C4391D;
+            color: #9c2710;
             font-weight: 600;
             padding: 8px 12px 8px 14px;
         }
@@ -138,31 +138,31 @@
 
         .ai-btn {
             width: 100%; margin-top: 22px; padding: 13px 20px; border: none; border-radius: 15px;
-            background-color: #3ebc8e; color: white; font-family: 'Poppins', sans-serif;
+            background-color: #C4391D; color: white; font-family: 'Poppins', sans-serif;
             font-size: 15px; font-weight: 600; cursor: pointer; transition: 0.3s;
-            box-shadow: 0 6px 15px rgba(62, 188, 142, 0.22);
+            box-shadow: 0 6px 15px rgba(196, 57, 29, 0.24);
         }
-        .ai-btn:hover { background-color: #32a379; transform: translateY(-2px); }
-        .ai-btn:disabled { background-color: #a8dcc7; cursor: not-allowed; transform: none; }
+        .ai-btn:hover { background-color: #a82e15; transform: translateY(-2px); }
+        .ai-btn:disabled { background-color: #FAA49A; cursor: not-allowed; transform: none; }
 
         #ai-result-box {
             margin-top: 20px; padding: 24px; border-radius: 25px;
-            background-color: #f6fcf9; border: 2px solid #b8ebd5;
+            background-color: #fff6f4; border: 2px solid #FAA49A;
             color: #444; line-height: 1.75; display: none; font-size: 14.5px;
         }
         .ai-result-title {
-            font-weight: 600; color: #2d9670; margin-bottom: 10px;
+            font-weight: 600; color: #C4391D; margin-bottom: 10px;
             display: flex; align-items: center; gap: 6px; font-size: 15px;
         }
         .ai-reply-body { white-space: pre-wrap; }
 
-        .game-section { border-top: 2.5px solid #faefba; margin-top: 40px; padding-top: 30px; text-align: center; }
-        .game-title { font-family: 'Fredoka', sans-serif; color: #f7bf6e; font-size: 26px; margin-bottom: 10px; font-weight: bold; }
-        .game-desc { font-size: 13px; color: #999; margin-bottom: 20px; }
+        .game-section { border-top: 2.5px solid #FAA49A; margin-top: 40px; padding-top: 30px; text-align: center; }
+        .game-title { font-family: 'Fredoka', sans-serif; color: #C4391D; font-size: 26px; margin-bottom: 10px; font-weight: bold; }
+        .game-desc { font-size: 13px; color: #9e2c15; opacity: 0.8; margin-bottom: 20px; }
         .game-input-group { display: flex; gap: 10px; justify-content: center; }
         .game-input { width: 90px !important; margin-top: 0 !important; text-align: center; border-radius: 12px; }
-        .game-btn { background-color: #f7bf6e; color: white; border: none; padding: 10px 25px; border-radius: 12px; font-family: 'Poppins', sans-serif; font-weight: 600; cursor: pointer; transition: 0.3s; }
-        .game-btn:hover { background-color: #e67e22; transform: translateY(-2px); }
+        .game-btn { background-color: #C4391D; color: white; border: none; padding: 10px 25px; border-radius: 12px; font-family: 'Poppins', sans-serif; font-weight: 600; cursor: pointer; transition: 0.3s; }
+        .game-btn:hover { background-color: #a82e15; transform: translateY(-2px); }
         #mood-result { margin-top: 25px; font-weight: 600; color: #444; min-height: 45px; font-size: 17px; padding: 0 10px; }
 
         /* 優化：自定義繪製表情反饋機制 */
@@ -187,9 +187,9 @@
         /* 生氣（預設黑色，滑入/選取變紅色） */
         .angry::before { width: 10px; height: 3px; left: 6px; top: 14px; transform: rotate(20deg); box-shadow: 18px -6px 0 #000; }
         .angry-after { position: absolute; width: 14px; height: 7px; border: 3px solid #000; border-bottom: 0; border-radius: 10px 10px 0 0; left: 50%; transform: translateX(-50%); top: 24px; transition: 0.2s; }
-        .angry:hover, .angry.selected { border-color: #e74c3c; }
-        .angry:hover::before, .angry.selected::before { background: #e74c3c; box-shadow: 18px -6px 0 #e74c3c; }
-        .angry:hover .angry-after, .angry.selected .angry-after { border-color: #e74c3c; }
+        .angry:hover, .angry.selected { border-color: #C4391D; }
+        .angry:hover::before, .angry.selected::before { background: #C4391D; box-shadow: 18px -6px 0 #C4391D; }
+        .angry:hover .angry-after, .angry.selected .angry-after { border-color: #C4391D; }
 
         .draw-face:hover { transform: scale(1.15); }
     </style>
@@ -269,10 +269,10 @@
         </div>
     </div>
 
-    <button type="button" class="ai-btn" id="ai-btn" onclick="askAiAdvice()" data-i18n="ai-btn">👨🏻‍⚕️ AI Vet Advice</button>
+    <button type="button" class="ai-btn" id="ai-btn" onclick="askAiAdvice()" data-i18n="ai-btn">GO!</button>
 
     <div id="ai-result-box">
-        <div class="ai-result-title" data-i18n="ai-title">🤖 AI Personalized Advice</div>
+        <div class="ai-result-title" data-i18n="ai-title">AI Personalized Advice</div>
         <div id="ai-reply-body" class="ai-reply-body"></div>
     </div>
 
@@ -315,8 +315,8 @@ const i18n = {
         "error-num": "Please enter 0-100!", "logo-bubble": "Woof! ❤️", "logo-done": "Awesome! ✨", 
         "human_age": "Dog & Human Age Comparison", "age_col1": "Dog Age", "age_col2": "Human Age",
         "vet_title": "Professional Veterinary Advice",
-        "ai-btn": "👨🏻‍⚕️ AI Vet Advice", "ai-loading": "⏳ AI is thinking...",
-        "ai-title": "🤖 AI Personalized Advice",
+        "ai-btn": "GO!", "ai-loading": "⏳ AI is thinking...",
+        "ai-title": "AI Personalized Advice",
         "ai-need-info": "Please fill in the dog's breed, age, size, activity, and weight above first!",
         "ai-error": "Sorry, could not reach AI right now. Please try again later."
     },
@@ -336,8 +336,8 @@ const i18n = {
         "error-num": "請輸入 0-100 之間的數字！", "logo-bubble": "汪！我愛你 ❤️", "logo-done": "填得好棒！✨", 
         "human_age": "狗與人類年齡對照表", "age_col1": "狗狗年齡", "age_col2": "人類年齡",
         "vet_title": "專業獸醫建議",
-        "ai-btn": "👨🏻‍⚕️ AI 獸醫小建議", "ai-loading": "⏳ AI 正在分析建議中...",
-        "ai-title": "🤖 AI 專屬照護建議",
+        "ai-btn": "GO!", "ai-loading": "⏳ AI 正在分析建議中...",
+        "ai-title": "AI 專屬照護建議",
         "ai-need-info": "請先填寫上方狗狗的品種、年齡、體型、活動量與體重，再點選 AI 分析喔！",
         "ai-error": "暫時無法連線到 AI 服務，請稍後再試。"
     }
