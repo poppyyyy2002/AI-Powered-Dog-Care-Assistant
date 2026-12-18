@@ -116,9 +116,11 @@
 
         .advice-header {
             text-align: center; font-weight: 600; padding: 10px 20px; border-radius: 50px; 
-            display: block; width: fit-content; margin: 0 auto 20px auto; font-size: 15px;
+            display: flex; align-items: center; gap: 6px; width: fit-content; margin: 0 auto 20px auto; font-size: 15px;
             background-color: #feded3; color: #5c4033; border: 1px solid rgba(92, 64, 51, 0.2);
         }
+        .result-section-title { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+        .inline-icon { vertical-align: -3px; margin-right: 5px; flex-shrink: 0; }
 
         .age-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 13px; }
         .age-table th, .age-table td { border: 1px solid rgba(92, 64, 51, 0.15); padding: 10px; text-align: center; }
@@ -135,13 +137,16 @@
             font-weight: 600;
             padding: 8px 12px 8px 14px;
         }
-        .vet-list li.vet-important::before { content: none; }
+        .vet-list li.vet-important::before,
+        .vet-list li.vet-bulb::before { content: none; }
+        .vet-list li.vet-bulb { padding-left: 12px; }
 
         .ai-btn {
             width: 100%; margin-top: 22px; padding: 13px 20px; border: none; border-radius: 15px;
             background-color: #5c4033; color: #fffaf7; font-family: 'Poppins', sans-serif;
             font-size: 15px; font-weight: 600; cursor: pointer; transition: 0.3s;
             box-shadow: 0 6px 16px rgba(92, 64, 51, 0.18);
+            display: inline-flex; align-items: center; justify-content: center; gap: 7px;
         }
         .ai-btn:hover { background-color: #473026; transform: translateY(-2px); }
         .ai-btn:disabled { background-color: #b8a49c; cursor: not-allowed; transform: none; }
@@ -153,7 +158,8 @@
         }
         .ai-result-title {
             font-weight: 600; color: #5c4033; margin-bottom: 10px;
-            display: flex; align-items: center; gap: 6px; font-size: 15px;
+            display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 15px;
+            text-align: center;
         }
         .ai-reply-body { white-space: pre-wrap; }
 
@@ -360,11 +366,11 @@ const i18n = {
         "act-boss": "Boss level (Unlimited energy)", "label-weight": "Current Weight (kg)",
         "label-notes": "Additional Notes",
         "game-title": "Doggy Mood Quiz", "game-desc": "Pick a number (0-100) to see how your dog feels!",
-        "game-btn": "Check Mood", "quick-advice": "⭐️ A small suggestion",
+        "game-btn": "Check Mood", "quick-advice": "A small suggestion",
         "error-num": "Please enter 0-100!", "logo-bubble": "Woof! ❤️", "logo-done": "Awesome! ✨", 
         "human_age": "Dog & Human Age Comparison", "age_col1": "Dog Age", "age_col2": "Human Age",
         "vet_title": "Professional Veterinary Advice",
-        "ai-btn": "GO!", "ai-loading": "⏳ AI is thinking...",
+        "ai-btn": "GO!", "ai-loading": "AI is thinking...",
         "ai-title": "AI Personalized Advice",
         "ai-need-info": "Please fill in the dog's breed, age, size, activity, and weight above first!",
         "ai-error": "Sorry, could not reach AI right now. Please try again later."
@@ -381,11 +387,11 @@ const i18n = {
         "act-boss": "大魔王等級 (用不完的體力)", "label-weight": "目前體重 (kg)",
         "label-notes": "其他備註",
         "game-title": "Doggy Mood Quiz", "game-desc": "輸入 0-100 的數字，看看狗狗今天的心情！",
-        "game-btn": "查看心情", "quick-advice": "⭐️ 小小建議",
+        "game-btn": "查看心情", "quick-advice": "小小建議",
         "error-num": "請輸入 0-100 之間的數字！", "logo-bubble": "汪！我愛你 ❤️", "logo-done": "填得好棒！✨", 
         "human_age": "狗與人類年齡對照表", "age_col1": "狗狗年齡", "age_col2": "人類年齡",
         "vet_title": "專業獸醫建議",
-        "ai-btn": "GO!", "ai-loading": "⏳ AI 正在分析建議中...",
+        "ai-btn": "GO!", "ai-loading": "AI 正在分析建議中...",
         "ai-title": "AI 專屬照護建議",
         "ai-need-info": "請先填寫上方狗狗的品種、年齡、體型、活動量與體重，再點選 AI 分析喔！",
         "ai-error": "暫時無法連線到 AI 服務，請稍後再試。"
@@ -907,6 +913,15 @@ function calculateHumanAge(dogAge, size) {
     return 24 + (dogAge - 2) * factor;
 }
 
+const resultIcons = {
+    star: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg>`,
+    chart: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><rect x="6" y="12" width="3" height="8" rx="1"/><rect x="11" y="7" width="3" height="13" rx="1"/><rect x="16" y="10" width="3" height="10" rx="1"/></svg>`,
+    vet: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4v5a4.5 4.5 0 0 0 9 0V4"/><path d="M9 13.5V16a4.5 4.5 0 0 0 9 0v-2"/><circle cx="18" cy="12" r="2"/><path d="M4.5 4h2M11.5 4h2"/></svg>`,
+    alert: `<svg class="inline-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9L2.5 17.5A2 2 0 0 0 4.2 20.5h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4"/><circle cx="12" cy="16.8" r="0.6" fill="#5c4033"/></svg>`,
+    bulb: `<svg class="inline-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.8 10.6c.7.6 1.2 1.4 1.3 2.4h5c.1-1 .6-1.8 1.3-2.4A6 6 0 0 0 12 3z"/></svg>`,
+    hourglass: `<svg class="inline-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 21h12"/><path d="M7 3v4.2c0 1.6 1.8 3.2 5 4.8-3.2 1.6-5 3.2-5 4.8V21"/><path d="M17 3v4.2c0 1.6-1.8 3.2-5 4.8 3.2 1.6 5 3.2 5 4.8V21"/></svg>`
+};
+
 function generateAdvice() {
     const breed = document.getElementById('breed').value;
     const ageVal = parseFloat(document.getElementById('age').value);
@@ -929,24 +944,33 @@ function generateAdvice() {
     resultBox.style.display = "block";
     const hAge = calculateHumanAge(ageVal, bodySize);
     
-    let html = `<span class="advice-header">${i18n[currentLang]['quick-advice']}</span>`;
-    html += `<b>📊 ${i18n[currentLang].human_age}</b>`;
+    let html = `<span class="advice-header">${resultIcons.star}${i18n[currentLang]['quick-advice']}</span>`;
+    html += `<span class="result-section-title">${resultIcons.chart}${i18n[currentLang].human_age}</span>`;
     html += `<table class="age-table"><tr><th>Age</th><th>Human</th></tr><tr class="match-highlight"><td>${ageVal}</td><td>~ ${hAge}</td></tr></table><br>`;
-    html += `<b>🩺 ${i18n[currentLang].vet_title}</b><ul class="vet-list">`;
+    html += `<span class="result-section-title">${resultIcons.vet}${i18n[currentLang].vet_title}</span><ul class="vet-list">`;
     const tips = [...(breedData[currentLang][breed] || [])];
     if (ageVal <= 1) tips.push({ text: extraReminders[currentLang].puppy, important: true });
     else if (ageVal >= 10) tips.push({ text: extraReminders[currentLang].senior, important: true });
-    else tips.push({ text: extraReminders[currentLang].adult });
+    else tips.push({ text: extraReminders[currentLang].adult, bulb: true });
 
-    if (activityVal === 'old' || activityVal === 'lazy') tips.push({ text: extraReminders[currentLang].lowActivity });
+    if (activityVal === 'old' || activityVal === 'lazy') tips.push({ text: extraReminders[currentLang].lowActivity, bulb: true });
     else if (activityVal === 'hyper' || activityVal === 'boss') tips.push({ text: extraReminders[currentLang].active, important: true });
 
     if (bodySize === 'mini' || bodySize === 'small') tips.push({ text: extraReminders[currentLang].smallSize, important: true });
     else if (bodySize === 'large' || bodySize === 'giant') tips.push({ text: extraReminders[currentLang].largeSize, important: true });
 
     tips.forEach(t => {
-        const cls = t.important ? ' class="vet-important"' : '';
-        html += `<li${cls}>${t.text}</li>`;
+        const cleanText = t.text.replace(/^(⚠️|💡)\s*/, '');
+        let cls = '';
+        let iconHtml = '';
+        if (t.important) {
+            cls = ' class="vet-important"';
+            iconHtml = resultIcons.alert;
+        } else if (t.bulb) {
+            cls = ' class="vet-bulb"';
+            iconHtml = resultIcons.bulb;
+        }
+        html += `<li${cls}>${iconHtml}${cleanText}</li>`;
     });
     html += `</ul>`;
     resultBox.innerHTML = html;
@@ -973,9 +997,9 @@ async function askAiAdvice() {
     }
 
     aiBtn.disabled = true;
-    aiBtn.innerText = i18n[currentLang]['ai-loading'];
+    aiBtn.innerHTML = `${resultIcons.hourglass}<span>${i18n[currentLang]['ai-loading']}</span>`;
     aiBox.style.display = "block";
-    aiBody.textContent = i18n[currentLang]['ai-loading'];
+    aiBody.innerHTML = `${resultIcons.hourglass}${i18n[currentLang]['ai-loading']}`;
 
     try {
         const res = await fetch(AI_WORKER_URL, {
