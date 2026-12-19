@@ -163,6 +163,84 @@
         }
         .ai-reply-body { white-space: pre-wrap; }
 
+        .progress-wrap { margin-bottom: 10px; }
+        .progress-meta {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 12px; color: #8a736b; font-weight: 600; margin-bottom: 6px;
+        }
+        .progress-track {
+            width: 100%; height: 6px; border-radius: 99px;
+            background: rgba(254, 222, 211, 0.85); overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%; width: 0%; border-radius: 99px;
+            background: #5c4033; transition: width 0.35s ease;
+        }
+
+        .care-stats {
+            display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 12px; margin: 18px 0 20px 0;
+        }
+        .care-stat-card {
+            background: rgba(254, 222, 211, 0.42);
+            border: 1px solid rgba(92, 64, 51, 0.16);
+            border-radius: 16px; padding: 14px 12px; text-align: center;
+        }
+        .care-stat-label {
+            display: inline-flex; align-items: center; gap: 5px;
+            font-size: 12px; font-weight: 600; color: #6e554b; margin-bottom: 6px;
+        }
+        .care-stat-value {
+            font-family: 'Fredoka', sans-serif; font-size: 20px; font-weight: 600; color: #5c4033;
+        }
+        .care-stat-unit { font-size: 12px; color: #8a736b; margin-top: 2px; }
+        @media (max-width: 400px) {
+            .care-stats { grid-template-columns: 1fr; }
+        }
+
+        .ai-chat-thread {
+            display: flex; flex-direction: column; gap: 10px;
+            max-height: 300px; overflow-y: auto; padding-right: 2px;
+        }
+        .ai-msg {
+            padding: 12px 14px; border-radius: 16px; font-size: 14px; line-height: 1.65;
+            white-space: pre-wrap; word-break: break-word;
+        }
+        .ai-msg.ai {
+            background: #fff; border: 1px solid rgba(92, 64, 51, 0.14);
+            color: #4a342a; align-self: flex-start; max-width: 96%;
+        }
+        .ai-msg.user {
+            background: #5c4033; color: #fffaf7;
+            align-self: flex-end; max-width: 85%;
+        }
+        .ai-followup-row {
+            display: none; gap: 8px; margin-top: 12px; align-items: center;
+        }
+        .ai-followup-input {
+            flex: 1; margin-top: 0 !important; padding: 10px 14px !important;
+            border-radius: 12px !important; font-size: 13.5px !important; background: #fff !important;
+        }
+        .ai-followup-btn {
+            background: #5c4033; color: #fffaf7; border: none; border-radius: 12px;
+            padding: 10px 16px; font-family: 'Poppins', sans-serif; font-weight: 600;
+            font-size: 13.5px; cursor: pointer; transition: 0.2s; white-space: nowrap;
+        }
+        .ai-followup-btn:hover { background: #473026; }
+        .ai-followup-btn:disabled { background: #b8a49c; cursor: not-allowed; }
+
+        .game-btn-secondary {
+            background: #fffaf7; color: #5c4033; border: 1px solid rgba(92, 64, 51, 0.35);
+            padding: 10px 14px; border-radius: 12px; font-family: 'Poppins', sans-serif;
+            font-weight: 600; cursor: pointer; transition: 0.3s;
+            display: inline-flex; align-items: center; gap: 5px;
+        }
+        .game-btn-secondary:hover { background: #feded3; transform: translateY(-2px); }
+        .game-btn-secondary:disabled, .game-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+        #mood-feedback-text {
+            margin-top: 12px; font-size: 13px; color: #6e554b; font-weight: 600; min-height: 18px;
+        }
+
         .game-section { border-top: 1px solid rgba(92, 64, 51, 0.16); margin-top: 40px; padding-top: 30px; text-align: center; }
         .game-title { font-family: 'Fredoka', sans-serif; color: #5c4033; font-size: 26px; margin-bottom: 10px; font-weight: bold; display: flex; align-items: center; justify-content: center; gap: 8px; }
         .game-desc { font-size: 13px; color: #8a736b; margin-bottom: 20px; }
@@ -219,6 +297,16 @@
 
     <h2 data-i18n="title">Dog Profile</h2>
     <span class="author-tag">Made by Poppy H.</span>
+
+    <div class="progress-wrap">
+        <div class="progress-meta">
+            <span id="progress-label">Profile Progress</span>
+            <span id="progress-count">0 / 5</span>
+        </div>
+        <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+        </div>
+    </div>
 
     <div class="form-row">
         <div class="form-group">
@@ -322,7 +410,11 @@
 
     <div id="ai-result-box">
         <div class="ai-result-title" data-i18n="ai-title">AI Personalized Advice</div>
-        <div id="ai-reply-body" class="ai-reply-body"></div>
+        <div id="ai-chat-thread" class="ai-chat-thread"></div>
+        <div id="ai-followup-row" class="ai-followup-row">
+            <input type="text" id="ai-followup-input" class="ai-followup-input" placeholder="Ask a follow-up..." onkeydown="if(event.key==='Enter') sendFollowUp()">
+            <button type="button" id="ai-followup-btn" class="ai-followup-btn" onclick="sendFollowUp()" data-i18n="ai-send">Send</button>
+        </div>
     </div>
 
     <div id="result-box"></div>
@@ -338,15 +430,27 @@
         <div class="game-desc" data-i18n="game-desc">Pick a number (0-100) to see how your dog feels!</div>
         <div class="game-input-group">
             <input type="number" id="moodNumber" class="game-input" placeholder="0-100" min="0" max="100">
-            <button class="game-btn" onclick="readDogMood()" data-i18n="game-btn">Check Mood</button>
+            <button class="game-btn" id="mood-check-btn" onclick="readDogMood()" data-i18n="game-btn">Check Mood</button>
+            <button type="button" class="game-btn-secondary" id="mood-random-btn" onclick="rollRandomMood()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="4"/>
+                    <circle cx="8.5" cy="8.5" r="1" fill="currentColor"/>
+                    <circle cx="15.5" cy="8.5" r="1" fill="currentColor"/>
+                    <circle cx="12" cy="12" r="1" fill="currentColor"/>
+                    <circle cx="8.5" cy="15.5" r="1" fill="currentColor"/>
+                    <circle cx="15.5" cy="15.5" r="1" fill="currentColor"/>
+                </svg>
+                <span data-i18n="game-random">Random</span>
+            </button>
         </div>
         <div id="mood-result"></div>
         <!-- 優化：表情反饋機制（自定義繪製） -->
         <div id="feedback-section" class="feedback-group">
-            <div class="draw-face happy" onclick="selectFeedback(this)"></div>
-            <div class="draw-face neutral" onclick="selectFeedback(this)"></div>
-            <div class="draw-face angry" onclick="selectFeedback(this)"><div class="angry-after"></div></div>
+            <div class="draw-face happy" onclick="selectFeedback(this, 'happy')"></div>
+            <div class="draw-face neutral" onclick="selectFeedback(this, 'neutral')"></div>
+            <div class="draw-face angry" onclick="selectFeedback(this, 'angry')"><div class="angry-after"></div></div>
         </div>
+        <div id="mood-feedback-text"></div>
     </div>
 </div>
 
@@ -366,14 +470,21 @@ const i18n = {
         "act-boss": "Boss level (Unlimited energy)", "label-weight": "Current Weight (kg)",
         "label-notes": "Additional Notes",
         "game-title": "Doggy Mood Quiz", "game-desc": "Pick a number (0-100) to see how your dog feels!",
-        "game-btn": "Check Mood", "quick-advice": "A small suggestion",
+        "game-btn": "Check Mood", "game-random": "Random", "quick-advice": "A small suggestion",
         "error-num": "Please enter 0-100!", "logo-bubble": "Woof! ❤️", "logo-done": "Awesome! ✨", 
         "human_age": "Dog & Human Age Comparison", "age_col1": "Dog Age", "age_col2": "Human Age",
         "vet_title": "Professional Veterinary Advice",
+        "water_label": "Daily Water", "water_unit": "ml / day",
+        "kcal_label": "Daily Calories", "kcal_unit": "kcal / day",
+        "progress_label": "Profile Progress", "progress_done": "All set!",
         "ai-btn": "GO!", "ai-loading": "AI is thinking...",
-        "ai-title": "AI Personalized Advice",
+        "ai-title": "AI Personalized Advice", "ai-send": "Send",
+        "ai-followup-placeholder": "Ask a follow-up question...",
         "ai-need-info": "Please fill in the dog's breed, age, size, activity, and weight above first!",
-        "ai-error": "Sorry, could not reach AI right now. Please try again later."
+        "ai-error": "Sorry, could not reach AI right now. Please try again later.",
+        "fb-happy": "Yay! So glad you love it!",
+        "fb-neutral": "Got it! I'll try even harder next time.",
+        "fb-angry": "Oops! I'll read your pup's mood better."
     },
     zh: {
         title: "狗狗檔案", "label-breed": "狗狗品種", "opt-breed": "請選擇品種...",
@@ -387,14 +498,21 @@ const i18n = {
         "act-boss": "大魔王等級 (用不完的體力)", "label-weight": "目前體重 (kg)",
         "label-notes": "其他備註",
         "game-title": "Doggy Mood Quiz", "game-desc": "輸入 0-100 的數字，看看狗狗今天的心情！",
-        "game-btn": "查看心情", "quick-advice": "小小建議",
+        "game-btn": "查看心情", "game-random": "隨機抽", "quick-advice": "小小建議",
         "error-num": "請輸入 0-100 之間的數字！", "logo-bubble": "汪！我愛你 ❤️", "logo-done": "填得好棒！✨", 
         "human_age": "狗與人類年齡對照表", "age_col1": "狗狗年齡", "age_col2": "人類年齡",
         "vet_title": "專業獸醫建議",
+        "water_label": "每日建議飲水", "water_unit": "ml / 天",
+        "kcal_label": "每日參考熱量", "kcal_unit": "kcal / 天",
+        "progress_label": "填寫進度", "progress_done": "完成囉！",
         "ai-btn": "GO!", "ai-loading": "AI 正在分析建議中...",
-        "ai-title": "AI 專屬照護建議",
+        "ai-title": "AI 專屬照護建議", "ai-send": "送出",
+        "ai-followup-placeholder": "想繼續追問嗎？（例：可以吃蘋果嗎？）",
         "ai-need-info": "請先填寫上方狗狗的品種、年齡、體型、活動量與體重，再點選 AI 分析喔！",
-        "ai-error": "暫時無法連線到 AI 服務，請稍後再試。"
+        "ai-error": "暫時無法連線到 AI 服務，請稍後再試。",
+        "fb-happy": "太棒了！狗狗也覺得超開心",
+        "fb-neutral": "收到！下次會猜得更準的",
+        "fb-angry": "哎呀，再讓我多觀察一下狗狗心情"
     }
 };
 
@@ -879,11 +997,14 @@ function changeLang(lang) {
         const key = el.getAttribute('data-i18n');
         if(i18n[lang][key]) el.innerText = i18n[lang][key];
     });
+    const followInput = document.getElementById('ai-followup-input');
+    if (followInput) followInput.placeholder = i18n[lang]['ai-followup-placeholder'];
+    updateProgress();
     populateBreeds();
     generateAdvice();
 }
 
-function createHeart(e) {
+function createHeart(e, skipQuote = false) {
     const dogLogo = document.querySelector('.dog-logo');
     const icons = [
         `<svg width="22" height="22" viewBox="0 0 24 24" fill="#e07a68" stroke="#5c4033" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7-4.6-9-8.8C1.4 8.3 3.7 5 7 5c1.9 0 3.6 1 5 2.7C13.4 6 15.1 5 17 5c3.3 0 5.6 3.3 4 6.7-2 4.2-9 8.8-9 8.8z"/></svg>`,
@@ -903,7 +1024,7 @@ function createHeart(e) {
     dogLogo.appendChild(heart);
     setTimeout(() => heart.remove(), 1000);
 
-    rotateDogQuote();
+    if (!skipQuote) rotateDogQuote();
 }
 
 function calculateHumanAge(dogAge, size) {
@@ -919,10 +1040,65 @@ const resultIcons = {
     vet: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4v5a4.5 4.5 0 0 0 9 0V4"/><path d="M9 13.5V16a4.5 4.5 0 0 0 9 0v-2"/><circle cx="18" cy="12" r="2"/><path d="M4.5 4h2M11.5 4h2"/></svg>`,
     alert: `<svg class="inline-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9L2.5 17.5A2 2 0 0 0 4.2 20.5h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4"/><circle cx="12" cy="16.8" r="0.6" fill="#5c4033"/></svg>`,
     bulb: `<svg class="inline-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.8 10.6c.7.6 1.2 1.4 1.3 2.4h5c.1-1 .6-1.8 1.3-2.4A6 6 0 0 0 12 3z"/></svg>`,
-    hourglass: `<svg class="inline-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 21h12"/><path d="M7 3v4.2c0 1.6 1.8 3.2 5 4.8-3.2 1.6-5 3.2-5 4.8V21"/><path d="M17 3v4.2c0 1.6-1.8 3.2-5 4.8 3.2 1.6 5 3.2 5 4.8V21"/></svg>`
+    hourglass: `<svg class="inline-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 21h12"/><path d="M7 3v4.2c0 1.6 1.8 3.2 5 4.8-3.2 1.6-5 3.2-5 4.8V21"/><path d="M17 3v4.2c0 1.6-1.8 3.2-5 4.8 3.2 1.6 5 3.2 5 4.8V21"/></svg>`,
+    drop: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8C12 2.8 6 9.8 6 14a6 6 0 0 0 12 0c0-4.2-6-11.2-6-11.2z"/></svg>`,
+    flame: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c2 3.2 5.5 5.4 5.5 10.2a5.5 5.5 0 0 1-11 0c0-2.6 1.4-4.5 2.5-5.7-.2 1.7.8 2.8 2 2.8.8-2.2 1.2-4.6 1-7.3z"/></svg>`
 };
 
+let prevFilledCount = 0;
+let aiChatHistory = [];
+let moodRollTimer = null;
+
+function updateProgress() {
+    const breed = document.getElementById('breed').value;
+    const age = document.getElementById('age').value;
+    const bodySize = document.getElementById('bodySize').value;
+    const activity = document.getElementById('activity').value;
+    const weight = document.getElementById('weight').value.trim();
+
+    const filled = [breed, age, bodySize, activity, weight].filter(Boolean).length;
+    const pct = (filled / 5) * 100;
+    document.getElementById('progress-fill').style.width = `${pct}%`;
+    document.getElementById('progress-label').innerText = filled === 5
+        ? `${i18n[currentLang].progress_label} · ${i18n[currentLang].progress_done}`
+        : i18n[currentLang].progress_label;
+    document.getElementById('progress-count').innerText = `${filled} / 5`;
+
+    if (filled === 5 && prevFilledCount < 5) {
+        celebrateCompletion();
+    }
+    prevFilledCount = filled;
+}
+
+function celebrateCompletion() {
+    const dogLogo = document.querySelector('.dog-logo');
+    const rect = dogLogo.getBoundingClientRect();
+    for (let i = 0; i < 4; i++) {
+        setTimeout(() => {
+            createHeart({
+                clientX: rect.left + rect.width * (0.25 + i * 0.16),
+                clientY: rect.top + rect.height * 0.35
+            }, true);
+        }, i * 110);
+    }
+}
+
+function calculateDailyCare(weight, ageVal, activityVal) {
+    const minWater = Math.round(weight * 50);
+    const maxWater = Math.round(weight * 60);
+    const rer = 70 * Math.pow(weight, 0.75);
+    let factor = 1.6;
+    if (ageVal <= 1) factor = 2.0;
+    else if (activityVal === 'old') factor = 1.2;
+    else if (activityVal === 'lazy') factor = 1.3;
+    else if (activityVal === 'hyper') factor = 1.9;
+    else if (activityVal === 'boss') factor = 2.2;
+    const kcal = Math.round(rer * factor);
+    return { minWater, maxWater, kcal };
+}
+
 function generateAdvice() {
+    updateProgress();
     const breed = document.getElementById('breed').value;
     const ageVal = parseFloat(document.getElementById('age').value);
     const bodySize = document.getElementById('bodySize').value;
@@ -931,7 +1107,7 @@ function generateAdvice() {
     const resultBox = document.getElementById('result-box');
     const bubble = document.getElementById('dog-bubble');
 
-    if (!breed || isNaN(ageVal) || !bodySize || !activityVal || isNaN(weight)) {
+    if (!breed || isNaN(ageVal) || !bodySize || !activityVal || isNaN(weight) || weight <= 0) {
         isFormCompleted = false;
         resultBox.style.display = "none";
         bubble.classList.remove('show');
@@ -943,10 +1119,23 @@ function generateAdvice() {
     bubble.classList.add('show');
     resultBox.style.display = "block";
     const hAge = calculateHumanAge(ageVal, bodySize);
+    const care = calculateDailyCare(weight, ageVal, activityVal);
     
     let html = `<span class="advice-header">${resultIcons.star}${i18n[currentLang]['quick-advice']}</span>`;
     html += `<span class="result-section-title">${resultIcons.chart}${i18n[currentLang].human_age}</span>`;
-    html += `<table class="age-table"><tr><th>Age</th><th>Human</th></tr><tr class="match-highlight"><td>${ageVal}</td><td>~ ${hAge}</td></tr></table><br>`;
+    html += `<table class="age-table"><tr><th>Age</th><th>Human</th></tr><tr class="match-highlight"><td>${ageVal}</td><td>~ ${hAge}</td></tr></table>`;
+    html += `<div class="care-stats">
+        <div class="care-stat-card">
+            <div class="care-stat-label">${resultIcons.drop}<span>${i18n[currentLang].water_label}</span></div>
+            <div class="care-stat-value">${care.minWater}–${care.maxWater}</div>
+            <div class="care-stat-unit">${i18n[currentLang].water_unit}</div>
+        </div>
+        <div class="care-stat-card">
+            <div class="care-stat-label">${resultIcons.flame}<span>${i18n[currentLang].kcal_label}</span></div>
+            <div class="care-stat-value">~ ${care.kcal}</div>
+            <div class="care-stat-unit">${i18n[currentLang].kcal_unit}</div>
+        </div>
+    </div>`;
     html += `<span class="result-section-title">${resultIcons.vet}${i18n[currentLang].vet_title}</span><ul class="vet-list">`;
     const tips = [...(breedData[currentLang][breed] || [])];
     if (ageVal <= 1) tips.push({ text: extraReminders[currentLang].puppy, important: true });
@@ -978,6 +1167,20 @@ function generateAdvice() {
 
 const AI_WORKER_URL = "https://dog-profile-ai.a0976742137.workers.dev/";
 
+function appendChatMsg(role, text, isLoading = false) {
+    const thread = document.getElementById('ai-chat-thread');
+    const div = document.createElement('div');
+    div.className = `ai-msg ${role}`;
+    if (isLoading) {
+        div.innerHTML = `${resultIcons.hourglass}${text}`;
+    } else {
+        div.textContent = text;
+    }
+    thread.appendChild(div);
+    thread.scrollTop = thread.scrollHeight;
+    return div;
+}
+
 async function askAiAdvice() {
     const breedEl = document.getElementById('breed');
     const ageEl = document.getElementById('age');
@@ -987,19 +1190,25 @@ async function askAiAdvice() {
     const notesVal = document.getElementById('notes').value.trim();
 
     const aiBox = document.getElementById('ai-result-box');
-    const aiBody = document.getElementById('ai-reply-body');
+    const thread = document.getElementById('ai-chat-thread');
+    const followRow = document.getElementById('ai-followup-row');
     const aiBtn = document.getElementById('ai-btn');
 
     if (!breedEl.value || !ageEl.value || !bodySizeEl.value || !activityEl.value || !weightVal) {
         aiBox.style.display = "block";
-        aiBody.textContent = i18n[currentLang]['ai-need-info'];
+        thread.innerHTML = '';
+        appendChatMsg('ai', i18n[currentLang]['ai-need-info']);
+        followRow.style.display = "none";
         return;
     }
 
+    aiChatHistory = [];
+    thread.innerHTML = '';
+    aiBox.style.display = "block";
+    followRow.style.display = "none";
     aiBtn.disabled = true;
     aiBtn.innerHTML = `${resultIcons.hourglass}<span>${i18n[currentLang]['ai-loading']}</span>`;
-    aiBox.style.display = "block";
-    aiBody.innerHTML = `${resultIcons.hourglass}${i18n[currentLang]['ai-loading']}`;
+    const loadingMsg = appendChatMsg('ai', i18n[currentLang]['ai-loading'], true);
 
     try {
         const res = await fetch(AI_WORKER_URL, {
@@ -1020,12 +1229,71 @@ async function askAiAdvice() {
         if (!res.ok || !data.reply) {
             throw new Error(data.error || "No reply");
         }
-        aiBody.textContent = data.reply.replace(/\*\*/g, "").trim();
+        const replyText = data.reply.replace(/\*\*/g, "").trim();
+        loadingMsg.textContent = replyText;
+        aiChatHistory.push({ role: 'ai', text: replyText });
+        followRow.style.display = "flex";
     } catch (err) {
-        aiBody.textContent = `${i18n[currentLang]['ai-error']} (${err.message})`;
+        loadingMsg.textContent = `${i18n[currentLang]['ai-error']} (${err.message})`;
     } finally {
         aiBtn.disabled = false;
         aiBtn.innerText = i18n[currentLang]['ai-btn'];
+    }
+}
+
+async function sendFollowUp() {
+    const input = document.getElementById('ai-followup-input');
+    const btn = document.getElementById('ai-followup-btn');
+    const question = input.value.trim();
+    if (!question) return;
+
+    const breedEl = document.getElementById('breed');
+    const ageEl = document.getElementById('age');
+    const bodySizeEl = document.getElementById('bodySize');
+    const activityEl = document.getElementById('activity');
+    const weightVal = document.getElementById('weight').value.trim();
+    const notesVal = document.getElementById('notes').value.trim();
+
+    input.value = '';
+    input.disabled = true;
+    btn.disabled = true;
+    appendChatMsg('user', question);
+    aiChatHistory.push({ role: 'user', text: question });
+    const loadingMsg = appendChatMsg('ai', i18n[currentLang]['ai-loading'], true);
+
+    const recentHistory = aiChatHistory
+        .slice(-5, -1)
+        .map(m => `${m.role === 'user' ? '飼主追問' : '先前建議'}：${m.text}`)
+        .join('\n');
+    const combinedNotes = currentLang === 'zh'
+        ? `原始備註：${notesVal || '無'}\n${recentHistory}\n飼主最新追問（請直接針對此問題簡短清楚回答）：${question}`
+        : `Original notes: ${notesVal || 'None'}\n${recentHistory}\nLatest follow-up question (please answer directly and concisely): ${question}`;
+
+    try {
+        const res = await fetch(AI_WORKER_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                breed: breedEl.options[breedEl.selectedIndex].text,
+                age: ageEl.options[ageEl.selectedIndex].text,
+                bodySize: bodySizeEl.options[bodySizeEl.selectedIndex].text,
+                activity: activityEl.options[activityEl.selectedIndex].text,
+                weight: weightVal,
+                notes: combinedNotes,
+                lang: currentLang
+            })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.reply) throw new Error(data.error || "No reply");
+        const replyText = data.reply.replace(/\*\*/g, "").trim();
+        loadingMsg.textContent = replyText;
+        aiChatHistory.push({ role: 'ai', text: replyText });
+    } catch (err) {
+        loadingMsg.textContent = `${i18n[currentLang]['ai-error']} (${err.message})`;
+    } finally {
+        input.disabled = false;
+        btn.disabled = false;
+        input.focus();
     }
 }
 
@@ -1033,9 +1301,12 @@ function readDogMood() {
     const num = parseInt(document.getElementById('moodNumber').value);
     const moodDisplay = document.getElementById('mood-result');
     const feedbackSection = document.getElementById('feedback-section');
+    const fbText = document.getElementById('mood-feedback-text');
+    fbText.innerText = '';
+    document.querySelectorAll('.draw-face').forEach(face => face.classList.remove('selected'));
 
     if (isNaN(num) || num < 0 || num > 100) {
-        moodDisplay.innerHTML = `<span style='color:red;'>${i18n[currentLang]['error-num']}</span>`;
+        moodDisplay.innerHTML = `<span style='color:#c73c65;'>${i18n[currentLang]['error-num']}</span>`;
         feedbackSection.style.display = "none";
         return;
     }
@@ -1045,9 +1316,44 @@ function readDogMood() {
     feedbackSection.style.display = "flex";
 }
 
-function selectFeedback(el) {
+function rollRandomMood() {
+    const input = document.getElementById('moodNumber');
+    const checkBtn = document.getElementById('mood-check-btn');
+    const randomBtn = document.getElementById('mood-random-btn');
+    const moodDisplay = document.getElementById('mood-result');
+    const feedbackSection = document.getElementById('feedback-section');
+    document.getElementById('mood-feedback-text').innerText = '';
+
+    clearInterval(moodRollTimer);
+    checkBtn.disabled = true;
+    randomBtn.disabled = true;
+    feedbackSection.style.display = "none";
+    moodDisplay.innerText = '...';
+
+    const target = Math.floor(Math.random() * 101);
+    let ticks = 0;
+    const totalTicks = 14;
+    moodRollTimer = setInterval(() => {
+        ticks += 1;
+        if (ticks < totalTicks) {
+            input.value = Math.floor(Math.random() * 101);
+        } else {
+            clearInterval(moodRollTimer);
+            input.value = target;
+            checkBtn.disabled = false;
+            randomBtn.disabled = false;
+            readDogMood();
+        }
+    }, 55);
+}
+
+function selectFeedback(el, type) {
     document.querySelectorAll('.draw-face').forEach(face => face.classList.remove('selected'));
     el.classList.add('selected');
+    const map = { happy: 'fb-happy', neutral: 'fb-neutral', angry: 'fb-angry' };
+    if (map[type]) {
+        document.getElementById('mood-feedback-text').innerText = i18n[currentLang][map[type]];
+    }
 }
 
 const dogContainer = document.querySelector('.dog-logo-container');
@@ -1079,7 +1385,10 @@ cardEl.addEventListener('mouseleave', () => {
     dogLogoEl.style.transform = 'translate(0px, 0px)';
 });
 
-window.onload = populateBreeds;
+window.onload = () => {
+    populateBreeds();
+    updateProgress();
+};
 </script>
 </body>
 </html>
