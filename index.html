@@ -3,82 +3,304 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dog Profile Pro 🐾</title>
+    <title>Dog Profile Pro</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body { 
-            background-color: #feded3; 
-            /* 優化：腳印背景裝飾（對稱雙腳印 + 微動態漫步效果） */
-            background-image: 
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg transform='translate(45 45) rotate(-14) scale(0.54) translate(-50 -50)' fill='%23ffffff' fill-opacity='0.48'%3E%3Cellipse cx='28' cy='44' rx='5.5' ry='7.5' transform='rotate(-22 28 44)'/%3E%3Cellipse cx='41' cy='33' rx='5.5' ry='8' transform='rotate(-8 41 33)'/%3E%3Cellipse cx='59' cy='33' rx='5.5' ry='8' transform='rotate(8 59 33)'/%3E%3Cellipse cx='72' cy='44' rx='5.5' ry='7.5' transform='rotate(22 72 44)'/%3E%3Cpath d='M50 47c7 0 15 8 15 16 0 6-5 9-10 8-3-.5-4-2-5-2s-2 1.5-5 2c-5 1-10-2-10-8 0-8 8-16 15-16z'/%3E%3C/g%3E%3Cg transform='translate(135 135) rotate(16) scale(0.54) translate(-50 -50)' fill='%23ffffff' fill-opacity='0.48'%3E%3Cellipse cx='28' cy='44' rx='5.5' ry='7.5' transform='rotate(-22 28 44)'/%3E%3Cellipse cx='41' cy='33' rx='5.5' ry='8' transform='rotate(-8 41 33)'/%3E%3Cellipse cx='59' cy='33' rx='5.5' ry='8' transform='rotate(8 59 33)'/%3E%3Cellipse cx='72' cy='44' rx='5.5' ry='7.5' transform='rotate(22 72 44)'/%3E%3Cpath d='M50 47c7 0 15 8 15 16 0 6-5 9-10 8-3-.5-4-2-5-2s-2 1.5-5 2c-5 1-10-2-10-8 0-8 8-16 15-16z'/%3E%3C/g%3E%3C/svg%3E");
-            background-size: 180px 180px;
-            background-repeat: repeat;
-            animation: pawWalk 22s linear infinite;
-            font-family: 'Poppins', sans-serif;
-            display: flex; flex-direction: column; align-items: center; padding: 20px; margin: 0;
-        }
-        @keyframes pawWalk {
-            from { background-position: 0 0; }
-            to { background-position: 180px 180px; }
+        :root {
+            --bg-outer: #F1F0F6;
+            --surface: #FFFFFF;
+            --surface-soft: #F5F4F9;
+            --surface-muted: #EFEFF4;
+            --ink: #111111;
+            --ink-soft: #5A5A68;
+            --ink-muted: #8E8E9B;
+            --mint: #96F388;
+            --mint-deep: #255D1E;
+            --peach: #FFD3A8;
+            --peach-bar: #E57E3B;
+            --lavender: #E8CCFF;
+            --lavender-bar: #9A6ADF;
+            --yellow: #FFE05B;
+            --blue: #9CC8FF;
+            --pink: #FFB4E0;
+            --orange: #FF995A;
+            --coral: #FFDAD6;
+            --butter: #FFF3B8;
+            --radius-xl: 40px;
+            --radius-lg: 26px;
+            --radius-md: 20px;
+            --radius-sm: 15px;
         }
 
-        .lang-switch { position: absolute; top: 20px; right: 20px; display: flex; gap: 10px; z-index: 10; }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            background-color: var(--bg-outer);
+            font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--ink);
+            margin: 0;
+            padding: 20px 14px 110px 14px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Main Wellny App Shell */
+        .card {
+            background: var(--surface);
+            width: 100%;
+            max-width: 460px;
+            border-radius: var(--radius-xl);
+            box-shadow: 0 26px 65px rgba(17, 17, 36, 0.08);
+            padding: 22px 20px 28px 20px;
+            position: relative;
+            animation: fadeInUp 0.45s ease-out;
+        }
+        @media (max-width: 480px) {
+            body { padding: 0 0 100px 0; background: var(--surface); }
+            .card { border-radius: 0; box-shadow: none; padding: 18px 16px 28px 16px; max-width: 100%; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Top App Bar (Screen 2 style) */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .profile-chip {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            cursor: pointer;
+        }
+        .profile-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--surface-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .profile-avatar img {
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+        }
+        .profile-meta { min-width: 0; }
+        .profile-welcome {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--ink-muted);
+            line-height: 1.2;
+        }
+        .profile-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.3;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 180px;
+        }
+        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            background: var(--surface-soft);
+            padding: 3px;
+            border-radius: 99px;
+            gap: 2px;
+            flex-shrink: 0;
+        }
         .lang-btn {
-            background: #fffaf7; border: 1px solid rgba(92, 64, 51, 0.35); color: #5c4033;
-            padding: 6px 15px; border-radius: 20px; cursor: pointer;
-            font-weight: 600; font-size: 13px; transition: 0.3s;
+            background: transparent;
+            border: none;
+            color: var(--ink-soft);
+            padding: 6px 11px;
+            border-radius: 99px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 11.5px;
+            transition: 0.2s;
         }
-        .lang-btn.active { background: #5c4033; color: #fffaf7; border-color: #5c4033; }
-
-        .card { 
-            background: #fffaf7; width: 100%; max-width: 550px;
-            border-radius: 35px; box-shadow: 0 16px 40px rgba(92, 64, 51, 0.08);
-            padding: 40px; border: 1px solid rgba(92, 64, 51, 0.14); box-sizing: border-box; margin-bottom: 20px;
-            position: relative; animation: fadeInUp 0.6s ease-out;
+        .lang-btn.active {
+            background: var(--ink);
+            color: #FFFFFF;
         }
 
-        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        /* Screen 2 Greeting Header */
+        .date-stamp {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--ink-muted);
+            margin-bottom: 6px;
+        }
+        h2.hero-title {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.18;
+            color: var(--ink);
+            margin: 0 0 18px 0;
+            text-align: left;
+        }
 
-        .dog-logo-container { width: 180px; margin: 0 auto 15px auto; text-align: center; position: relative; }
-        .dog-logo { position: relative; z-index: 2; width: 180px; margin: 0 auto; transition: transform 0.2s ease-out; will-change: transform; }
-        .dog-logo img { width: 180px; height: auto; display: block; transition: transform 0.3s ease; cursor: pointer; }
+        /* Wellny Signature Flat Borderless Mood Row */
+        .mood-strip {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        .mood-char-btn {
+            background: transparent;
+            border: none;
+            padding: 6px 2px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: transform 0.2s ease;
+        }
+        .mood-char-btn:hover { transform: translateY(-3px) scale(1.06); }
+        .mood-char-btn svg {
+            width: 48px;
+            height: 48px;
+            display: block;
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+        .mood-char-btn.active svg {
+            transform: scale(1.12) rotate(-4deg);
+            filter: drop-shadow(0 6px 10px rgba(17, 17, 17, 0.14));
+        }
+        .mood-char-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--ink-soft);
+            transition: color 0.2s;
+            position: relative;
+        }
+        .mood-char-btn.active .mood-char-label {
+            color: var(--ink);
+            font-weight: 800;
+        }
+        .mood-char-btn.active .mood-char-label::after {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--ink);
+            margin: 3px auto 0 auto;
+        }
+
+        /* Screen 1 Interactive Dog Stage */
+        .dog-stage {
+            background: var(--surface-soft);
+            border-radius: var(--radius-lg);
+            padding: 16px 12px 10px 12px;
+            margin-bottom: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+        .dog-stage-accent {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.9;
+        }
+        .dog-stage-accent.a1 { top: 14px; left: 16px; width: 14px; height: 14px; border-radius: 50%; background: var(--mint); }
+        .dog-stage-accent.a2 { bottom: 18px; right: 18px; width: 18px; height: 18px; border-radius: 6px; background: var(--yellow); transform: rotate(16deg); }
+        .dog-stage-accent.a3 { top: 24px; right: 24px; width: 10px; height: 10px; border-radius: 50%; background: var(--lavender); }
+
+        .dog-logo-container {
+            width: 148px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+        }
+        .dog-logo {
+            position: relative;
+            z-index: 2;
+            width: 148px;
+            margin: 0 auto;
+            transition: transform 0.2s ease-out;
+            will-change: transform;
+        }
+        .dog-logo img {
+            width: 148px;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
         .dog-logo img:hover { animation: shake 0.5s ease-in-out; }
 
         .welcome-tag {
-            position: absolute; top: 42%; right: calc(100% + 10px);
+            position: absolute;
+            top: 44%;
+            right: calc(100% + 8px);
             transform: translateY(-50%);
-            font-size: 14px; font-weight: 700; color: #6e554b;
-            white-space: nowrap; pointer-events: none; z-index: 6;
-            opacity: 1; transition: opacity 0.25s ease, transform 0.25s ease;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ink);
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 6;
+            opacity: 1;
+            transition: opacity 0.25s ease, transform 0.25s ease;
         }
         .dog-logo:hover .welcome-tag,
         .bubble.show ~ .welcome-tag {
             opacity: 0;
             transform: translateY(-50%) translateX(6px);
         }
-        @media (max-width: 440px) {
-            .welcome-tag { font-size: 12px; right: calc(100% + 4px); }
-        }
 
         .bubble {
-            position: absolute; top: -20px; right: -30px; background: #5c4033; color: #fffaf7;
-            padding: 8px 15px; border-radius: 20px; font-size: 12px; font-weight: 600;
-            opacity: 0; transform: translateY(10px); transition: 0.3s; pointer-events: none;
-            white-space: nowrap; z-index: 6;
+            position: absolute;
+            top: -10px;
+            right: -28px;
+            background: var(--ink);
+            color: #FFFFFF;
+            padding: 7px 13px;
+            border-radius: 99px;
+            font-size: 11.5px;
+            font-weight: 700;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: 0.28s ease;
+            pointer-events: none;
+            white-space: nowrap;
+            z-index: 6;
         }
         .dog-logo:hover .bubble, .bubble.show { opacity: 1; transform: translateY(0); }
 
         .heart {
-            position: absolute; font-size: 20px; color: #5c4033; pointer-events: none;
-            animation: floatUp 1s ease-out forwards; z-index: 100;
+            position: absolute;
+            pointer-events: none;
+            animation: floatUp 1s ease-out forwards;
+            z-index: 100;
         }
         @keyframes floatUp {
             0% { transform: translate(0, 0) scale(1); opacity: 1; }
-            100% { transform: translate(var(--drift, 0px), -100px) scale(1.45); opacity: 0; }
+            100% { transform: translate(var(--drift, 0px), -90px) scale(1.35); opacity: 0; }
         }
-
         @keyframes shake {
             0% { transform: rotate(0deg); }
             25% { transform: rotate(5deg); }
@@ -87,648 +309,1420 @@
             100% { transform: rotate(0deg); }
         }
 
-        h2 { text-align: center; color: #5c4033; font-family: 'Fredoka', sans-serif; font-size: 42px; margin: 10px 0 5px 0; position: relative; z-index: 1; }
-        .author-tag { text-align: center; color: #a89088; font-size: 13px; margin-bottom: 35px; display: block; position: relative; z-index: 1; }
-
-        label { font-weight: 600; color: #6e554b; display: flex; align-items: center; gap: 6px; margin-top: 22px; font-size: 14px; }
-        .label-icon { flex-shrink: 0; display: block; }
-        .form-row {
+        /* Live 2-Column Pastel Bento Stat Cards (Screen 2 Sleep + Stress replica!) */
+        .bento-stats {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-            gap: 16px;
-            align-items: end;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
         }
-        .form-group { min-width: 0; }
-        @media (max-width: 400px) {
-            .form-row { grid-template-columns: 1fr; gap: 0; }
+        .bento-stat-card {
+            border-radius: var(--radius-lg);
+            padding: 16px 15px 15px 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 152px;
         }
-        select, input { 
-            width: 100%; padding: 14px; margin-top: 10px; border: 1px solid rgba(92, 64, 51, 0.18); 
-            border-radius: 15px; background-color: rgba(254, 222, 211, 0.28); font-size: 15px; outline: none;
-            font-family: 'Poppins', sans-serif; color: #4a342a; box-sizing: border-box; transition: 0.3s;
+        .bento-stat-card.peach { background: var(--peach); }
+        .bento-stat-card.lavender { background: var(--lavender); }
+        .bento-stat-head {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--ink);
         }
-        select:focus, input:focus { border-color: #5c4033; background-color: #fff; }
-
-        #result-box { 
-            margin-top: 40px; padding: 30px; border-radius: 25px; background-color: #fff; 
-            border: 1px dashed rgba(92, 64, 51, 0.32); color: #4a342a; line-height: 1.8; display: none; font-size: 15px;
+        .bento-bars {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 5px;
+            height: 46px;
+            margin: 14px 0 12px 0;
         }
-
-        .advice-header {
-            text-align: center; font-weight: 600; padding: 10px 20px; border-radius: 50px; 
-            display: flex; align-items: center; gap: 6px; width: fit-content; margin: 0 auto 20px auto; font-size: 15px;
-            background-color: #feded3; color: #5c4033; border: 1px solid rgba(92, 64, 51, 0.2);
+        .bento-bar {
+            flex: 1;
+            border-radius: 99px;
+            transition: height 0.45s cubic-bezier(.22,1,.36,1);
         }
-        .result-section-title { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
-        .inline-icon { vertical-align: -3px; margin-right: 5px; flex-shrink: 0; }
-
-        .age-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 13px; }
-        .age-table th, .age-table td { border: 1px solid rgba(92, 64, 51, 0.15); padding: 10px; text-align: center; }
-        .age-table th { background-color: rgba(254, 222, 211, 0.45); color: #6e554b; }
-        .match-highlight { background-color: rgba(254, 222, 211, 0.6); color: #5c4033; font-weight: 600; border: 1.5px solid #5c4033 !important; }
-
-        .vet-list { list-style: none; padding: 0; margin: 10px 0 0 0; }
-        .vet-list li { position: relative; padding: 6px 12px 6px 26px; margin-bottom: 8px; border-radius: 12px; line-height: 1.65; }
-        .vet-list li::before { content: '•'; position: absolute; left: 10px; color: #5c4033; font-weight: bold; }
-        .vet-list li.vet-important {
-            background-color: rgba(254, 222, 211, 0.58);
-            border-left: 3px solid #5c4033;
-            color: #473026;
+        .bento-stat-card.peach .bento-bar { background: var(--peach-bar); opacity: 0.78; }
+        .bento-stat-card.peach .bento-bar.hi { opacity: 1; }
+        .bento-stat-card.lavender .bento-bar { background: var(--lavender-bar); opacity: 0.52; }
+        .bento-stat-card.lavender .bento-bar.hi { opacity: 1; }
+        .bento-stat-num {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+            line-height: 1.05;
+        }
+        .bento-stat-unit {
+            font-size: 11.5px;
             font-weight: 600;
-            padding: 8px 12px 8px 14px;
+            color: rgba(17, 17, 17, 0.58);
+            margin-top: 2px;
         }
-        .vet-list li.vet-important::before,
-        .vet-list li.vet-bulb::before { content: none; }
-        .vet-list li.vet-bulb { padding-left: 12px; }
 
-        .ai-btn {
-            width: 100%; margin-top: 22px; padding: 13px 20px; border: none; border-radius: 15px;
-            background-color: #5c4033; color: #fffaf7; font-family: 'Poppins', sans-serif;
-            font-size: 15px; font-weight: 600; cursor: pointer; transition: 0.3s;
-            box-shadow: 0 6px 16px rgba(92, 64, 51, 0.18);
-            display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+        /* Owner Accordion & Multi-Dog Switcher */
+        .owner-card {
+            background: var(--surface-soft);
+            border-radius: 22px;
+            padding: 12px 15px;
+            margin-bottom: 10px;
         }
-        .ai-btn:hover { background-color: #473026; transform: translateY(-2px); }
-        .ai-btn:disabled { background-color: #b8a49c; cursor: not-allowed; transform: none; }
-
-        #ai-result-box {
-            margin-top: 20px; padding: 24px; border-radius: 25px;
-            background-color: rgba(254, 222, 211, 0.35); border: 1px solid rgba(92, 64, 51, 0.2);
-            color: #4a342a; line-height: 1.75; display: none; font-size: 14.5px;
-        }
-        .ai-result-title {
-            font-weight: 600; color: #5c4033; margin-bottom: 10px;
-            display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 15px;
-            text-align: center;
-        }
-        .ai-reply-body { white-space: pre-wrap; }
-
-        .pet-switcher-wrap { margin: 0 auto 18px auto; }
-        .pet-switcher {
-            display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+        .owner-toggle {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 2px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
             gap: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            color: var(--ink);
+            text-align: left;
         }
+        .owner-toggle-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+        .owner-icon-dot {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .owner-title-text { font-size: 13px; font-weight: 700; color: var(--ink); }
+        .owner-sub-text {
+            font-size: 11.5px;
+            color: var(--ink-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 240px;
+        }
+        .owner-chevron {
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+            color: var(--ink-soft);
+        }
+        .owner-card.open .owner-chevron { transform: rotate(180deg); }
+        .owner-body {
+            display: none;
+            padding-top: 12px;
+        }
+        .owner-card.open .owner-body { display: block; }
+
+        .pet-switcher-wrap { margin: 0 0 16px 0; }
+        .pet-switcher {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            align-items: center;
+            gap: 7px;
+            padding: 2px 0 4px 0;
+            scrollbar-width: none;
+        }
+        .pet-switcher::-webkit-scrollbar { display: none; }
         .pet-pill {
-            padding: 6px 14px; border-radius: 99px; font-size: 12.5px; font-weight: 600;
-            background: #fff; border: 1px solid rgba(92, 64, 51, 0.22); color: #6e554b;
-            cursor: pointer; transition: 0.2s; font-family: 'Poppins', sans-serif;
-            display: inline-flex; align-items: center; gap: 5px;
+            padding: 8px 14px;
+            border-radius: 99px;
+            font-size: 12.5px;
+            font-weight: 700;
+            background: var(--surface-soft);
+            border: none;
+            color: var(--ink-soft);
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
-        .pet-pill:hover { background: #feded3; color: #5c4033; }
-        .pet-pill.active {
-            background: #5c4033; border-color: #5c4033; color: #fffaf7;
-            box-shadow: 0 3px 10px rgba(92, 64, 51, 0.16);
-        }
+        .pet-pill:hover { background: var(--lavender); color: var(--ink); }
+        .pet-pill.active { background: var(--ink); color: #FFFFFF; }
         .pet-pill-add {
-            border-style: dashed; color: #5c4033; background: rgba(254, 222, 211, 0.28);
+            background: #FFFFFF;
+            color: var(--ink);
+            box-shadow: inset 0 0 0 1.5px #D6D5E0;
         }
         .pet-pill-del {
-            background: transparent; border: none; color: #a89088; font-size: 13px;
-            cursor: pointer; padding: 2px 5px; border-radius: 6px;
+            background: var(--coral);
+            border: none;
+            color: var(--ink);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
-        .pet-pill-del:hover { color: #a32f17; background: rgba(196, 57, 29, 0.08); }
         .pet-add-row {
-            display: none; gap: 8px; justify-content: center; align-items: center;
+            display: none;
+            gap: 8px;
+            align-items: center;
             margin-top: 10px;
         }
         .pet-add-row input {
-            width: 170px !important; margin-top: 0 !important; padding: 8px 12px !important;
-            font-size: 13px !important; border-radius: 12px !important; background: #fff !important;
+            flex: 1;
+            margin-top: 0 !important;
+            padding: 10px 14px !important;
+            font-size: 13px !important;
+            border-radius: 99px !important;
+            background: var(--surface-soft) !important;
         }
 
-        .id-controls {
-            background: #fff; border: 1px solid rgba(92, 64, 51, 0.14);
-            border-radius: 22px; padding: 18px; margin-bottom: 16px;
+        /* Mint Green Quiz Card (Screen 2 exact Yes/No Quiz replica!) */
+        .game-section {
+            background: var(--mint);
+            border-radius: var(--radius-lg);
+            padding: 18px 18px 20px 18px;
+            margin-bottom: 16px;
         }
-        .id-row {
-            display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-            gap: 10px; margin-bottom: 10px;
+        .quiz-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
         }
-        @media (max-width: 440px) {
-            .id-row { grid-template-columns: 1fr; }
+        .game-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--ink);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
-        .id-controls input, .id-controls select {
-            margin-top: 6px !important; padding: 10px 12px !important;
-            font-size: 13px !important; border-radius: 12px !important;
+        .quiz-badge {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--mint-deep);
+            background: rgba(255, 255, 255, 0.55);
+            padding: 4px 10px;
+            border-radius: 99px;
         }
-        .id-controls label { margin-top: 0; font-size: 12.5px; }
-        .id-photo-row {
-            display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px;
+        .game-desc {
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: var(--ink);
+            margin: 0 0 14px 0;
+            letter-spacing: -0.015em;
         }
-        .id-file-label {
-            display: inline-flex !important; align-items: center; gap: 6px;
-            margin-top: 0 !important; padding: 8px 14px; border-radius: 12px;
-            background: rgba(254, 222, 211, 0.45); border: 1px solid rgba(92, 64, 51, 0.2);
-            color: #5c4033; font-size: 12.5px !important; font-weight: 600; cursor: pointer;
-            transition: 0.2s;
+        .quiz-input-wrap {
+            margin-bottom: 10px;
         }
-        .id-file-label:hover { background: #feded3; }
-        .id-theme-row {
-            display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center;
+        .game-input {
+            width: 100% !important;
+            margin-top: 0 !important;
+            padding: 12px 16px !important;
+            text-align: center;
+            border-radius: 16px !important;
+            background: rgba(255, 255, 255, 0.85) !important;
+            border: none !important;
+            font-size: 16px !important;
+            font-weight: 800 !important;
+            color: var(--ink) !important;
         }
-        .id-theme-pill {
-            padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 600;
-            border: 1px solid rgba(92, 64, 51, 0.24); background: #fffaf7; color: #5c4033;
-            cursor: pointer; transition: 0.2s; font-family: 'Poppins', sans-serif;
-            display: inline-flex; align-items: center; gap: 6px;
+        .game-input-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
         }
-        .id-theme-pill.active { border-color: #5c4033; box-shadow: 0 0 0 2px rgba(92, 64, 51, 0.14); }
-        .id-swatch {
-            width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(92, 64, 51, 0.25);
-            display: inline-block;
+        .game-btn, .game-btn-secondary {
+            border: none;
+            padding: 12px 14px;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.18s ease, opacity 0.18s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
         }
-        .id-canvas-wrap {
-            border-radius: 22px; overflow: hidden;
-            box-shadow: 0 12px 28px rgba(92, 64, 51, 0.12);
-            border: 1px solid rgba(92, 64, 51, 0.12);
-            background: #fffaf7;
-        }
-        #id-card-canvas { width: 100%; height: auto; display: block; }
+        .game-btn { background: var(--ink); color: #FFFFFF; }
+        .game-btn-secondary { background: rgba(17, 17, 17, 0.88); color: #FFFFFF; }
+        .game-btn:hover, .game-btn-secondary:hover { transform: translateY(-2px); }
+        .game-btn:disabled, .game-btn-secondary:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 
-        .tab-nav {
-            display: flex; gap: 8px; padding: 5px; margin: 0 auto 24px auto;
-            background: rgba(254, 222, 211, 0.52); border-radius: 18px;
-            border: 1px solid rgba(92, 64, 51, 0.14);
+        #mood-result {
+            margin-top: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            font-size: 14.5px;
+            line-height: 1.5;
+            text-align: center;
+            min-height: 20px;
         }
-        .tab-btn {
-            flex: 1; padding: 10px 14px; border: none; border-radius: 13px;
-            background: transparent; color: #6e554b; font-family: 'Poppins', sans-serif;
-            font-size: 13.5px; font-weight: 600; cursor: pointer; transition: 0.25s;
-            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        .feedback-group {
+            display: none;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 14px;
         }
-        .tab-btn.active {
-            background: #5c4033; color: #fffaf7;
-            box-shadow: 0 4px 12px rgba(92, 64, 51, 0.16);
+        /* Wellny flat borderless feedback faces */
+        .draw-face {
+            width: 44px;
+            height: 44px;
+            border: none;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
+        .draw-face::before, .draw-face::after {
+            content: '';
+            position: absolute;
+            background: #111111;
+            height: 3px;
+            border-radius: 3px;
+        }
+        .happy { background: #FFFFFF; border-radius: 50%; }
+        .happy::before { width: 6px; height: 6px; border-radius: 50%; left: 11px; top: 14px; box-shadow: 16px 0 0 #111111; }
+        .happy::after { width: 18px; height: 9px; border: 3px solid #111111; border-top: 0; border-radius: 0 0 15px 15px; left: 50%; transform: translateX(-50%); top: 24px; background: transparent; }
+
+        .neutral { background: var(--yellow); border-radius: 14px; }
+        .neutral::before { width: 6px; height: 6px; border-radius: 50%; left: 11px; top: 15px; box-shadow: 16px 0 0 #111111; }
+        .neutral::after { width: 15px; left: 50%; transform: translateX(-50%); top: 29px; }
+
+        .angry { background: var(--orange); border-radius: 14px; }
+        .angry::before { width: 9px; height: 3px; left: 9px; top: 16px; transform: rotate(20deg); box-shadow: 17px -6px 0 #111111; }
+        .angry-after { position: absolute; width: 13px; height: 7px; border: 3px solid #111111; border-bottom: 0; border-radius: 10px 10px 0 0; left: 50%; transform: translateX(-50%); top: 27px; }
+
+        .draw-face:hover { transform: scale(1.14) rotate(-5deg); }
+        .draw-face.selected { transform: scale(1.18); box-shadow: 0 0 0 3px #111111; }
+        #mood-feedback-text {
+            margin-top: 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--mint-deep);
+            text-align: center;
+            min-height: 16px;
+        }
+
+        /* Profile Details Bento Form */
+        .section-card {
+            background: var(--surface-soft);
+            border-radius: var(--radius-lg);
+            padding: 18px 16px;
+            margin-bottom: 16px;
+        }
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .section-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--ink);
+            letter-spacing: -0.02em;
+        }
+        .progress-meta {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--ink-soft);
+        }
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            border-radius: 99px;
+            background: #E7E6EE;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 99px;
+            background: var(--mint);
+            box-shadow: inset 0 0 0 0 transparent;
+            transition: width 0.35s ease;
+        }
+        .progress-fill.full { background: #48D646; }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .form-row:last-child { margin-bottom: 0; }
+        .form-group { min-width: 0; }
+        @media (max-width: 390px) {
+            .form-row { grid-template-columns: 1fr; }
+        }
+
+        label {
+            font-weight: 700;
+            color: var(--ink-soft);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin: 0 0 5px 2px;
+            font-size: 11.5px;
+        }
+        .label-icon { flex-shrink: 0; display: block; }
+
+        select, input {
+            width: 100%;
+            padding: 11px 13px;
+            border: none;
+            border-radius: var(--radius-sm);
+            background-color: #FFFFFF;
+            font-size: 13.5px;
+            font-weight: 600;
+            outline: none;
+            font-family: inherit;
+            color: var(--ink);
+            transition: box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+        select:focus, input:focus {
+            box-shadow: 0 0 0 2px var(--ink);
+        }
+        input::placeholder { color: #AEAEC0; font-weight: 500; }
+
+        /* Screen 1 Iconic "Let Us Help!" AI Hero Card */
+        .ai-hero-card {
+            background: var(--surface-soft);
+            border-radius: var(--radius-lg);
+            padding: 20px 18px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        .ai-hero-eyebrow {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: var(--ink-muted);
+            margin-bottom: 6px;
+        }
+        .ai-hero-title {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: var(--ink);
+            margin: 0 0 14px 0;
+            line-height: 1.25;
+        }
+        .wellny-cta-pill {
+            background: #FFFFFF;
+            border: none;
+            border-radius: 99px;
+            padding: 7px 7px 7px 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--ink);
+            box-shadow: 0 8px 22px rgba(17, 17, 36, 0.07);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .wellny-cta-pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(17, 17, 36, 0.12);
+        }
+        .wellny-cta-pill:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+        .wellny-cta-arrow {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--ink);
+            color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .ai-btn-full {
+            width: 100%;
+            margin-top: 14px;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 99px;
+            background: var(--ink);
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .ai-btn-full:hover { transform: translateY(-2px); }
+        .ai-btn-full:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+        /* AI Result Box (Lavender Bento) */
+        #ai-result-box {
+            margin-bottom: 16px;
+            padding: 18px;
+            border-radius: var(--radius-lg);
+            background: var(--lavender);
+            color: var(--ink);
+            line-height: 1.65;
+            display: none;
+            font-size: 13.5px;
+        }
+        .ai-result-title {
+            font-weight: 800;
+            color: var(--ink);
+            margin-bottom: 12px;
+            text-align: center;
+            font-size: 14.5px;
+        }
+        .ai-chat-thread {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 290px;
+            overflow-y: auto;
+        }
+        .ai-msg {
+            padding: 11px 14px;
+            border-radius: 18px;
+            font-size: 13.5px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .ai-msg.ai { background: #FFFFFF; color: var(--ink); align-self: flex-start; max-width: 95%; }
+        .ai-msg.user { background: var(--ink); color: #FFFFFF; align-self: flex-end; max-width: 85%; }
+        .ai-followup-row {
+            display: none;
+            gap: 8px;
+            margin-top: 10px;
+            align-items: center;
+        }
+        .ai-followup-input {
+            flex: 1;
+            border-radius: 99px !important;
+            padding: 10px 14px !important;
+            font-size: 13px !important;
+        }
+        .ai-followup-btn {
+            background: var(--ink);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 99px;
+            padding: 10px 16px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        /* Rule-Based Vet Advice Result Box */
+        #result-box {
+            margin-bottom: 16px;
+            padding: 18px 16px;
+            border-radius: var(--radius-lg);
+            background: var(--surface-soft);
+            color: var(--ink);
+            line-height: 1.65;
+            display: none;
+            font-size: 13.5px;
+        }
+        .advice-header {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 99px;
+            background: var(--yellow);
+            color: var(--ink);
+            font-weight: 800;
+            font-size: 12.5px;
+            margin-bottom: 14px;
+        }
+        .result-section-title {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 800;
+            font-size: 13.5px;
+            color: var(--ink);
+            margin: 10px 0 8px 0;
+        }
+        .inline-icon { vertical-align: -3px; margin-right: 5px; flex-shrink: 0; }
+        .age-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 14px;
+            overflow: hidden;
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+        .age-table th, .age-table td { padding: 9px; text-align: center; }
+        .age-table th { background: #FFFFFF; color: var(--ink-soft); font-weight: 700; font-size: 11.5px; }
+        .match-highlight td { background: var(--mint); color: var(--ink); font-weight: 800; }
+        .vet-list { list-style: none; padding: 0; margin: 6px 0 0 0; display: flex; flex-direction: column; gap: 7px; }
+        .vet-list li {
+            padding: 10px 13px;
+            border-radius: 14px;
+            background: #FFFFFF;
+            line-height: 1.55;
+            font-size: 13px;
+        }
+        .vet-list li.vet-important { background: var(--coral); font-weight: 700; }
+        .vet-list li.vet-bulb { background: var(--butter); }
+
+        /* Tabs */
         .tab-panel { display: none; }
-        .tab-panel.active { display: block; }
+        .tab-panel.active { display: block; animation: fadeInUp 0.3s ease-out; }
 
+        /* Screen 3 Centered Sub-Page Header */
+        .subpage-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+        .circle-icon-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: none;
+            background: var(--surface-soft);
+            color: var(--ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+            flex-shrink: 0;
+        }
+        .circle-icon-btn:hover { background: var(--surface-muted); }
+        .subpage-title-wrap { text-align: center; }
+        .subpage-title {
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+            margin: 0;
+        }
+        .subpage-sub {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--ink-muted);
+            margin-top: 2px;
+        }
+
+        /* Screen 3 Monthly Mood & Care Calendar */
+        .calendar-card {
+            background: var(--surface);
+            margin-bottom: 16px;
+        }
+        .cal-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--ink-muted);
+            margin-bottom: 8px;
+        }
+        .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+        }
+        .cal-cell {
+            aspect-ratio: 1;
+            border-radius: 12px;
+            background: var(--surface-soft);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--ink-muted);
+            cursor: pointer;
+            border: none;
+            padding: 0;
+            transition: transform 0.15s ease;
+            position: relative;
+        }
+        .cal-cell:hover { transform: scale(1.08); }
+        .cal-cell.empty { background: transparent; cursor: default; pointer-events: none; }
+        .cal-cell.today { box-shadow: 0 0 0 2px var(--ink); color: var(--ink); }
+        .cal-cell.filled { color: var(--ink); }
+        .cal-day-detail {
+            margin-top: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--ink-soft);
+            background: var(--surface-soft);
+            border-radius: 12px;
+            padding: 8px 12px;
+            text-align: center;
+        }
+
+        /* Screen 3 Mint Summary Banner */
+        .summary-banner {
+            background: var(--mint);
+            border-radius: var(--radius-lg);
+            padding: 20px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+            overflow: hidden;
+            position: relative;
+        }
+        .summary-banner-left { min-width: 0; z-index: 1; }
+        .summary-eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--mint-deep);
+            margin-bottom: 4px;
+        }
+        .summary-big {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+            line-height: 1.1;
+            margin-bottom: 6px;
+        }
+        .summary-sub {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--mint-deep);
+            line-height: 1.4;
+            max-width: 215px;
+        }
+        .summary-face-deco {
+            flex-shrink: 0;
+            margin-right: -12px;
+        }
+
+        /* Screen 3 3-Col Light Gray KPI Strip */
+        .kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .kpi-tile {
+            background: var(--surface-soft);
+            border-radius: 20px;
+            padding: 14px 10px;
+            text-align: left;
+        }
+        .kpi-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--ink-muted);
+            margin-bottom: 6px;
+        }
+        .kpi-val {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+            line-height: 1.1;
+        }
+
+        /* Health Cards */
         .health-card {
-            background: #fff; border: 1px solid rgba(92, 64, 51, 0.14);
-            border-radius: 22px; padding: 20px; margin-bottom: 18px;
+            background: var(--surface-soft);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            margin-bottom: 14px;
         }
         .health-card-title {
-            display: flex; align-items: center; justify-content: space-between;
-            gap: 8px; margin-bottom: 14px; color: #5c4033; font-weight: 700; font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+            color: var(--ink);
+            font-weight: 800;
+            font-size: 14.5px;
         }
         .health-card-title-left { display: inline-flex; align-items: center; gap: 7px; }
         .health-delta {
-            font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 99px;
-            background: rgba(254, 222, 211, 0.7); color: #5c4033;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 99px;
+            background: var(--lavender);
+            color: var(--ink);
         }
         .health-form-grid {
-            display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr) auto;
-            gap: 8px; align-items: center;
-        }
-        .health-form-grid input, .health-form-grid select,
-        .care-form-row input, .care-form-row select {
-            margin-top: 0 !important; padding: 10px 12px !important;
-            font-size: 13px !important; border-radius: 12px !important;
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr) auto;
+            gap: 8px;
+            align-items: center;
         }
         .care-form-row {
-            display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-            gap: 8px; margin-bottom: 8px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+            gap: 8px;
+            margin-bottom: 8px;
         }
         .care-form-row-bottom {
-            display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto;
-            gap: 8px; align-items: center;
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto;
+            gap: 8px;
+            align-items: center;
         }
-        @media (max-width: 440px) {
-            .health-form-grid, .care-form-row, .care-form-row-bottom {
-                grid-template-columns: 1fr;
-            }
+        @media (max-width: 410px) {
+            .health-form-grid, .care-form-row, .care-form-row-bottom { grid-template-columns: 1fr; }
         }
         .health-add-btn {
-            background: #5c4033; color: #fffaf7; border: none; border-radius: 12px;
-            padding: 10px 15px; font-family: 'Poppins', sans-serif; font-weight: 600;
-            font-size: 13px; cursor: pointer; transition: 0.2s; white-space: nowrap;
-        }
-        .health-add-btn:hover { background: #473026; }
-
-        .weight-chart-wrap {
-            margin: 14px 0 10px 0; padding: 12px 10px 6px 10px;
-            border-radius: 16px; background: rgba(254, 222, 211, 0.25);
-            border: 1px solid rgba(92, 64, 51, 0.1);
-        }
-        .weight-chart-empty {
-            font-size: 12.5px; color: #8a736b; text-align: center; padding: 14px 8px;
-        }
-        .health-list {
-            display: flex; flex-direction: column; gap: 8px; margin-top: 12px;
-            max-height: 220px; overflow-y: auto;
-        }
-        .health-item {
-            display: flex; align-items: center; justify-content: space-between; gap: 10px;
-            padding: 10px 12px; border-radius: 14px;
-            background: rgba(254, 222, 211, 0.22); border: 1px solid rgba(92, 64, 51, 0.1);
-            font-size: 13px; color: #4a342a;
-        }
-        .health-item-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-        .health-item-title { font-weight: 600; color: #5c4033; }
-        .health-item-sub { font-size: 11.5px; color: #8a736b; }
-        .health-item-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-        .due-badge {
-            font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 99px;
-            background: #fffaf7; border: 1px solid rgba(92, 64, 51, 0.22); color: #5c4033;
+            background: var(--ink);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 99px;
+            padding: 11px 16px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 12.5px;
+            cursor: pointer;
             white-space: nowrap;
         }
-        .due-badge.soon { background: #feded3; border-color: rgba(92, 64, 51, 0.25); color: #5c4033; }
-        .due-badge.overdue { background: #fce2dc; border-color: #c4391d; color: #a32f17; }
+        .weight-chart-wrap {
+            margin: 12px 0 10px 0;
+            padding: 12px 10px 6px 10px;
+            border-radius: 18px;
+            background: #FFFFFF;
+        }
+        .weight-chart-empty {
+            font-size: 12px;
+            color: var(--ink-muted);
+            text-align: center;
+            padding: 12px 8px;
+        }
+        .health-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+        .health-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 16px;
+            background: #FFFFFF;
+            font-size: 13px;
+        }
+        .health-item-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+        .health-item-title { font-weight: 700; color: var(--ink); }
+        .health-item-sub { font-size: 11px; color: var(--ink-muted); }
+        .health-item-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .due-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 99px;
+            background: var(--blue);
+            color: var(--ink);
+            white-space: nowrap;
+        }
+        .due-badge.soon { background: var(--peach); }
+        .due-badge.overdue { background: var(--coral); }
         .mini-icon-btn {
-            background: transparent; border: 1px solid rgba(92, 64, 51, 0.22);
-            color: #6e554b; border-radius: 8px; padding: 4px 8px; font-size: 11.5px;
-            cursor: pointer; transition: 0.2s; font-family: 'Poppins', sans-serif; font-weight: 600;
+            background: var(--surface-soft);
+            border: none;
+            color: var(--ink);
+            border-radius: 99px;
+            padding: 6px 11px;
+            font-size: 11.5px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 700;
+            transition: background 0.18s;
         }
-        .mini-icon-btn:hover { background: #feded3; color: #5c4033; }
+        .mini-icon-btn:hover { background: var(--mint); }
         .mini-del-btn {
-            background: transparent; border: none; color: #a89088;
-            font-size: 16px; line-height: 1; cursor: pointer; padding: 2px 5px; border-radius: 6px;
+            background: transparent;
+            border: none;
+            color: #A2A2B2;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 2px 5px;
+            border-radius: 6px;
         }
-        .mini-del-btn:hover { color: #a32f17; background: rgba(196, 57, 29, 0.08); }
+        .mini-del-btn:hover { color: #D9381E; background: rgba(217,56,30,0.08); }
         #health-ai-box {
-            margin-top: 12px; padding: 16px; border-radius: 18px;
-            background: rgba(254, 222, 211, 0.35); border: 1px solid rgba(92, 64, 51, 0.2);
-            color: #4a342a; line-height: 1.7; font-size: 13.5px; display: none; white-space: pre-wrap;
+            margin-top: 12px;
+            padding: 16px;
+            border-radius: 22px;
+            background: var(--lavender);
+            color: var(--ink);
+            line-height: 1.65;
+            font-size: 13px;
+            display: none;
+            white-space: pre-wrap;
         }
 
-        .progress-wrap { margin-bottom: 10px; }
-        .progress-meta {
-            display: flex; justify-content: space-between; align-items: center;
-            font-size: 12px; color: #8a736b; font-weight: 600; margin-bottom: 6px;
+        /* ID Card Tab */
+        .id-controls {
+            background: var(--surface-soft);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            margin-bottom: 14px;
         }
-        .progress-track {
-            width: 100%; height: 6px; border-radius: 99px;
-            background: rgba(254, 222, 211, 0.85); overflow: hidden;
+        .id-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
         }
-        .progress-fill {
-            height: 100%; width: 0%; border-radius: 99px;
-            background: #5c4033; transition: width 0.35s ease;
+        @media (max-width: 400px) { .id-row { grid-template-columns: 1fr; } }
+        .id-photo-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .id-file-label {
+            display: inline-flex !important;
+            align-items: center;
+            gap: 6px;
+            margin: 0 !important;
+            padding: 9px 15px;
+            border-radius: 99px;
+            background: var(--peach);
+            color: var(--ink);
+            font-size: 12.5px !important;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .id-theme-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+        .id-theme-pill {
+            padding: 7px 14px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 700;
+            border: none;
+            background: #FFFFFF;
+            color: var(--ink);
+            cursor: pointer;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+        .id-theme-pill.active { background: var(--ink); color: #FFFFFF; }
+        .id-swatch {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: inset 0 0 0 1px rgba(17,17,17,0.16);
+        }
+        .id-canvas-wrap {
+            border-radius: 26px;
+            overflow: hidden;
+            box-shadow: 0 16px 38px rgba(17, 17, 36, 0.09);
+            background: #FFFFFF;
+        }
+        #id-card-canvas { width: 100%; height: auto; display: block; }
+
+        .footer-credit {
+            text-align: center;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--ink-muted);
+            margin-top: 18px;
         }
 
-        .care-stats {
-            display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-            gap: 12px; margin: 18px 0 20px 0;
+        /* Iconic Jet-Black Floating Bottom Navigation Dock (Wellny Screens 2 & 3!) */
+        .bottom-dock {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 36px);
+            max-width: 416px;
+            background: var(--ink);
+            border-radius: 34px;
+            padding: 8px 12px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            box-shadow: 0 18px 40px rgba(17, 17, 25, 0.28);
+            z-index: 900;
         }
-        .care-stat-card {
-            background: rgba(254, 222, 211, 0.42);
-            border: 1px solid rgba(92, 64, 51, 0.16);
-            border-radius: 16px; padding: 14px 12px; text-align: center;
+        .dock-btn {
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.56);
+            padding: 8px 6px;
+            border-radius: 24px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 10.5px;
+            font-weight: 700;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            transition: background 0.22s ease, color 0.22s ease;
         }
-        .care-stat-label {
-            display: inline-flex; align-items: center; gap: 5px;
-            font-size: 12px; font-weight: 600; color: #6e554b; margin-bottom: 6px;
+        .dock-btn.active {
+            background: rgba(255, 255, 255, 0.14);
+            color: #FFFFFF;
         }
-        .care-stat-value {
-            font-family: 'Fredoka', sans-serif; font-size: 20px; font-weight: 600; color: #5c4033;
-        }
-        .care-stat-unit { font-size: 12px; color: #8a736b; margin-top: 2px; }
-        @media (max-width: 400px) {
-            .care-stats { grid-template-columns: 1fr; }
-        }
-
-        .ai-chat-thread {
-            display: flex; flex-direction: column; gap: 10px;
-            max-height: 300px; overflow-y: auto; padding-right: 2px;
-        }
-        .ai-msg {
-            padding: 12px 14px; border-radius: 16px; font-size: 14px; line-height: 1.65;
-            white-space: pre-wrap; word-break: break-word;
-        }
-        .ai-msg.ai {
-            background: #fff; border: 1px solid rgba(92, 64, 51, 0.14);
-            color: #4a342a; align-self: flex-start; max-width: 96%;
-        }
-        .ai-msg.user {
-            background: #5c4033; color: #fffaf7;
-            align-self: flex-end; max-width: 85%;
-        }
-        .ai-followup-row {
-            display: none; gap: 8px; margin-top: 12px; align-items: center;
-        }
-        .ai-followup-input {
-            flex: 1; margin-top: 0 !important; padding: 10px 14px !important;
-            border-radius: 12px !important; font-size: 13.5px !important; background: #fff !important;
-        }
-        .ai-followup-btn {
-            background: #5c4033; color: #fffaf7; border: none; border-radius: 12px;
-            padding: 10px 16px; font-family: 'Poppins', sans-serif; font-weight: 600;
-            font-size: 13.5px; cursor: pointer; transition: 0.2s; white-space: nowrap;
-        }
-        .ai-followup-btn:hover { background: #473026; }
-        .ai-followup-btn:disabled { background: #b8a49c; cursor: not-allowed; }
-
-        .game-btn-secondary {
-            background: #fffaf7; color: #5c4033; border: 1px solid rgba(92, 64, 51, 0.35);
-            padding: 10px 14px; border-radius: 12px; font-family: 'Poppins', sans-serif;
-            font-weight: 600; cursor: pointer; transition: 0.3s;
-            display: inline-flex; align-items: center; gap: 5px;
-        }
-        .game-btn-secondary:hover { background: #feded3; transform: translateY(-2px); }
-        .game-btn-secondary:disabled, .game-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-        #mood-feedback-text {
-            margin-top: 12px; font-size: 13px; color: #6e554b; font-weight: 600; min-height: 18px;
-        }
-
-        .game-section { border-top: 1px solid rgba(92, 64, 51, 0.16); margin-top: 40px; padding-top: 30px; text-align: center; }
-        .game-title { font-family: 'Fredoka', sans-serif; color: #5c4033; font-size: 26px; margin-bottom: 10px; font-weight: bold; display: flex; align-items: center; justify-content: center; gap: 8px; }
-        .game-desc { font-size: 13px; color: #8a736b; margin-bottom: 20px; }
-        .game-input-group { display: flex; gap: 10px; justify-content: center; }
-        .game-input { width: 90px !important; margin-top: 0 !important; text-align: center; border-radius: 12px; }
-        .game-btn { background-color: #5c4033; color: #fffaf7; border: none; padding: 10px 25px; border-radius: 12px; font-family: 'Poppins', sans-serif; font-weight: 600; cursor: pointer; transition: 0.3s; }
-        .game-btn:hover { background-color: #473026; transform: translateY(-2px); }
-        #mood-result { margin-top: 25px; font-weight: 600; color: #4a342a; min-height: 45px; font-size: 17px; padding: 0 10px; }
-
-        /* 優化：自定義繪製表情反饋機制 */
-        .feedback-group { display: none; justify-content: center; gap: 25px; margin-top: 20px; }
-        .draw-face { width: 40px; height: 40px; border: 3px solid #000; border-radius: 50%; position: relative; cursor: pointer; transition: 0.2s; }
-        .draw-face::before, .draw-face::after { content: ''; position: absolute; background: #000; height: 3px; border-radius: 3px; transition: 0.2s; }
-        
-        /* 開心（預設黑色，滑入/選取變綠色） */
-        .happy::before { width: 6px; height: 6px; border-radius: 50%; left: 9px; top: 12px; box-shadow: 16px 0 0 #000; }
-        .happy::after { width: 18px; height: 9px; border: 3px solid #000; border-top: 0; border-radius: 0 0 15px 15px; left: 50%; transform: translateX(-50%); top: 22px; background: transparent; }
-        .happy:hover, .happy.selected { border-color: #3ebc8e; }
-        .happy:hover::before, .happy.selected::before { background: #3ebc8e; box-shadow: 16px 0 0 #3ebc8e; }
-        .happy:hover::after, .happy.selected::after { border-color: #3ebc8e; }
-
-        /* 沒表情（預設黑色，滑入/選取變橘黃色） */
-        .neutral::before { width: 6px; height: 6px; border-radius: 50%; left: 9px; top: 12px; box-shadow: 16px 0 0 #000; }
-        .neutral::after { width: 16px; left: 50%; transform: translateX(-50%); top: 26px; }
-        .neutral:hover, .neutral.selected { border-color: #f39c12; }
-        .neutral:hover::before, .neutral.selected::before { background: #f39c12; box-shadow: 16px 0 0 #f39c12; }
-        .neutral:hover::after, .neutral.selected::after { background: #f39c12; }
-
-        /* 生氣（預設黑色，滑入/選取變紅色） */
-        .angry::before { width: 10px; height: 3px; left: 6px; top: 14px; transform: rotate(20deg); box-shadow: 18px -6px 0 #000; }
-        .angry-after { position: absolute; width: 14px; height: 7px; border: 3px solid #000; border-bottom: 0; border-radius: 10px 10px 0 0; left: 50%; transform: translateX(-50%); top: 24px; transition: 0.2s; }
-        .angry:hover, .angry.selected { border-color: #C4391D; }
-        .angry:hover::before, .angry.selected::before { background: #C4391D; box-shadow: 18px -6px 0 #C4391D; }
-        .angry:hover .angry-after, .angry.selected .angry-after { border-color: #C4391D; }
-
-        .draw-face:hover { transform: scale(1.15); }
+        .dock-btn.active svg { color: var(--mint); }
     </style>
 </head>
 <body>
 
-<div class="lang-switch">
-    <button class="lang-btn active" id="btn-en" onclick="changeLang('en')">EN</button>
-    <button class="lang-btn" id="btn-zh" onclick="changeLang('zh')">繁中</button>
-</div>
-
 <div class="card">
-    <div class="dog-logo-container">
-        <div class="dog-logo" onclick="createHeart(event)">
-            <div id="dog-bubble" class="bubble" data-i18n="logo-bubble">Woof! ❤️</div>
-            <div id="welcome-tag" class="welcome-tag">Welcome!!❤️</div>
-            <img src="S__155754498-removebg-preview.png" alt="Dog Logo">
-        </div>
-    </div>
 
-    <h2 data-i18n="title">Dog Profile</h2>
-    <span class="author-tag">Made by Poppy H.</span>
-
-    <div class="health-card" style="margin-bottom:18px; padding:16px 18px;">
-        <div class="health-card-title" style="margin-bottom:4px;">
-            <span class="health-card-title-left">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/>
-                    <circle cx="12" cy="11" r="2.2"/>
-                </svg>
-                <span data-i18n="owner-section-title">Owner Contact</span>
-            </span>
-        </div>
-        <div class="form-row">
-            <div class="form-group">
-                <label style="margin-top:10px;">
-                    <svg class="label-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="8" r="4"/>
-                        <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>
-                    </svg>
-                    <span data-i18n="owner-name-label">Owner Name</span>
-                </label>
-                <input type="text" id="owner-name" placeholder="Your name" oninput="onOwnerInput()">
-            </div>
-            <div class="form-group">
-                <label style="margin-top:10px;">
-                    <svg class="label-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>
-                    </svg>
-                    <span data-i18n="owner-phone-label">Phone Number</span>
-                </label>
-                <input type="tel" id="owner-phone" placeholder="09xx-xxx-xxx" oninput="onOwnerInput()">
-            </div>
-        </div>
-        <div class="form-group">
-            <label style="margin-top:12px;">
-                <svg class="label-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
-                </svg>
-                <span data-i18n="owner-addr-label">Address</span>
-            </label>
-            <input type="text" id="owner-address" placeholder="City, district, street..." oninput="onOwnerInput()">
-        </div>
-    </div>
-
-    <div class="pet-switcher-wrap">
-        <div id="pet-switcher" class="pet-switcher"></div>
-        <div id="pet-add-row" class="pet-add-row">
-            <input type="text" id="pet-new-name" placeholder="Dog's name..." onkeydown="if(event.key==='Enter') confirmAddPet()">
-            <button type="button" class="health-add-btn" onclick="confirmAddPet()" data-i18n="pet-save">Save</button>
-            <button type="button" class="mini-icon-btn" onclick="toggleAddPetRow(false)" data-i18n="pet-cancel">Cancel</button>
-        </div>
-    </div>
-
-    <div class="tab-nav">
-        <button type="button" class="tab-btn active" id="tab-btn-profile" onclick="switchTab('profile')">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <ellipse cx="6.5" cy="9" rx="1.6" ry="2.3" transform="rotate(-18 6.5 9)"/>
-                <ellipse cx="10.2" cy="6.2" rx="1.6" ry="2.4" transform="rotate(-6 10.2 6.2)"/>
-                <ellipse cx="14.2" cy="6.2" rx="1.6" ry="2.4" transform="rotate(6 14.2 6.2)"/>
-                <ellipse cx="17.8" cy="9" rx="1.6" ry="2.3" transform="rotate(18 17.8 9)"/>
-                <path d="M12 11.2c2.5 0 5 2.4 5 5.2 0 1.8-1.4 2.8-3 2.5-.9-.2-1.4-.7-2-.7s-1.1.5-2 .7c-1.6.3-3-.7-3-2.5 0-2.8 2.5-5.2 5-5.2z"/>
-            </svg>
-            <span data-i18n="tab-profile">Profile & AI</span>
-        </button>
-        <button type="button" class="tab-btn" id="tab-btn-health" onclick="switchTab('health')">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 20.5s-7-4.6-9-8.8C1.4 8.3 3.7 5 7 5c1.9 0 3.6 1 5 2.7C13.4 6 15.1 5 17 5c3.3 0 5.6 3.3 4 6.7-2 4.2-9 8.8-9 8.8z"/>
-                <path d="M7.5 12h2l1.2-2.5L12.8 14l1.2-2h2.5"/>
-            </svg>
-            <span data-i18n="tab-health">Health Diary</span>
-        </button>
-        <button type="button" class="tab-btn" id="tab-btn-idcard" onclick="switchTab('idcard')">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="14" rx="2.5"/>
-                <circle cx="9" cy="11.5" r="2"/>
-                <path d="M6.2 16c.6-1.4 1.6-2 2.8-2s2.2.6 2.8 2"/>
-                <path d="M14 10h4M14 13.5h3"/>
-            </svg>
-            <span data-i18n="tab-idcard">ID Card</span>
-        </button>
-    </div>
-
+    <!-- ==================== TAB 1: HOME (Wellny Screens 1 & 2) ==================== -->
     <div id="tab-profile" class="tab-panel active">
-    <div class="progress-wrap">
-        <div class="progress-meta">
-            <span id="progress-label">Profile Progress</span>
-            <span id="progress-count">0 / 5</span>
-        </div>
-        <div class="progress-track">
-            <div id="progress-fill" class="progress-fill"></div>
-        </div>
-    </div>
 
-    <div class="form-row">
-        <div class="form-group">
-            <label>
-                <svg class="label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <ellipse cx="6.5" cy="9" rx="1.6" ry="2.3" transform="rotate(-18 6.5 9)"/>
-                    <ellipse cx="10.2" cy="6.2" rx="1.6" ry="2.4" transform="rotate(-6 10.2 6.2)"/>
-                    <ellipse cx="14.2" cy="6.2" rx="1.6" ry="2.4" transform="rotate(6 14.2 6.2)"/>
-                    <ellipse cx="17.8" cy="9" rx="1.6" ry="2.3" transform="rotate(18 17.8 9)"/>
-                    <path d="M12 11.2c2.5 0 5 2.4 5 5.2 0 1.8-1.4 2.8-3 2.5-.9-.2-1.4-.7-2-.7s-1.1.5-2 .7c-1.6.3-3-.7-3-2.5 0-2.8 2.5-5.2 5-5.2z"/>
-                </svg>
-                <span data-i18n="label-breed">Dog Breed</span>
-            </label>
-            <select id="breed" onchange="generateAdvice()">
-                <option value="" data-i18n="opt-breed">Select Breed...</option>
-            </select>
+        <div class="top-bar">
+            <div class="profile-chip" onclick="focusPetSwitcher()">
+                <div class="profile-avatar">
+                    <img src="S__155754498-removebg-preview.png" alt="Dog">
+                </div>
+                <div class="profile-meta">
+                    <div class="profile-welcome" data-i18n="welcome-back">Welcome back</div>
+                    <div class="profile-name" id="top-pet-name">My Dog</div>
+                </div>
+            </div>
+            <div class="lang-switch">
+                <button class="lang-btn active" id="btn-en" onclick="changeLang('en')">EN</button>
+                <button class="lang-btn" id="btn-zh" onclick="changeLang('zh')">繁中</button>
+            </div>
         </div>
-        <div class="form-group">
-            <label>
-                <svg class="label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="4" y="10.5" width="16" height="9.5" rx="2.5"/>
-                    <path d="M4 14.5c1.5 1.2 2.5 1.2 4 0s2.5-1.2 4 0 2.5 1.2 4 0 2.5-1.2 4 0"/>
-                    <path d="M12 10.5V7"/>
-                    <path d="M12 3.2c1.2 1.2 1.2 2.6 0 3.2-1.2-.6-1.2-2 0-3.2z"/>
-                </svg>
-                <span data-i18n="label-age">Dog Age</span>
-            </label>
-            <select id="age" onchange="generateAdvice()">
-                <option value="" data-i18n="opt-age">Select Age...</option>
-                <option value="1" data-i18n="age-1">0-1 year (Baby)</option>
-                <option value="2" data-i18n="age-2">2 years (Young adult)</option>
-                <option value="4" data-i18n="age-4">3-5 years (Prime)</option>
-                <option value="10" data-i18n="age-10">7-10 years (Senior)</option>
-                <option value="15" data-i18n="age-15">10+ years (Elderly baby)</option>
-            </select>
-        </div>
-    </div>
 
-    <div class="form-row">
-        <div class="form-group">
-            <label>
-                <svg class="label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="8" width="18" height="8" rx="2"/>
-                    <path d="M7 8v3M11 8v2M15 8v3M19 8v2"/>
-                </svg>
-                <span data-i18n="label-size">Body Size</span>
-            </label>
-            <select id="bodySize" onchange="generateAdvice()">
-                <option value="" data-i18n="opt-size">Select Size...</option>
-                <option value="mini" data-i18n="size-mini">Mini (<4kg)</option>
-                <option value="small" data-i18n="size-s">Small (<10kg)</option>
-                <option value="medium" data-i18n="size-m">Medium (11-25kg)</option>
-                <option value="large" data-i18n="size-l">Large (26-45kg)</option>
-                <option value="giant" data-i18n="size-giant">Giant (>45kg)</option>
-            </select>
-        </div>
-        <div class="form-group">
-            <label>
-                <svg class="label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M13 2.5L4.5 13.5h6.5l-1 8 9.5-11.5h-6.5l0-7.5z"/>
-                </svg>
-                <span data-i18n="label-activity">Activity</span>
-            </label>
-            <select id="activity" onchange="generateAdvice()">
-                <option value="" data-i18n="opt-activity">Select Level...</option>
-                <option value="old" data-i18n="act-old">Too old to walk</option>
-                <option value="lazy" data-i18n="act-lazy">Lazy piggy (< 10min/day)</option>
-                <option value="good" data-i18n="act-good">Good puppy (30-90min/day)</option>
-                <option value="hyper" data-i18n="act-hyper">Hyperactive (2hr+/day)</option>
-                <option value="boss" data-i18n="act-boss">Boss level (Unlimited energy)</option>
-            </select>
-        </div>
-    </div>
+        <div class="date-stamp" id="today-date-label"></div>
+        <h2 class="hero-title" id="hero-greeting">How is My Dog feeling today?</h2>
 
-    <div class="form-row">
-        <div class="form-group">
-            <label>
-                <svg class="label-icon" width="17" height="15" viewBox="0 0 28 22" fill="none" stroke="#5c4033" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
-                    <g transform="rotate(-14 14 11)">
-                        <path d="M7.5 10.5C5.8 10.5 4.5 9.2 4.5 7.8C4.5 6.2 5.9 5 7.5 5C8.8 5 9.9 5.9 10.3 7.1H17.7C18.1 5.9 19.2 5 20.5 5C22.1 5 23.5 6.2 23.5 7.8C23.5 9.2 22.2 10.5 20.5 10.5C22.2 10.5 23.5 11.8 23.5 13.2C23.5 14.8 22.1 16 20.5 16C19.2 16 18.1 15.1 17.7 13.9H10.3C9.9 15.1 8.8 16 7.5 16C5.9 16 4.5 14.8 4.5 13.2C4.5 11.8 5.8 10.5 7.5 10.5Z"/>
-                    </g>
+        <!-- Flat Borderless Wellny Character Row -->
+        <div class="mood-strip" id="quick-mood-strip">
+            <button type="button" class="mood-char-btn" data-mood="happy" onclick="setQuickMood('happy')">
+                <svg viewBox="0 0 60 60" aria-hidden="true">
+                    <circle cx="30" cy="30" r="26" fill="#96F388"/>
+                    <path d="M18 27q4-5 8 0" fill="none" stroke="#111111" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M34 27q4-5 8 0" fill="none" stroke="#111111" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M21 36q9 9 18 0" fill="none" stroke="#111111" stroke-width="3.2" stroke-linecap="round"/>
                 </svg>
-                <span data-i18n="label-weight">Current Weight (kg)</span>
-            </label>
-            <input type="number" id="weight" placeholder="Enter weight" oninput="generateAdvice()">
-        </div>
-        <div class="form-group">
-            <label>
-                <svg class="label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M14 4H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9l-5-5z"/>
-                    <path d="M14 4v5h5"/>
-                    <path d="M8.5 13h7M8.5 16.5h4.5"/>
+                <span class="mood-char-label" data-i18n="mood-happy">Happy</span>
+            </button>
+            <button type="button" class="mood-char-btn" data-mood="playful" onclick="setQuickMood('playful')">
+                <svg viewBox="0 0 60 60" aria-hidden="true">
+                    <polygon points="22,6 45,6 34,26 48,26 20,54 27,32 13,32" fill="#FFE05B" stroke="#FFE05B" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M21 24q3-3 6 0" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M31 24q3-3 6 0" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M23 32q6 5 12 0" fill="none" stroke="#111111" stroke-width="2.8" stroke-linecap="round"/>
                 </svg>
-                <span data-i18n="label-notes">Additional Notes</span>
-            </label>
-            <input type="text" id="notes" placeholder="Enter notes" oninput="saveActivePetForm()">
-        </div>
-    </div>
-
-    <button type="button" class="ai-btn" id="ai-btn" onclick="askAiAdvice()" data-i18n="ai-btn">GO!</button>
-
-    <div id="ai-result-box">
-        <div class="ai-result-title" data-i18n="ai-title">AI Personalized Advice</div>
-        <div id="ai-chat-thread" class="ai-chat-thread"></div>
-        <div id="ai-followup-row" class="ai-followup-row">
-            <input type="text" id="ai-followup-input" class="ai-followup-input" placeholder="Ask a follow-up..." onkeydown="if(event.key==='Enter') sendFollowUp()">
-            <button type="button" id="ai-followup-btn" class="ai-followup-btn" onclick="sendFollowUp()" data-i18n="ai-send">Send</button>
-        </div>
-    </div>
-
-    <div id="result-box"></div>
-
-    <div class="game-section">
-        <div class="game-title">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M11 2.5C11.5 7 14 9.5 18.5 10C14 10.5 11.5 13 11 17.5C10.5 13 8 10.5 3.5 10C8 9.5 10.5 7 11 2.5Z"/>
-                <path d="M19 16v4M17 18h4"/>
-            </svg>
-            <span data-i18n="game-title">Doggy Mood Quiz</span>
-        </div>
-        <div class="game-desc" data-i18n="game-desc">Pick a number (0-100) to see how your dog feels!</div>
-        <div class="game-input-group">
-            <input type="number" id="moodNumber" class="game-input" placeholder="0-100" min="0" max="100">
-            <button class="game-btn" id="mood-check-btn" onclick="readDogMood()" data-i18n="game-btn">Check Mood</button>
-            <button type="button" class="game-btn-secondary" id="mood-random-btn" onclick="rollRandomMood()">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="4"/>
-                    <circle cx="8.5" cy="8.5" r="1" fill="currentColor"/>
-                    <circle cx="15.5" cy="8.5" r="1" fill="currentColor"/>
-                    <circle cx="12" cy="12" r="1" fill="currentColor"/>
-                    <circle cx="8.5" cy="15.5" r="1" fill="currentColor"/>
-                    <circle cx="15.5" cy="15.5" r="1" fill="currentColor"/>
+                <span class="mood-char-label" data-i18n="mood-playful">Playful</span>
+            </button>
+            <button type="button" class="mood-char-btn" data-mood="hyper" onclick="setQuickMood('hyper')">
+                <svg viewBox="0 0 60 60" aria-hidden="true">
+                    <rect x="6" y="7" width="48" height="46" rx="15" transform="rotate(-5 30 30)" fill="#FF995A"/>
+                    <path d="M17 22l9 4" stroke="#111111" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M43 22l-9 4" stroke="#111111" stroke-width="3.2" stroke-linecap="round"/>
+                    <circle cx="22" cy="30" r="3" fill="#111111"/>
+                    <circle cx="38" cy="30" r="3" fill="#111111"/>
+                    <path d="M21 41q9-6 18 0" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
                 </svg>
-                <span data-i18n="game-random">Random</span>
+                <span class="mood-char-label" data-i18n="mood-hyper">Hyper</span>
+            </button>
+            <button type="button" class="mood-char-btn" data-mood="sleepy" onclick="setQuickMood('sleepy')">
+                <svg viewBox="0 0 60 60" aria-hidden="true">
+                    <path d="M6 38a24 24 0 0 1 48 0v4a12 12 0 0 1-12 12H18A12 12 0 0 1 6 42z" fill="#9CC8FF"/>
+                    <path d="M17 31q4 4 8 0" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M35 31q4 4 8 0" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+                    <ellipse cx="30" cy="42" rx="4.2" ry="5" fill="#111111"/>
+                </svg>
+                <span class="mood-char-label" data-i18n="mood-sleepy">Sleepy</span>
+            </button>
+            <button type="button" class="mood-char-btn" data-mood="bored" onclick="setQuickMood('bored')">
+                <svg viewBox="0 0 60 60" aria-hidden="true">
+                    <circle cx="30" cy="30" r="26" fill="#FFB4E0"/>
+                    <circle cx="22" cy="26" r="3.2" fill="#111111"/>
+                    <circle cx="38" cy="26" r="3.2" fill="#111111"/>
+                    <path d="M19 39h22" stroke="#111111" stroke-width="3.2" stroke-linecap="round"/>
+                </svg>
+                <span class="mood-char-label" data-i18n="mood-bored">Bored</span>
             </button>
         </div>
-        <div id="mood-result"></div>
-        <!-- 優化：表情反饋機制（自定義繪製） -->
-        <div id="feedback-section" class="feedback-group">
-            <div class="draw-face happy" onclick="selectFeedback(this, 'happy')"></div>
-            <div class="draw-face neutral" onclick="selectFeedback(this, 'neutral')"></div>
-            <div class="draw-face angry" onclick="selectFeedback(this, 'angry')"><div class="angry-after"></div></div>
+
+        <!-- Interactive Dog Hero Stage -->
+        <div class="dog-stage">
+            <span class="dog-stage-accent a1"></span>
+            <span class="dog-stage-accent a2"></span>
+            <span class="dog-stage-accent a3"></span>
+            <div class="dog-logo-container">
+                <div class="dog-logo" onclick="createHeart(event)">
+                    <div id="dog-bubble" class="bubble" data-i18n="logo-bubble">Woof! ❤️</div>
+                    <div id="welcome-tag" class="welcome-tag">Welcome!!❤️</div>
+                    <img src="S__155754498-removebg-preview.png" alt="Dog Logo">
+                </div>
+            </div>
         </div>
-        <div id="mood-feedback-text"></div>
-    </div>
+
+        <!-- Wellny 2-Col Pastel Bento Dashboard Stats (Water + Calories) -->
+        <div class="bento-stats">
+            <div class="bento-stat-card peach">
+                <div class="bento-stat-head">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8C12 2.8 6 9.8 6 14a6 6 0 0 0 12 0c0-4.2-6-11.2-6-11.2z"/></svg>
+                    <span data-i18n="water_label">Daily Water</span>
+                </div>
+                <div class="bento-bars" id="water-bars">
+                    <span class="bento-bar" style="height:42%"></span>
+                    <span class="bento-bar hi" style="height:76%"></span>
+                    <span class="bento-bar" style="height:56%"></span>
+                    <span class="bento-bar hi" style="height:92%"></span>
+                    <span class="bento-bar" style="height:64%"></span>
+                    <span class="bento-bar hi" style="height:82%"></span>
+                    <span class="bento-bar" style="height:50%"></span>
+                </div>
+                <div>
+                    <div class="bento-stat-num" id="bento-water-val">—</div>
+                    <div class="bento-stat-unit" data-i18n="water_unit">ml / day</div>
+                </div>
+            </div>
+            <div class="bento-stat-card lavender">
+                <div class="bento-stat-head">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c2 3.2 5.5 5.4 5.5 10.2a5.5 5.5 0 0 1-11 0c0-2.6 1.4-4.5 2.5-5.7-.2 1.7.8 2.8 2 2.8.8-2.2 1.2-4.6 1-7.3z"/></svg>
+                    <span data-i18n="kcal_label">Daily Calories</span>
+                </div>
+                <div class="bento-bars" id="kcal-bars">
+                    <span class="bento-bar" style="height:24%"></span>
+                    <span class="bento-bar" style="height:36%"></span>
+                    <span class="bento-bar" style="height:50%"></span>
+                    <span class="bento-bar hi" style="height:64%"></span>
+                    <span class="bento-bar hi" style="height:78%"></span>
+                    <span class="bento-bar hi" style="height:92%"></span>
+                </div>
+                <div>
+                    <div class="bento-stat-num" id="bento-kcal-val">—</div>
+                    <div class="bento-stat-unit" data-i18n="kcal_unit">kcal / day</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shared Owner Contact (Kept ABOVE + Add Dog!) -->
+        <div class="owner-card" id="owner-card">
+            <button type="button" class="owner-toggle" onclick="toggleOwnerCard()">
+                <div class="owner-toggle-left">
+                    <div class="owner-icon-dot">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/>
+                            <circle cx="12" cy="11" r="2.2"/>
+                        </svg>
+                    </div>
+                    <div style="min-width:0;">
+                        <div class="owner-title-text" data-i18n="owner-section-title">Owner Contact</div>
+                        <div class="owner-sub-text" id="owner-summary-line">Tap to add name &amp; phone</div>
+                    </div>
+                </div>
+                <svg class="owner-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="owner-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>
+                            <svg class="label-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+                            <span data-i18n="owner-name-label">Owner Name</span>
+                        </label>
+                        <input type="text" id="owner-name" placeholder="Your name" oninput="onOwnerInput()">
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <svg class="label-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+                            <span data-i18n="owner-phone-label">Phone Number</span>
+                        </label>
+                        <input type="tel" id="owner-phone" placeholder="09xx-xxx-xxx" oninput="onOwnerInput()">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <svg class="label-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+                        <span data-i18n="owner-addr-label">Address</span>
+                    </label>
+                    <input type="text" id="owner-address" placeholder="City, district, street..." oninput="onOwnerInput()">
+                </div>
+            </div>
+        </div>
+
+        <!-- Multi-Dog Switcher -->
+        <div class="pet-switcher-wrap" id="pet-switcher-wrap">
+            <div id="pet-switcher" class="pet-switcher"></div>
+            <div id="pet-add-row" class="pet-add-row">
+                <input type="text" id="pet-new-name" placeholder="Dog's name..." onkeydown="if(event.key==='Enter') confirmAddPet()">
+                <button type="button" class="health-add-btn" onclick="confirmAddPet()" data-i18n="pet-save">Save</button>
+                <button type="button" class="mini-icon-btn" onclick="toggleAddPetRow(false)" data-i18n="pet-cancel">Cancel</button>
+            </div>
+        </div>
+
+        <!-- Screen 2 Iconic Full-Width Mint Green Quiz Card -->
+        <div class="game-section">
+            <div class="quiz-top-row">
+                <div class="game-title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#111111" aria-hidden="true"><path d="M12 2l2.6 6.7L22 10l-5.3 4.8L18.2 22 12 18.2 5.8 22l1.5-7.2L2 10l7.4-1.3z"/></svg>
+                    <span data-i18n="game-title">Doggy Mood Quiz</span>
+                </div>
+                <span class="quiz-badge" data-i18n="quiz-badge">0 – 100</span>
+            </div>
+            <div class="game-desc" data-i18n="game-desc">Pick a number (0-100) to see how your dog feels!</div>
+            <div class="quiz-input-wrap">
+                <input type="number" id="moodNumber" class="game-input" placeholder="0 – 100" min="0" max="100">
+            </div>
+            <div class="game-input-group">
+                <button type="button" class="game-btn" id="mood-check-btn" onclick="readDogMood()" data-i18n="game-btn">Check Mood</button>
+                <button type="button" class="game-btn-secondary" id="mood-random-btn" onclick="rollRandomMood()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="4"/>
+                        <circle cx="8.5" cy="8.5" r="1" fill="currentColor"/>
+                        <circle cx="15.5" cy="8.5" r="1" fill="currentColor"/>
+                        <circle cx="12" cy="12" r="1" fill="currentColor"/>
+                        <circle cx="8.5" cy="15.5" r="1" fill="currentColor"/>
+                        <circle cx="15.5" cy="15.5" r="1" fill="currentColor"/>
+                    </svg>
+                    <span data-i18n="game-random">Random</span>
+                </button>
+            </div>
+            <div id="mood-result"></div>
+            <div id="feedback-section" class="feedback-group">
+                <div class="draw-face happy" onclick="selectFeedback(this, 'happy')"></div>
+                <div class="draw-face neutral" onclick="selectFeedback(this, 'neutral')"></div>
+                <div class="draw-face angry" onclick="selectFeedback(this, 'angry')"><div class="angry-after"></div></div>
+            </div>
+            <div id="mood-feedback-text"></div>
+        </div>
+
+        <!-- Dog Profile Details Form Card -->
+        <div class="section-card">
+            <div class="section-head">
+                <span class="section-title" data-i18n="profile-section-title">Dog Profile Details</span>
+                <span class="progress-meta"><span id="progress-label" style="display:none;"></span><span id="progress-count">0 / 5</span></span>
+            </div>
+            <div class="progress-track">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>
+                        <svg class="label-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <ellipse cx="6.5" cy="9" rx="1.6" ry="2.3" transform="rotate(-18 6.5 9)"/>
+                            <ellipse cx="10.2" cy="6.2" rx="1.6" ry="2.4" transform="rotate(-6 10.2 6.2)"/>
+                            <ellipse cx="14.2" cy="6.2" rx="1.6" ry="2.4" transform="rotate(6 14.2 6.2)"/>
+                            <ellipse cx="17.8" cy="9" rx="1.6" ry="2.3" transform="rotate(18 17.8 9)"/>
+                            <path d="M12 11.2c2.5 0 5 2.4 5 5.2 0 1.8-1.4 2.8-3 2.5-.9-.2-1.4-.7-2-.7s-1.1.5-2 .7c-1.6.3-3-.7-3-2.5 0-2.8 2.5-5.2 5-5.2z"/>
+                        </svg>
+                        <span data-i18n="label-breed">Dog Breed</span>
+                    </label>
+                    <select id="breed" onchange="generateAdvice()">
+                        <option value="" data-i18n="opt-breed">Select Breed...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <svg class="label-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="4" y="10.5" width="16" height="9.5" rx="2.5"/>
+                            <path d="M4 14.5c1.5 1.2 2.5 1.2 4 0s2.5-1.2 4 0 2.5 1.2 4 0 2.5-1.2 4 0"/>
+                            <path d="M12 10.5V7"/>
+                            <path d="M12 3.2c1.2 1.2 1.2 2.6 0 3.2-1.2-.6-1.2-2 0-3.2z"/>
+                        </svg>
+                        <span data-i18n="label-age">Dog Age</span>
+                    </label>
+                    <select id="age" onchange="generateAdvice()">
+                        <option value="" data-i18n="opt-age">Select Age...</option>
+                        <option value="1" data-i18n="age-1">0-1 year (Baby)</option>
+                        <option value="2" data-i18n="age-2">2 years (Young adult)</option>
+                        <option value="4" data-i18n="age-4">3-5 years (Prime)</option>
+                        <option value="10" data-i18n="age-10">7-10 years (Senior)</option>
+                        <option value="15" data-i18n="age-15">10+ years (Elderly baby)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>
+                        <svg class="label-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="8" width="18" height="8" rx="2"/>
+                            <path d="M7 8v3M11 8v2M15 8v3M19 8v2"/>
+                        </svg>
+                        <span data-i18n="label-size">Body Size</span>
+                    </label>
+                    <select id="bodySize" onchange="generateAdvice()">
+                        <option value="" data-i18n="opt-size">Select Size...</option>
+                        <option value="mini" data-i18n="size-mini">Mini (&lt;4kg)</option>
+                        <option value="small" data-i18n="size-s">Small (&lt;10kg)</option>
+                        <option value="medium" data-i18n="size-m">Medium (11-25kg)</option>
+                        <option value="large" data-i18n="size-l">Large (26-45kg)</option>
+                        <option value="giant" data-i18n="size-giant">Giant (&gt;45kg)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <svg class="label-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M13 2.5L4.5 13.5h6.5l-1 8 9.5-11.5h-6.5l0-7.5z"/>
+                        </svg>
+                        <span data-i18n="label-activity">Activity</span>
+                    </label>
+                    <select id="activity" onchange="generateAdvice()">
+                        <option value="" data-i18n="opt-activity">Select Level...</option>
+                        <option value="old" data-i18n="act-old">Too old to walk</option>
+                        <option value="lazy" data-i18n="act-lazy">Lazy piggy (&lt; 10min/day)</option>
+                        <option value="good" data-i18n="act-good">Good puppy (30-90min/day)</option>
+                        <option value="hyper" data-i18n="act-hyper">Hyperactive (2hr+/day)</option>
+                        <option value="boss" data-i18n="act-boss">Boss level (Unlimited energy)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>
+                        <svg class="label-icon" width="15" height="13" viewBox="0 0 28 22" fill="none" stroke="#111111" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true">
+                            <g transform="rotate(-14 14 11)">
+                                <path d="M7.5 10.5C5.8 10.5 4.5 9.2 4.5 7.8C4.5 6.2 5.9 5 7.5 5C8.8 5 9.9 5.9 10.3 7.1H17.7C18.1 5.9 19.2 5 20.5 5C22.1 5 23.5 6.2 23.5 7.8C23.5 9.2 22.2 10.5 20.5 10.5C22.2 10.5 23.5 11.8 23.5 13.2C23.5 14.8 22.1 16 20.5 16C19.2 16 18.1 15.1 17.7 13.9H10.3C9.9 15.1 8.8 16 7.5 16C5.9 16 4.5 14.8 4.5 13.2C4.5 11.8 5.8 10.5 7.5 10.5Z"/>
+                            </g>
+                        </svg>
+                        <span data-i18n="label-weight">Current Weight (kg)</span>
+                    </label>
+                    <input type="number" id="weight" placeholder="Enter weight" oninput="generateAdvice()">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <svg class="label-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14 4H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9l-5-5z"/>
+                            <path d="M14 4v5h5"/>
+                            <path d="M8.5 13h7M8.5 16.5h4.5"/>
+                        </svg>
+                        <span data-i18n="label-notes">Additional Notes</span>
+                    </label>
+                    <input type="text" id="notes" placeholder="Enter notes" oninput="saveActivePetForm()">
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 1 Iconic "Let Us Help!" AI Vet CTA -->
+        <div class="ai-hero-card">
+            <div class="ai-hero-eyebrow" data-i18n="hero-ai-eyebrow">AI VET ASSISTANT</div>
+            <div class="ai-hero-title" id="hero-ai-title">Not Sure What My Dog Needs?</div>
+            <button type="button" class="wellny-cta-pill" id="ai-btn" onclick="askAiAdvice()">
+                <span id="ai-btn-text" data-i18n="hero-ai-cta">Let Us Help!</span>
+                <span class="wellny-cta-arrow">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+                </span>
+            </button>
+        </div>
+
+        <div id="ai-result-box">
+            <div class="ai-result-title" data-i18n="ai-title">AI Personalized Advice</div>
+            <div id="ai-chat-thread" class="ai-chat-thread"></div>
+            <div id="ai-followup-row" class="ai-followup-row">
+                <input type="text" id="ai-followup-input" class="ai-followup-input" placeholder="Ask a follow-up..." onkeydown="if(event.key==='Enter') sendFollowUp()">
+                <button type="button" id="ai-followup-btn" class="ai-followup-btn" onclick="sendFollowUp()" data-i18n="ai-send">Send</button>
+            </div>
+        </div>
+
+        <div id="result-box"></div>
+
+        <div class="footer-credit" data-i18n="made-by">Made by Poppy H.</div>
     </div>
 
+    <!-- ==================== TAB 2: HEALTH DIARY (Wellny Screen 3) ==================== -->
     <div id="tab-health" class="tab-panel">
-        <!-- 體重折線圖卡片 -->
+        <div class="subpage-header">
+            <button type="button" class="circle-icon-btn" onclick="switchTab('profile')" aria-label="Back">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <div class="subpage-title-wrap">
+                <div class="subpage-title" data-i18n="hd-page-title">Health Summary</div>
+                <div class="subpage-sub" id="hd-month-label">December 2026</div>
+            </div>
+            <button type="button" class="circle-icon-btn" onclick="document.getElementById('hw-value').focus()" aria-label="Add record">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+        </div>
+
+        <!-- Screen 3 Colorful Monthly Mood & Care Calendar -->
+        <div class="calendar-card">
+            <div class="cal-weekdays" id="cal-weekdays"></div>
+            <div class="cal-grid" id="cal-grid"></div>
+            <div class="cal-day-detail" id="cal-day-detail"></div>
+        </div>
+
+        <!-- Screen 3 Mint Summary Banner -->
+        <div class="summary-banner">
+            <div class="summary-banner-left">
+                <div class="summary-eyebrow" data-i18n="hd-banner-eyebrow">Weight Status</div>
+                <div class="summary-big" id="hd-banner-val">Start Tracking</div>
+                <div class="summary-sub" id="hd-banner-sub">Log your pup's weight below to unlock trend insights.</div>
+            </div>
+            <svg class="summary-face-deco" width="96" height="86" viewBox="0 0 96 86" aria-hidden="true">
+                <path d="M16 28q12-12 24 0" fill="none" stroke="#111111" stroke-width="5.5" stroke-linecap="round"/>
+                <path d="M58 28q12-12 24 0" fill="none" stroke="#111111" stroke-width="5.5" stroke-linecap="round"/>
+                <path d="M22 50q28 24 58 0" fill="none" stroke="#111111" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <!-- Screen 3 3-Column KPI Strip -->
+        <div class="kpi-strip">
+            <div class="kpi-tile">
+                <div class="kpi-label" data-i18n="hd-kpi-records">Records</div>
+                <div class="kpi-val" id="kpi-records">0</div>
+            </div>
+            <div class="kpi-tile">
+                <div class="kpi-label" data-i18n="hd-kpi-reminders">Reminders</div>
+                <div class="kpi-val" id="kpi-reminders">0</div>
+            </div>
+            <div class="kpi-tile">
+                <div class="kpi-label" data-i18n="hd-kpi-profile">Profile</div>
+                <div class="kpi-val" id="kpi-profile">0%</div>
+            </div>
+        </div>
+
+        <!-- Weight Trend Card -->
         <div class="health-card">
             <div class="health-card-title">
                 <span class="health-card-title-left">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M3 17l6-6 4 4 7-7"/>
                         <path d="M14 8h6v6"/>
                     </svg>
@@ -745,15 +1739,15 @@
             <div id="weight-list" class="health-list"></div>
         </div>
 
-        <!-- 疫苗與日常照護倒數提醒卡片 -->
+        <!-- Care & Vaccine Reminders -->
         <div class="health-card">
             <div class="health-card-title">
                 <span class="health-card-title-left">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect x="3" y="5" width="18" height="16" rx="3"/>
                         <path d="M8 3v4M16 3v4M3 10h18"/>
                     </svg>
-                    <span data-i18n="hd-care-title">Care & Vaccine Reminders</span>
+                    <span data-i18n="hd-care-title">Care &amp; Vaccine Reminders</span>
                 </span>
             </div>
             <div class="care-form-row">
@@ -781,12 +1775,25 @@
             <div id="care-list" class="health-list"></div>
         </div>
 
-        <!-- AI 健康趨勢總結 -->
-        <button type="button" class="ai-btn" id="health-ai-btn" onclick="askHealthSummary()" data-i18n="hd-ai-btn">AI Health Summary</button>
+        <button type="button" class="ai-btn-full" id="health-ai-btn" onclick="askHealthSummary()" data-i18n="hd-ai-btn">AI Health Summary</button>
         <div id="health-ai-box"></div>
     </div>
 
+    <!-- ==================== TAB 3: DOG ID CARD ==================== -->
     <div id="tab-idcard" class="tab-panel">
+        <div class="subpage-header">
+            <button type="button" class="circle-icon-btn" onclick="switchTab('profile')" aria-label="Back">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <div class="subpage-title-wrap">
+                <div class="subpage-title" data-i18n="id-page-title">Dog ID Card</div>
+                <div class="subpage-sub" id="id-sub-pet">My Dog</div>
+            </div>
+            <button type="button" class="circle-icon-btn" onclick="downloadIdCard()" aria-label="Download">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
+            </button>
+        </div>
+
         <div class="id-controls">
             <div class="id-row">
                 <div>
@@ -805,12 +1812,12 @@
                 </div>
                 <div>
                     <label data-i18n="id-bio-label">Short Bio</label>
-                    <input type="text" id="id-bio" placeholder="Loves belly rubs & treats!" oninput="updateIdMeta()">
+                    <input type="text" id="id-bio" placeholder="Loves belly rubs &amp; treats!" oninput="updateIdMeta()">
                 </div>
             </div>
             <div class="id-photo-row">
                 <label class="id-file-label" for="id-photo-input">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect x="3" y="5" width="18" height="14" rx="2.5"/>
                         <circle cx="8.5" cy="10" r="1.5"/>
                         <path d="M21 16l-5-5-4 4-3-3-6 6"/>
@@ -822,16 +1829,16 @@
             </div>
             <div class="id-theme-row">
                 <button type="button" class="id-theme-pill active" data-theme="cream" onclick="setIdTheme('cream')">
-                    <span class="id-swatch" style="background:#fffaf7;"></span>
-                    <span data-i18n="id-theme-cream">Cream</span>
+                    <span class="id-swatch" style="background:#96F388;"></span>
+                    <span data-i18n="id-theme-cream">Mint</span>
                 </button>
                 <button type="button" class="id-theme-pill" data-theme="blush" onclick="setIdTheme('blush')">
-                    <span class="id-swatch" style="background:#feded3;"></span>
-                    <span data-i18n="id-theme-blush">Blush</span>
+                    <span class="id-swatch" style="background:#FFD3A8;"></span>
+                    <span data-i18n="id-theme-blush">Peach</span>
                 </button>
                 <button type="button" class="id-theme-pill" data-theme="espresso" onclick="setIdTheme('espresso')">
-                    <span class="id-swatch" style="background:#5c4033;"></span>
-                    <span data-i18n="id-theme-espresso">Espresso</span>
+                    <span class="id-swatch" style="background:#111111;"></span>
+                    <span data-i18n="id-theme-espresso">Noir</span>
                 </button>
             </div>
         </div>
@@ -840,8 +1847,8 @@
             <canvas id="id-card-canvas" width="680" height="472"></canvas>
         </div>
 
-        <button type="button" class="ai-btn" onclick="downloadIdCard()">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" class="ai-btn-full" onclick="downloadIdCard()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 3v12"/>
                 <path d="M7 10l5 5 5-5"/>
                 <path d="M4 19h16"/>
@@ -849,7 +1856,33 @@
             <span data-i18n="id-download">Download ID Card (PNG)</span>
         </button>
     </div>
+
 </div>
+
+<!-- Jet-Black Floating Bottom Navigation Dock (Wellny Screens 2 & 3) -->
+<nav class="bottom-dock" aria-label="Primary navigation">
+    <button type="button" class="dock-btn active" id="tab-btn-profile" onclick="switchTab('profile')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+        </svg>
+        <span data-i18n="nav-home">Home</span>
+    </button>
+    <button type="button" class="dock-btn" id="tab-btn-health" onclick="switchTab('health')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="4"/>
+            <path d="M8 2v4M16 2v4M3 10h18"/>
+        </svg>
+        <span data-i18n="nav-health">Health</span>
+    </button>
+    <button type="button" class="dock-btn" id="tab-btn-idcard" onclick="switchTab('idcard')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="3"/>
+            <circle cx="9" cy="11.5" r="2"/>
+            <path d="M14 10h4M14 14h3"/>
+        </svg>
+        <span data-i18n="nav-idcard">ID Card</span>
+    </button>
+</nav>
 
 <script>
 let currentLang = 'en';
@@ -902,7 +1935,7 @@ const i18n = {
         "id-age-label": "Age", "id-age-ph": "e.g. 3 yrs 2 mos",
         "id-bio-label": "Short Bio", "id-bio-ph": "Loves belly rubs & treats!",
         "id-upload": "Upload Photo", "id-remove-photo": "Remove Photo",
-        "id-theme-cream": "Cream", "id-theme-blush": "Blush", "id-theme-espresso": "Espresso",
+        "id-theme-cream": "Mint", "id-theme-blush": "Peach", "id-theme-espresso": "Noir",
         "id-download": "Download ID Card (PNG)",
         "id-card-badge": "DOG ID CARD", "id-card-bday": "Birthday", "id-card-breed": "Breed",
         "id-card-age": "Age", "id-card-weight": "Weight", "id-card-mood": "Today's Mood",
@@ -911,7 +1944,32 @@ const i18n = {
         "owner-phone-label": "Phone Number", "owner-phone-ph": "09xx-xxx-xxx",
         "owner-addr-label": "Address", "owner-addr-ph": "City, district, street...",
         "id-lost-title": "OWNER CONTACT",
-        "id-owner-short": "Owner", "id-tel-short": "Tel", "id-addr-short": "Address"
+        "id-owner-short": "Owner", "id-tel-short": "Tel", "id-addr-short": "Address",
+        "welcome-back": "Welcome back",
+        "greeting-tpl": "How is {name} feeling today?",
+        "mood-happy": "Happy", "mood-playful": "Playful", "mood-hyper": "Hyper",
+        "mood-sleepy": "Sleepy", "mood-bored": "Bored",
+        "hero-ai-eyebrow": "AI VET ASSISTANT",
+        "hero-ai-title": "Not Sure What {name} Needs?",
+        "hero-ai-cta": "Let Us Help!",
+        "owner-toggle-empty": "Tap to add name & phone",
+        "profile-section-title": "Dog Profile Details",
+        "quiz-badge": "0 – 100",
+        "nav-home": "Home", "nav-health": "Health", "nav-idcard": "ID Card",
+        "hd-page-title": "Health Summary",
+        "hd-cal-title": "Mood & Care Calendar",
+        "hd-cal-hint": "Tap any day to see notes, or pick a mood on Home.",
+        "hd-banner-eyebrow": "Weight Status",
+        "hd-banner-empty": "Start Tracking",
+        "hd-banner-empty-sub": "Log your pup's weight below to unlock trend insights.",
+        "hd-banner-sub-up": "Slightly up from last log — keep an eye on treats!",
+        "hd-banner-sub-down": "Slightly lighter than last log — steady routine!",
+        "hd-banner-sub-flat": "Steady & healthy! Keep up the great care.",
+        "hd-kpi-records": "Records",
+        "hd-kpi-reminders": "Reminders",
+        "hd-kpi-profile": "Profile",
+        "id-page-title": "Dog ID Card",
+        "made-by": "Made by Poppy H."
     },
     zh: {
         title: "狗狗檔案", "label-breed": "狗狗品種", "opt-breed": "請選擇品種...",
@@ -960,7 +2018,7 @@ const i18n = {
         "id-age-label": "年齡", "id-age-ph": "例：3 歲 2 個月",
         "id-bio-label": "一句小介紹", "id-bio-ph": "最愛摸肚肚跟起司！",
         "id-upload": "上傳照片", "id-remove-photo": "移除照片",
-        "id-theme-cream": "暖奶霜", "id-theme-blush": "粉膚柔霧", "id-theme-espresso": "質感深焙",
+        "id-theme-cream": "薄荷綠", "id-theme-blush": "蜜桃橘", "id-theme-espresso": "曜石黑",
         "id-download": "下載身分證圖片 (PNG)",
         "id-card-badge": "狗狗身分證", "id-card-bday": "生日", "id-card-breed": "品種",
         "id-card-age": "年齡", "id-card-weight": "體重", "id-card-mood": "今日心情",
@@ -969,7 +2027,32 @@ const i18n = {
         "owner-phone-label": "聯絡電話", "owner-phone-ph": "09xx-xxx-xxx",
         "owner-addr-label": "居住地址", "owner-addr-ph": "縣市／區域／路段...",
         "id-lost-title": "主人聯繫方式",
-        "id-owner-short": "主人", "id-tel-short": "電話", "id-addr-short": "地址"
+        "id-owner-short": "主人", "id-tel-short": "電話", "id-addr-short": "地址",
+        "welcome-back": "歡迎回來",
+        "greeting-tpl": "{name} 今天感覺如何？",
+        "mood-happy": "開心", "mood-playful": "愛玩", "mood-hyper": "爆衝",
+        "mood-sleepy": "想睡", "mood-bored": "無聊",
+        "hero-ai-eyebrow": "AI 獸醫小幫手",
+        "hero-ai-title": "不確定 {name} 需要什麼嗎？",
+        "hero-ai-cta": "幫我分析！",
+        "owner-toggle-empty": "點擊填寫主人聯絡資訊",
+        "profile-section-title": "毛孩基本資料",
+        "quiz-badge": "0 – 100",
+        "nav-home": "主頁", "nav-health": "健康", "nav-idcard": "身分證",
+        "hd-page-title": "健康總覽",
+        "hd-cal-title": "心情與照護月曆",
+        "hd-cal-hint": "點選日期查看紀錄，或回主頁選擇今日心情。",
+        "hd-banner-eyebrow": "最新體重狀態",
+        "hd-banner-empty": "開始記錄",
+        "hd-banner-empty-sub": "新增體重紀錄後，就能看到毛孩趨勢總結囉！",
+        "hd-banner-sub-up": "比上次稍微重了一點，零食可以適量控制喔！",
+        "hd-banner-sub-down": "比上次稍微輕了一點，記得留意食慾與精神！",
+        "hd-banner-sub-flat": "體重維持得很穩定！繼續保持好習慣。",
+        "hd-kpi-records": "體重紀錄",
+        "hd-kpi-reminders": "提醒事項",
+        "hd-kpi-profile": "檔案完整度",
+        "id-page-title": "狗狗身分證",
+        "made-by": "Made by Poppy H."
     }
 };
 
@@ -1423,24 +2506,94 @@ const dogQuotes = {
 let lastQuoteIndex = 0;
 let isFormCompleted = false;
 
+const QUICK_MOOD_META = {
+    happy:   { color: '#96F388', en: 'Happy',   zh: '開心' },
+    playful: { color: '#FFE05B', en: 'Playful', zh: '愛玩' },
+    hyper:   { color: '#FF995A', en: 'Hyper',   zh: '爆衝' },
+    sleepy:  { color: '#9CC8FF', en: 'Sleepy',  zh: '想睡' },
+    bored:   { color: '#FFB4E0', en: 'Bored',   zh: '無聊' }
+};
+
+function formatPrettyDate() {
+    const d = new Date();
+    if (currentLang === 'zh') {
+        return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+    }
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+function formatMonthLabel() {
+    const d = new Date();
+    if (currentLang === 'zh') {
+        return `${d.getFullYear()}年 ${d.getMonth() + 1}月`;
+    }
+    return d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+}
+
+function updateHeaderTexts() {
+    const pet = getActivePet();
+    const dogName = (pet && pet.name) ? pet.name : i18n[currentLang]['pet-default'];
+    document.getElementById('top-pet-name').innerText = dogName;
+    document.getElementById('today-date-label').innerText = formatPrettyDate();
+    document.getElementById('hd-month-label').innerText = formatMonthLabel();
+    document.getElementById('id-sub-pet').innerText = dogName;
+
+    const greetTpl = i18n[currentLang]['greeting-tpl'];
+    document.getElementById('hero-greeting').innerText = greetTpl.replace('{name}', dogName);
+    const aiTitleTpl = i18n[currentLang]['hero-ai-title'];
+    document.getElementById('hero-ai-title').innerText = aiTitleTpl.replace('{name}', dogName);
+
+    const oLine = document.getElementById('owner-summary-line');
+    if (ownerState.name || ownerState.phone) {
+        oLine.innerText = [ownerState.name, ownerState.phone].filter(Boolean).join(' · ');
+    } else {
+        oLine.innerText = i18n[currentLang]['owner-toggle-empty'];
+    }
+
+    const activeMood = pet && pet.quickMood ? pet.quickMood : '';
+    document.querySelectorAll('.mood-char-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mood === activeMood);
+    });
+}
+
+function toggleOwnerCard() {
+    document.getElementById('owner-card').classList.toggle('open');
+}
+
+function focusPetSwitcher() {
+    const el = document.getElementById('pet-switcher-wrap');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function setQuickMood(moodKey) {
+    const pet = getActivePet();
+    if (!pet) return;
+    pet.quickMood = moodKey;
+    if (!pet.moodLog) pet.moodLog = {};
+    pet.moodLog[todayISO()] = moodKey;
+    savePetsState();
+    updateHeaderTexts();
+    renderHealthDiary();
+}
+
 function rotateDogQuote() {
-    if (isFormCompleted) return;
+    const bubble = document.getElementById('dog-bubble');
+    if (!bubble || isFormCompleted) return;
     const list = dogQuotes[currentLang];
     let idx = Math.floor(Math.random() * list.length);
-    if (list.length > 1 && idx === lastQuoteIndex) {
-        idx = (idx + 1) % list.length;
-    }
+    if (idx === lastQuoteIndex) idx = (idx + 1) % list.length;
     lastQuoteIndex = idx;
-    document.getElementById('dog-bubble').innerText = list[idx];
+    bubble.innerText = list[idx];
 }
 
 function populateBreeds() {
     const breedSelect = document.getElementById('breed');
     const currentValue = breedSelect.value;
-    breedSelect.innerHTML = `<option value="" data-i18n="opt-breed">${i18n[currentLang]['opt-breed']}</option>`;
-    for (const [key, names] of Object.entries(breeds)) {
+    breedSelect.innerHTML = `<option value="">${i18n[currentLang]['opt-breed']}</option>`;
+    for (let key in breeds) {
         const opt = document.createElement('option');
-        opt.value = key; opt.innerText = names[currentLang];
+        opt.value = key;
+        opt.innerText = breeds[key][currentLang];
         breedSelect.appendChild(opt);
     }
     breedSelect.value = currentValue;
@@ -1452,7 +2605,7 @@ function changeLang(lang) {
     document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if(i18n[lang][key]) el.innerText = i18n[lang][key];
+        if (i18n[lang][key]) el.innerText = i18n[lang][key];
     });
     const followInput = document.getElementById('ai-followup-input');
     if (followInput) followInput.placeholder = i18n[lang]['ai-followup-placeholder'];
@@ -1470,6 +2623,7 @@ function changeLang(lang) {
     if (ownerPhoneEl) ownerPhoneEl.placeholder = i18n[lang]['owner-phone-ph'];
     const ownerAddrEl = document.getElementById('owner-address');
     if (ownerAddrEl) ownerAddrEl.placeholder = i18n[lang]['owner-addr-ph'];
+    updateHeaderTexts();
     updateProgress();
     populateBreeds();
     generateAdvice();
@@ -1481,11 +2635,11 @@ function changeLang(lang) {
 function createHeart(e, skipQuote = false) {
     const dogLogo = document.querySelector('.dog-logo');
     const icons = [
-        `<svg width="22" height="22" viewBox="0 0 24 24" fill="#e07a68" stroke="#5c4033" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7-4.6-9-8.8C1.4 8.3 3.7 5 7 5c1.9 0 3.6 1 5 2.7C13.4 6 15.1 5 17 5c3.3 0 5.6 3.3 4 6.7-2 4.2-9 8.8-9 8.8z"/></svg>`,
-        `<svg width="24" height="20" viewBox="0 0 28 22" fill="#fffaf7" stroke="#5c4033" stroke-width="1.7" stroke-linejoin="round"><g transform="rotate(-14 14 11)"><path d="M7.5 10.5C5.8 10.5 4.5 9.2 4.5 7.8C4.5 6.2 5.9 5 7.5 5C8.8 5 9.9 5.9 10.3 7.1H17.7C18.1 5.9 19.2 5 20.5 5C22.1 5 23.5 6.2 23.5 7.8C23.5 9.2 22.2 10.5 20.5 10.5C22.2 10.5 23.5 11.8 23.5 13.2C23.5 14.8 22.1 16 20.5 16C19.2 16 18.1 15.1 17.7 13.9H10.3C9.9 15.1 8.8 16 7.5 16C5.9 16 4.5 14.8 4.5 13.2C4.5 11.8 5.8 10.5 7.5 10.5Z"/></g></svg>`,
-        `<svg width="22" height="22" viewBox="0 0 24 24" fill="#feded3" stroke="#5c4033" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5C12.5 7 15 9.5 19.5 10C15 10.5 12.5 13 12 17.5C11.5 13 9 10.5 4.5 10C9 9.5 11.5 7 12 2.5Z"/></svg>`,
-        `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="6.5" cy="9" rx="1.6" ry="2.3" transform="rotate(-18 6.5 9)"/><ellipse cx="10.2" cy="6.2" rx="1.6" ry="2.4" transform="rotate(-6 10.2 6.2)"/><ellipse cx="14.2" cy="6.2" rx="1.6" ry="2.4" transform="rotate(6 14.2 6.2)"/><ellipse cx="17.8" cy="9" rx="1.6" ry="2.3" transform="rotate(18 17.8 9)"/><path d="M12 11.2c2.5 0 5 2.4 5 5.2 0 1.8-1.4 2.8-3 2.5-.9-.2-1.4-.7-2-.7s-1.1.5-2 .7c-1.6.3-3-.7-3-2.5 0-2.8 2.5-5.2 5-5.2z"/></svg>`,
-        `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7-4.6-9-8.8C1.4 8.3 3.7 5 7 5c1.9 0 3.6 1 5 2.7C13.4 6 15.1 5 17 5c3.3 0 5.6 3.3 4 6.7-2 4.2-9 8.8-9 8.8z"/></svg>`
+        `<svg width="22" height="22" viewBox="0 0 24 24" fill="#FFB4E0"><path d="M12 20.5s-7-4.6-9-8.8C1.4 8.3 3.7 5 7 5c1.9 0 3.6 1 5 2.7C13.4 6 15.1 5 17 5c3.3 0 5.6 3.3 4 6.7-2 4.2-9 8.8-9 8.8z"/></svg>`,
+        `<svg width="24" height="20" viewBox="0 0 28 22" fill="#FFFFFF" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"><g transform="rotate(-14 14 11)"><path d="M7.5 10.5C5.8 10.5 4.5 9.2 4.5 7.8C4.5 6.2 5.9 5 7.5 5C8.8 5 9.9 5.9 10.3 7.1H17.7C18.1 5.9 19.2 5 20.5 5C22.1 5 23.5 6.2 23.5 7.8C23.5 9.2 22.2 10.5 20.5 10.5C22.2 10.5 23.5 11.8 23.5 13.2C23.5 14.8 22.1 16 20.5 16C19.2 16 18.1 15.1 17.7 13.9H10.3C9.9 15.1 8.8 16 7.5 16C5.9 16 4.5 14.8 4.5 13.2C4.5 11.8 5.8 10.5 7.5 10.5Z"/></g></svg>`,
+        `<svg width="22" height="22" viewBox="0 0 24 24" fill="#FFE05B"><path d="M12 2.5C12.5 7 15 9.5 19.5 10C15 10.5 12.5 13 12 17.5C11.5 13 9 10.5 4.5 10C9 9.5 11.5 7 12 2.5Z"/></svg>`,
+        `<svg width="22" height="22" viewBox="0 0 24 24" fill="#96F388"><ellipse cx="6.5" cy="9" rx="1.8" ry="2.5" transform="rotate(-18 6.5 9)"/><ellipse cx="10.2" cy="6.2" rx="1.8" ry="2.6" transform="rotate(-6 10.2 6.2)"/><ellipse cx="14.2" cy="6.2" rx="1.8" ry="2.6" transform="rotate(6 14.2 6.2)"/><ellipse cx="17.8" cy="9" rx="1.8" ry="2.5" transform="rotate(18 17.8 9)"/><path d="M12 11.2c2.5 0 5 2.4 5 5.2 0 1.8-1.4 2.8-3 2.5-.9-.2-1.4-.7-2-.7s-1.1.5-2 .7c-1.6.3-3-.7-3-2.5 0-2.8 2.5-5.2 5-5.2z"/></svg>`,
+        `<svg width="22" height="22" viewBox="0 0 24 24" fill="#E8CCFF"><path d="M12 20.5s-7-4.6-9-8.8C1.4 8.3 3.7 5 7 5c1.9 0 3.6 1 5 2.7C13.4 6 15.1 5 17 5c3.3 0 5.6 3.3 4 6.7-2 4.2-9 8.8-9 8.8z"/></svg>`
     ];
     const heart = document.createElement('div');
     heart.innerHTML = icons[Math.floor(Math.random() * icons.length)];
@@ -1497,7 +2651,6 @@ function createHeart(e, skipQuote = false) {
     heart.style.top = (e.clientY - rect.top) + 'px';
     dogLogo.appendChild(heart);
     setTimeout(() => heart.remove(), 1000);
-
     if (!skipQuote) rotateDogQuote();
 }
 
@@ -1509,14 +2662,12 @@ function calculateHumanAge(dogAge, size) {
 }
 
 const resultIcons = {
-    star: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg>`,
-    chart: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><rect x="6" y="12" width="3" height="8" rx="1"/><rect x="11" y="7" width="3" height="13" rx="1"/><rect x="16" y="10" width="3" height="10" rx="1"/></svg>`,
-    vet: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4v5a4.5 4.5 0 0 0 9 0V4"/><path d="M9 13.5V16a4.5 4.5 0 0 0 9 0v-2"/><circle cx="18" cy="12" r="2"/><path d="M4.5 4h2M11.5 4h2"/></svg>`,
-    alert: `<svg class="inline-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9L2.5 17.5A2 2 0 0 0 4.2 20.5h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4"/><circle cx="12" cy="16.8" r="0.6" fill="#5c4033"/></svg>`,
-    bulb: `<svg class="inline-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.8 10.6c.7.6 1.2 1.4 1.3 2.4h5c.1-1 .6-1.8 1.3-2.4A6 6 0 0 0 12 3z"/></svg>`,
-    hourglass: `<svg class="inline-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 21h12"/><path d="M7 3v4.2c0 1.6 1.8 3.2 5 4.8-3.2 1.6-5 3.2-5 4.8V21"/><path d="M17 3v4.2c0 1.6-1.8 3.2-5 4.8 3.2 1.6 5 3.2 5 4.8V21"/></svg>`,
-    drop: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8C12 2.8 6 9.8 6 14a6 6 0 0 0 12 0c0-4.2-6-11.2-6-11.2z"/></svg>`,
-    flame: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c2 3.2 5.5 5.4 5.5 10.2a5.5 5.5 0 0 1-11 0c0-2.6 1.4-4.5 2.5-5.7-.2 1.7.8 2.8 2 2.8.8-2.2 1.2-4.6 1-7.3z"/></svg>`
+    star: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg>`,
+    chart: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><rect x="6" y="12" width="3" height="8" rx="1"/><rect x="11" y="7" width="3" height="13" rx="1"/><rect x="16" y="10" width="3" height="10" rx="1"/></svg>`,
+    vet: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4v5a4.5 4.5 0 0 0 9 0V4"/><path d="M9 13.5V16a4.5 4.5 0 0 0 9 0v-2"/><circle cx="18" cy="12" r="2"/><path d="M4.5 4h2M11.5 4h2"/></svg>`,
+    alert: `<svg class="inline-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9L2.5 17.5A2 2 0 0 0 4.2 20.5h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4"/><circle cx="12" cy="16.8" r="0.6" fill="#111111"/></svg>`,
+    bulb: `<svg class="inline-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.8 10.6c.7.6 1.2 1.4 1.3 2.4h5c.1-1 .6-1.8 1.3-2.4A6 6 0 0 0 12 3z"/></svg>`,
+    hourglass: `<svg class="inline-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 21h12"/><path d="M7 3v4.2c0 1.6 1.8 3.2 5 4.8-3.2 1.6-5 3.2-5 4.8V21"/><path d="M17 3v4.2c0 1.6-1.8 3.2-5 4.8 3.2 1.6 5 3.2 5 4.8V21"/></svg>`
 };
 
 let prevFilledCount = 0;
@@ -1532,15 +2683,17 @@ function updateProgress() {
 
     const filled = [breed, age, bodySize, activity, weight].filter(Boolean).length;
     const pct = (filled / 5) * 100;
-    document.getElementById('progress-fill').style.width = `${pct}%`;
-    document.getElementById('progress-label').innerText = filled === 5
-        ? `${i18n[currentLang].progress_label} · ${i18n[currentLang].progress_done}`
-        : i18n[currentLang].progress_label;
-    document.getElementById('progress-count').innerText = `${filled} / 5`;
+    const fillEl = document.getElementById('progress-fill');
+    fillEl.style.width = `${pct}%`;
+    fillEl.classList.toggle('full', filled === 5);
+    document.getElementById('progress-count').innerText = filled === 5
+        ? `${filled} / 5 · ${i18n[currentLang].progress_done}`
+        : `${filled} / 5`;
 
-    if (filled === 5 && prevFilledCount < 5) {
-        celebrateCompletion();
-    }
+    const kpiProf = document.getElementById('kpi-profile');
+    if (kpiProf) kpiProf.innerText = `${Math.round(pct)}%`;
+
+    if (filled === 5 && prevFilledCount < 5) celebrateCompletion();
     prevFilledCount = filled;
 }
 
@@ -1571,6 +2724,19 @@ function calculateDailyCare(weight, ageVal, activityVal) {
     return { minWater, maxWater, kcal };
 }
 
+function updateBentoStats(weight, ageVal, activityVal) {
+    const waterEl = document.getElementById('bento-water-val');
+    const kcalEl = document.getElementById('bento-kcal-val');
+    if (!isNaN(weight) && weight > 0) {
+        const care = calculateDailyCare(weight, isNaN(ageVal) ? 4 : ageVal, activityVal || 'good');
+        waterEl.innerText = `${care.minWater}–${care.maxWater}`;
+        kcalEl.innerText = `${care.kcal}`;
+    } else {
+        waterEl.innerText = '—';
+        kcalEl.innerText = '—';
+    }
+}
+
 function generateAdvice() {
     saveActivePetForm();
     updateProgress();
@@ -1583,9 +2749,11 @@ function generateAdvice() {
     const resultBox = document.getElementById('result-box');
     const bubble = document.getElementById('dog-bubble');
 
+    updateBentoStats(weight, ageVal, activityVal);
+
     if (!breed || isNaN(ageVal) || !bodySize || !activityVal || isNaN(weight) || weight <= 0) {
         isFormCompleted = false;
-        resultBox.style.display = "none";
+        resultBox.style.display = 'none';
         bubble.classList.remove('show');
         return;
     }
@@ -1593,25 +2761,12 @@ function generateAdvice() {
     isFormCompleted = true;
     bubble.innerText = i18n[currentLang]['logo-done'];
     bubble.classList.add('show');
-    resultBox.style.display = "block";
+    resultBox.style.display = 'block';
     const hAge = calculateHumanAge(ageVal, bodySize);
-    const care = calculateDailyCare(weight, ageVal, activityVal);
-    
+
     let html = `<span class="advice-header">${resultIcons.star}${i18n[currentLang]['quick-advice']}</span>`;
     html += `<span class="result-section-title">${resultIcons.chart}${i18n[currentLang].human_age}</span>`;
-    html += `<table class="age-table"><tr><th>Age</th><th>Human</th></tr><tr class="match-highlight"><td>${ageVal}</td><td>~ ${hAge}</td></tr></table>`;
-    html += `<div class="care-stats">
-        <div class="care-stat-card">
-            <div class="care-stat-label">${resultIcons.drop}<span>${i18n[currentLang].water_label}</span></div>
-            <div class="care-stat-value">${care.minWater}–${care.maxWater}</div>
-            <div class="care-stat-unit">${i18n[currentLang].water_unit}</div>
-        </div>
-        <div class="care-stat-card">
-            <div class="care-stat-label">${resultIcons.flame}<span>${i18n[currentLang].kcal_label}</span></div>
-            <div class="care-stat-value">~ ${care.kcal}</div>
-            <div class="care-stat-unit">${i18n[currentLang].kcal_unit}</div>
-        </div>
-    </div>`;
+    html += `<table class="age-table"><tr><th>${i18n[currentLang].age_col1}</th><th>${i18n[currentLang].age_col2}</th></tr><tr class="match-highlight"><td>${ageVal}</td><td>~ ${hAge}</td></tr></table>`;
     html += `<span class="result-section-title">${resultIcons.vet}${i18n[currentLang].vet_title}</span><ul class="vet-list">`;
     const tips = [...(breedData[currentLang][breed] || [])];
     if (ageVal <= 1) tips.push({ text: extraReminders[currentLang].puppy, important: true });
@@ -1647,11 +2802,8 @@ function appendChatMsg(role, text, isLoading = false) {
     const thread = document.getElementById('ai-chat-thread');
     const div = document.createElement('div');
     div.className = `ai-msg ${role}`;
-    if (isLoading) {
-        div.innerHTML = `${resultIcons.hourglass}${text}`;
-    } else {
-        div.textContent = text;
-    }
+    if (isLoading) div.innerHTML = `${resultIcons.hourglass}${text}`;
+    else div.textContent = text;
     thread.appendChild(div);
     thread.scrollTop = thread.scrollHeight;
     return div;
@@ -1669,27 +2821,30 @@ async function askAiAdvice() {
     const thread = document.getElementById('ai-chat-thread');
     const followRow = document.getElementById('ai-followup-row');
     const aiBtn = document.getElementById('ai-btn');
+    const aiBtnText = document.getElementById('ai-btn-text');
 
     if (!breedEl.value || !ageEl.value || !bodySizeEl.value || !activityEl.value || !weightVal) {
-        aiBox.style.display = "block";
+        aiBox.style.display = 'block';
         thread.innerHTML = '';
+        followRow.style.display = 'none';
         appendChatMsg('ai', i18n[currentLang]['ai-need-info']);
-        followRow.style.display = "none";
+        aiBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         return;
     }
 
-    aiChatHistory = [];
-    thread.innerHTML = '';
-    aiBox.style.display = "block";
-    followRow.style.display = "none";
     aiBtn.disabled = true;
-    aiBtn.innerHTML = `${resultIcons.hourglass}<span>${i18n[currentLang]['ai-loading']}</span>`;
+    aiBtnText.innerText = i18n[currentLang]['ai-loading'];
+    aiBox.style.display = 'block';
+    thread.innerHTML = '';
+    followRow.style.display = 'none';
+    aiChatHistory = [];
     const loadingMsg = appendChatMsg('ai', i18n[currentLang]['ai-loading'], true);
+    aiBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
     try {
         const res = await fetch(AI_WORKER_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 breed: breedEl.options[breedEl.selectedIndex].text,
                 age: ageEl.options[ageEl.selectedIndex].text,
@@ -1700,20 +2855,17 @@ async function askAiAdvice() {
                 lang: currentLang
             })
         });
-
         const data = await res.json();
-        if (!res.ok || !data.reply) {
-            throw new Error(data.error || "No reply");
-        }
-        const replyText = data.reply.replace(/\*\*/g, "").trim();
+        if (!res.ok || !data.reply) throw new Error(data.error || 'No reply');
+        const replyText = data.reply.replace(/\*\*/g, '').trim();
         loadingMsg.textContent = replyText;
         aiChatHistory.push({ role: 'ai', text: replyText });
-        followRow.style.display = "flex";
+        followRow.style.display = 'flex';
     } catch (err) {
         loadingMsg.textContent = `${i18n[currentLang]['ai-error']} (${err.message})`;
     } finally {
         aiBtn.disabled = false;
-        aiBtn.innerText = i18n[currentLang]['ai-btn'];
+        aiBtnText.innerText = i18n[currentLang]['hero-ai-cta'];
     }
 }
 
@@ -1731,24 +2883,24 @@ async function sendFollowUp() {
     const notesVal = document.getElementById('notes').value.trim();
 
     input.value = '';
-    input.disabled = true;
     btn.disabled = true;
+    input.disabled = true;
     appendChatMsg('user', question);
     aiChatHistory.push({ role: 'user', text: question });
     const loadingMsg = appendChatMsg('ai', i18n[currentLang]['ai-loading'], true);
 
     const recentHistory = aiChatHistory
         .slice(-5, -1)
-        .map(m => `${m.role === 'user' ? '飼主追問' : '先前建議'}：${m.text}`)
+        .map(m => `${m.role === 'user' ? 'Owner' : 'Vet AI'}: ${m.text}`)
         .join('\n');
     const combinedNotes = currentLang === 'zh'
-        ? `原始備註：${notesVal || '無'}\n${recentHistory}\n飼主最新追問（請直接針對此問題簡短清楚回答）：${question}`
-        : `Original notes: ${notesVal || 'None'}\n${recentHistory}\nLatest follow-up question (please answer directly and concisely): ${question}`;
+        ? `${notesVal ? '主人備註：' + notesVal + '\n' : ''}${recentHistory ? '前情提要：\n' + recentHistory + '\n' : ''}追問問題：${question}\n（請直接針對追問簡潔友善回覆，使用繁體中文）`
+        : `${notesVal ? 'Owner notes: ' + notesVal + '\n' : ''}${recentHistory ? 'Context:\n' + recentHistory + '\n' : ''}Follow-up question: ${question}\n(Please answer concisely and warmly in English.)`;
 
     try {
         const res = await fetch(AI_WORKER_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 breed: breedEl.options[breedEl.selectedIndex].text,
                 age: ageEl.options[ageEl.selectedIndex].text,
@@ -1760,15 +2912,15 @@ async function sendFollowUp() {
             })
         });
         const data = await res.json();
-        if (!res.ok || !data.reply) throw new Error(data.error || "No reply");
-        const replyText = data.reply.replace(/\*\*/g, "").trim();
+        if (!res.ok || !data.reply) throw new Error(data.error || 'No reply');
+        const replyText = data.reply.replace(/\*\*/g, '').trim();
         loadingMsg.textContent = replyText;
         aiChatHistory.push({ role: 'ai', text: replyText });
     } catch (err) {
         loadingMsg.textContent = `${i18n[currentLang]['ai-error']} (${err.message})`;
     } finally {
-        input.disabled = false;
         btn.disabled = false;
+        input.disabled = false;
         input.focus();
     }
 }
@@ -1779,23 +2931,22 @@ function readDogMood() {
     const feedbackSection = document.getElementById('feedback-section');
     const fbText = document.getElementById('mood-feedback-text');
     fbText.innerText = '';
-    document.querySelectorAll('.draw-face').forEach(face => face.classList.remove('selected'));
 
     if (isNaN(num) || num < 0 || num > 100) {
-        moodDisplay.innerHTML = `<span style='color:#c73c65;'>${i18n[currentLang]['error-num']}</span>`;
-        feedbackSection.style.display = "none";
+        moodDisplay.innerHTML = `<span style="color:#9E2417;">${i18n[currentLang]['error-num']}</span>`;
+        feedbackSection.style.display = 'none';
         return;
     }
     const list = moodDatabase[currentLang];
-    moodDisplay.innerHTML = `<span>" ${list[num]} "</span>`;
+    moodDisplay.innerHTML = `<span>“ ${list[num]} ”</span>`;
     const activePet = getActivePet();
     if (activePet) {
         activePet.moodNum = num;
         savePetsState();
         renderIdCard();
     }
-    
-    feedbackSection.style.display = "flex";
+    feedbackSection.style.display = 'flex';
+    document.querySelectorAll('.draw-face').forEach(f => f.classList.remove('selected'));
 }
 
 function rollRandomMood() {
@@ -1806,22 +2957,22 @@ function rollRandomMood() {
     const feedbackSection = document.getElementById('feedback-section');
     document.getElementById('mood-feedback-text').innerText = '';
 
-    clearInterval(moodRollTimer);
+    if (moodRollTimer) clearInterval(moodRollTimer);
     checkBtn.disabled = true;
     randomBtn.disabled = true;
-    feedbackSection.style.display = "none";
-    moodDisplay.innerText = '...';
+    feedbackSection.style.display = 'none';
 
     const target = Math.floor(Math.random() * 101);
     let ticks = 0;
     const totalTicks = 14;
     moodRollTimer = setInterval(() => {
-        ticks += 1;
-        if (ticks < totalTicks) {
-            input.value = Math.floor(Math.random() * 101);
-        } else {
+        ticks++;
+        const displayNum = ticks < totalTicks ? Math.floor(Math.random() * 101) : target;
+        input.value = displayNum;
+        moodDisplay.innerHTML = `<span style="font-size:26px; font-weight:800;">${displayNum}</span>`;
+        if (ticks >= totalTicks) {
             clearInterval(moodRollTimer);
-            input.value = target;
+            moodRollTimer = null;
             checkBtn.disabled = false;
             randomBtn.disabled = false;
             readDogMood();
@@ -1830,7 +2981,7 @@ function rollRandomMood() {
 }
 
 function selectFeedback(el, type) {
-    document.querySelectorAll('.draw-face').forEach(face => face.classList.remove('selected'));
+    document.querySelectorAll('.draw-face').forEach(f => f.classList.remove('selected'));
     el.classList.add('selected');
     const map = { happy: 'fb-happy', neutral: 'fb-neutral', angry: 'fb-angry' };
     if (map[type]) {
@@ -1838,6 +2989,7 @@ function selectFeedback(el, type) {
     }
 }
 
+/* Dog magnetic hover interaction */
 const dogContainer = document.querySelector('.dog-logo-container');
 const dogLogoEl = document.querySelector('.dog-logo');
 const cardEl = document.querySelector('.card');
@@ -1852,7 +3004,6 @@ cardEl.addEventListener('mousemove', (e) => {
     const dy = e.clientY - centerY;
     const dist = Math.hypot(dx, dy);
     const maxRange = 180;
-
     if (dist < maxRange) {
         const strength = 1 - dist / maxRange;
         const moveX = Math.max(-12, Math.min(12, dx * 0.22 * strength));
@@ -1862,11 +3013,11 @@ cardEl.addEventListener('mousemove', (e) => {
         dogLogoEl.style.transform = 'translate(0px, 0px)';
     }
 });
-
 cardEl.addEventListener('mouseleave', () => {
     dogLogoEl.style.transform = 'translate(0px, 0px)';
 });
 
+/* Persistent Multi-Dog & Owner State */
 const WEIGHT_KEY = 'dogProfile_weights_v1';
 const CARE_KEY = 'dogProfile_care_v1';
 const PETS_KEY = 'dogProfile_pets_v1';
@@ -1882,10 +3033,7 @@ let idPhotoLoadedSrc = '';
 
 function todayISO() {
     const d = new Date();
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return `${y}-${m}-${day}`;
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
 function createDefaultPet(name) {
@@ -1895,7 +3043,7 @@ function createDefaultPet(name) {
         breed: '', age: '', bodySize: '', activity: '', weight: '', notes: '',
         ownerName: '', ownerPhone: '', ownerAddress: '',
         birthday: '', idAge: '', bio: '', theme: 'cream', photo: '',
-        moodNum: null,
+        moodNum: null, quickMood: 'happy', moodLog: {},
         weights: [],
         careList: []
     };
@@ -1903,45 +3051,47 @@ function createDefaultPet(name) {
 
 function loadPetsState() {
     try {
-        const raw = localStorage.getItem(PETS_KEY);
-        if (raw) {
-            petsState = JSON.parse(raw) || [];
+        const savedOwner = JSON.parse(localStorage.getItem(OWNER_KEY) || 'null');
+        if (savedOwner && typeof savedOwner === 'object') {
+            ownerState = {
+                name: savedOwner.name || '',
+                phone: savedOwner.phone || '',
+                address: savedOwner.address || ''
+            };
         }
-    } catch { petsState = []; }
-
-    if (!petsState.length) {
-        const first = createDefaultPet(i18n[currentLang]['pet-default']);
-        try {
-            first.weights = JSON.parse(localStorage.getItem(WEIGHT_KEY)) || [];
-            first.careList = JSON.parse(localStorage.getItem(CARE_KEY)) || [];
-        } catch {}
-        petsState = [first];
-    }
-
-    const savedId = localStorage.getItem(ACTIVE_PET_KEY);
-    activePetId = petsState.some(p => p.id === savedId) ? savedId : petsState[0].id;
-
-    try {
-        const rawOwner = localStorage.getItem(OWNER_KEY);
-        if (rawOwner) {
-            ownerState = JSON.parse(rawOwner) || { name: '', phone: '', address: '' };
-        } else {
-            const p = petsState.find(x => x.ownerName || x.ownerPhone || x.ownerAddress);
-            if (p) {
-                ownerState = {
-                    name: p.ownerName || '',
-                    phone: p.ownerPhone || '',
-                    address: p.ownerAddress || ''
-                };
+        const raw = JSON.parse(localStorage.getItem(PETS_KEY) || 'null');
+        if (Array.isArray(raw) && raw.length > 0) {
+            petsState = raw;
+            if (!ownerState.name && !ownerState.phone && !ownerState.address) {
+                const donor = petsState.find(p => p.ownerName || p.ownerPhone || p.ownerAddress);
+                if (donor) {
+                    ownerState = {
+                        name: donor.ownerName || '',
+                        phone: donor.ownerPhone || '',
+                        address: donor.ownerAddress || ''
+                    };
+                    saveOwnerState();
+                }
             }
+        } else {
+            const legacyWeights = JSON.parse(localStorage.getItem(WEIGHT_KEY) || '[]');
+            const legacyCare = JSON.parse(localStorage.getItem(CARE_KEY) || '[]');
+            const first = createDefaultPet(i18n[currentLang]['pet-default']);
+            if (Array.isArray(legacyWeights)) first.weights = legacyWeights;
+            if (Array.isArray(legacyCare)) first.careList = legacyCare;
+            petsState = [first];
+            localStorage.setItem(PETS_KEY, JSON.stringify(petsState));
         }
-    } catch {}
-    saveOwnerState();
-    savePetsState();
+        const savedActive = localStorage.getItem(ACTIVE_PET_KEY);
+        activePetId = petsState.some(p => p.id === savedActive) ? savedActive : petsState[0].id;
+    } catch (e) {
+        petsState = [createDefaultPet(i18n[currentLang]['pet-default'])];
+        activePetId = petsState[0].id;
+    }
 }
 
 function saveOwnerState() {
-    try { localStorage.setItem(OWNER_KEY, JSON.stringify(ownerState)); } catch {}
+    localStorage.setItem(OWNER_KEY, JSON.stringify(ownerState));
 }
 
 function applyOwnerToUI() {
@@ -1951,10 +3101,8 @@ function applyOwnerToUI() {
 }
 
 function savePetsState() {
-    try {
-        localStorage.setItem(PETS_KEY, JSON.stringify(petsState));
-        localStorage.setItem(ACTIVE_PET_KEY, activePetId);
-    } catch {}
+    localStorage.setItem(PETS_KEY, JSON.stringify(petsState));
+    localStorage.setItem(ACTIVE_PET_KEY, activePetId);
 }
 
 function getActivePet() {
@@ -1974,10 +3122,12 @@ function saveActivePetForm() {
 }
 
 function onOwnerInput() {
+    if (isRestoringPet) return;
     ownerState.name = document.getElementById('owner-name').value;
     ownerState.phone = document.getElementById('owner-phone').value;
     ownerState.address = document.getElementById('owner-address').value;
     saveOwnerState();
+    updateHeaderTexts();
     renderIdCard();
 }
 
@@ -2002,7 +3152,7 @@ function applyActivePetToUI() {
 
     if (pet.moodNum !== null && pet.moodNum !== undefined) {
         document.getElementById('moodNumber').value = pet.moodNum;
-        document.getElementById('mood-result').innerHTML = `<span>" ${moodDatabase[currentLang][pet.moodNum]} "</span>`;
+        document.getElementById('mood-result').innerHTML = `<span>“ ${moodDatabase[currentLang][pet.moodNum]} ”</span>`;
     } else {
         document.getElementById('moodNumber').value = '';
         document.getElementById('mood-result').innerHTML = '';
@@ -2016,6 +3166,7 @@ function applyActivePetToUI() {
     loadIdPhotoCache(pet.photo || '');
     isRestoringPet = false;
 
+    updateHeaderTexts();
     renderPetSwitcher();
     generateAdvice();
     renderHealthDiary();
@@ -2077,13 +3228,7 @@ function confirmAddPet() {
     const name = input.value.trim();
     if (!name) return;
     saveActivePetForm();
-    const prevPet = getActivePet();
     const newPet = createDefaultPet(name);
-    if (prevPet) {
-        newPet.ownerName = prevPet.ownerName || '';
-        newPet.ownerPhone = prevPet.ownerPhone || '';
-        newPet.ownerAddress = prevPet.ownerAddress || '';
-    }
     petsState.push(newPet);
     activePetId = newPet.id;
     savePetsState();
@@ -2106,6 +3251,7 @@ function switchTab(tab) {
     });
     if (tab === 'health') renderHealthDiary();
     if (tab === 'idcard') renderIdCard();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function getWeights() {
@@ -2138,6 +3284,7 @@ function updateIdMeta() {
     pet.idAge = document.getElementById('id-age').value;
     pet.bio = document.getElementById('id-bio').value;
     savePetsState();
+    updateHeaderTexts();
     renderPetSwitcher();
     renderIdCard();
 }
@@ -2169,28 +3316,28 @@ function loadIdPhotoCache(src) {
 }
 
 function handleIdPhoto(event) {
-    const file = event.target.files?.[0];
+    const file = event.target.files && event.target.files[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = (e) => {
-        const rawImg = new Image();
-        rawImg.onload = () => {
+        const img = new Image();
+        img.onload = () => {
             const size = 300;
             const c = document.createElement('canvas');
             c.width = size; c.height = size;
             const ctx = c.getContext('2d');
-            const minSide = Math.min(rawImg.width, rawImg.height);
-            const sx = (rawImg.width - minSide) / 2;
-            const sy = (rawImg.height - minSide) / 2;
-            ctx.drawImage(rawImg, sx, sy, minSide, minSide, 0, 0, size, size);
-            const dataUrl = c.toDataURL('image/jpeg', 0.84);
+            const minSide = Math.min(img.width, img.height);
+            const sx = (img.width - minSide) / 2;
+            const sy = (img.height - minSide) / 2;
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+            const dataUrl = c.toDataURL('image/jpeg', 0.85);
             const pet = getActivePet();
             pet.photo = dataUrl;
             savePetsState();
             document.getElementById('id-clear-photo-btn').style.display = 'inline-block';
             loadIdPhotoCache(dataUrl);
         };
-        rawImg.src = e.target.result;
+        img.src = e.target.result;
     };
     reader.readAsDataURL(file);
 }
@@ -2226,47 +3373,44 @@ function renderIdCard() {
     const idNo = `DP-${String(petIdx).padStart(3, '0')}`;
 
     const themes = {
-        cream: { bg: '#fffaf7', accent: '#feded3', ink: '#5c4033', muted: '#8a736b', line: 'rgba(92,64,51,0.2)', badgeText: '#5c4033' },
-        blush: { bg: '#feded3', accent: '#fffaf7', ink: '#5c4033', muted: '#7a5d52', line: 'rgba(92,64,51,0.22)', badgeText: '#5c4033' },
-        espresso: { bg: '#5c4033', accent: '#feded3', ink: '#fffaf7', muted: '#e6cfc6', line: 'rgba(254,222,211,0.28)', badgeText: '#5c4033' }
+        cream:    { bg: '#FFFFFF', accent: '#96F388', pill2: '#E8CCFF', ink: '#111111', muted: '#7A7A88', badgeText: '#111111', divider: '#ECEBF1' },
+        blush:    { bg: '#FFD3A8', accent: '#FFFFFF', pill2: '#FFE05B', ink: '#111111', muted: '#5D4430', badgeText: '#111111', divider: 'rgba(17,17,17,0.12)' },
+        espresso: { bg: '#111111', accent: '#96F388', pill2: '#E8CCFF', ink: '#FFFFFF', muted: '#A9A9B8', badgeText: '#111111', divider: 'rgba(255,255,255,0.16)' }
     };
     const t = themes[pet.theme || 'cream'] || themes.cream;
 
     ctx.clearRect(0, 0, W, H);
-    drawRoundRect(ctx, 12, 12, W - 24, H - 24, 30);
+    drawRoundRect(ctx, 0, 0, W, H, 36);
     ctx.fillStyle = t.bg;
     ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = t.line;
-    ctx.stroke();
 
-    // Inner dashed frame
+    // Subtle Wellny corner circle accent
     ctx.save();
-    ctx.setLineDash([6, 6]);
-    drawRoundRect(ctx, 26, 26, W - 52, H - 52, 22);
-    ctx.lineWidth = 1.5;
-    ctx.strokeStyle = t.line;
-    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(W - 36, 46, 86, 0, Math.PI * 2);
+    ctx.fillStyle = t.pill2;
+    ctx.globalAlpha = 0.25;
+    ctx.fill();
     ctx.restore();
 
-    // Header pill badge
-    drawRoundRect(ctx, 48, 46, 178, 34, 17);
+    // Top badge pill (borderless Wellny pill)
+    drawRoundRect(ctx, 44, 40, 178, 36, 18);
     ctx.fillStyle = t.accent;
     ctx.fill();
-    ctx.font = 'bold 14px Poppins, system-ui, sans-serif';
+    ctx.font = '800 13px "Plus Jakarta Sans", "Noto Sans TC", sans-serif';
     ctx.fillStyle = t.badgeText;
     ctx.textBaseline = 'middle';
-    ctx.fillText(i18n[currentLang]['id-card-badge'], 68, 63);
+    ctx.fillText(i18n[currentLang]['id-card-badge'], 66, 58);
 
     // ID number top-right
     ctx.textAlign = 'right';
-    ctx.font = '600 15px Poppins, system-ui, sans-serif';
+    ctx.font = '700 14px "Plus Jakarta Sans", "Noto Sans TC", sans-serif';
     ctx.fillStyle = t.muted;
-    ctx.fillText(`NO. ${idNo}`, W - 50, 63);
+    ctx.fillText(`NO. ${idNo}`, W - 46, 58);
     ctx.textAlign = 'left';
 
-    // Photo circle
-    const px = 148, py = 212, pr = 86;
+    // Photo circle (flat borderless Wellny style)
+    const px = 142, py = 204, pr = 84;
     ctx.save();
     ctx.beginPath();
     ctx.arc(px, py, pr, 0, Math.PI * 2);
@@ -2276,9 +3420,8 @@ function renderIdCard() {
     if (idPhotoImg) {
         ctx.drawImage(idPhotoImg, px - pr, py - pr, pr * 2, pr * 2);
     } else {
-        // Minimal cute paw placeholder (taint-free!)
+        // Cute Wellny smiley paw placeholder
         ctx.fillStyle = t.badgeText;
-        ctx.globalAlpha = 0.72;
         const drawToe = (dx, dy, rx, ry, rot) => {
             ctx.save();
             ctx.translate(px + dx, py + dy);
@@ -2288,85 +3431,75 @@ function renderIdCard() {
             ctx.fill();
             ctx.restore();
         };
-        drawToe(-32, -16, 11, 15, -0.35);
-        drawToe(-11, -33, 11, 16, -0.12);
-        drawToe(11, -33, 11, 16, 0.12);
-        drawToe(32, -16, 11, 15, 0.35);
+        drawToe(-30, -14, 10, 14, -0.35);
+        drawToe(-10, -31, 10, 15, -0.12);
+        drawToe(10, -31, 10, 15, 0.12);
+        drawToe(30, -14, 10, 14, 0.35);
         ctx.beginPath();
-        ctx.ellipse(px, py + 16, 30, 24, 0, 0, Math.PI * 2);
+        ctx.ellipse(px, py + 15, 28, 22, 0, 0, Math.PI * 2);
         ctx.fill();
     }
     ctx.restore();
-    ctx.beginPath();
-    ctx.arc(px, py, pr, 0, Math.PI * 2);
-    ctx.lineWidth = 3;
-    ctx.strokeStyle = t.line;
-    ctx.stroke();
 
     // Dog Name
-    const infoX = 270;
+    const infoX = 262;
     ctx.fillStyle = t.ink;
-    ctx.font = 'bold 38px Fredoka, Poppins, system-ui, sans-serif';
-    ctx.fillText((pet.name || i18n[currentLang]['pet-default']).slice(0, 14), infoX, 134);
+    ctx.font = '800 40px "Plus Jakarta Sans", "Noto Sans TC", sans-serif';
+    ctx.fillText((pet.name || i18n[currentLang]['pet-default']).slice(0, 14), infoX, 128);
 
-    // Breed line
     const breedName = pet.breed && breeds[pet.breed] ? breeds[pet.breed][currentLang] : '—';
     const ageStr = (pet.idAge || '').trim() || '—';
     const weightStr = pet.weight ? `${pet.weight} kg` : '—';
 
-    ctx.font = '600 15px Poppins, system-ui, sans-serif';
     const drawField = (lbl, val, x, y) => {
         ctx.fillStyle = t.muted;
-        ctx.font = '600 12px Poppins, system-ui, sans-serif';
+        ctx.font = '600 12px "Plus Jakarta Sans", "Noto Sans TC", sans-serif';
         ctx.fillText(lbl, x, y);
         ctx.fillStyle = t.ink;
-        ctx.font = '600 17px Poppins, system-ui, sans-serif';
-        ctx.fillText(val, x, y + 22);
+        ctx.font = '800 17px "Plus Jakarta Sans", "Noto Sans TC", sans-serif';
+        ctx.fillText(val, x, y + 23);
     };
-    drawField(i18n[currentLang]['id-card-breed'], breedName, infoX, 178);
-    drawField(i18n[currentLang]['id-card-age'], ageStr, infoX + 185, 178);
-    drawField(i18n[currentLang]['id-card-weight'], weightStr, infoX, 236);
-    drawField(i18n[currentLang]['id-card-bday'], pet.birthday || '—', infoX + 185, 236);
+    drawField(i18n[currentLang]['id-card-breed'], breedName, infoX, 174);
+    drawField(i18n[currentLang]['id-card-age'], ageStr, infoX + 188, 174);
+    drawField(i18n[currentLang]['id-card-weight'], weightStr, infoX, 234);
+    drawField(i18n[currentLang]['id-card-bday'], pet.birthday || '—', infoX + 188, 234);
 
-    // Bio divider & text
-    ctx.strokeStyle = t.line;
-    ctx.lineWidth = 1.2;
+    // Bio divider
+    ctx.strokeStyle = t.divider;
+    ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.moveTo(infoX, 286);
-    ctx.lineTo(W - 52, 286);
+    ctx.moveTo(infoX, 284);
+    ctx.lineTo(W - 46, 284);
     ctx.stroke();
 
     const bioText = (pet.bio || (pet.moodNum !== null && pet.moodNum !== undefined ? moodDatabase[currentLang][pet.moodNum] : i18n[currentLang]['id-bio-ph'])).slice(0, 38);
-    ctx.font = '500 13.5px Poppins, system-ui, sans-serif';
+    ctx.font = '600 13.5px "Plus Jakarta Sans", "Noto Sans TC", sans-serif';
     ctx.fillStyle = t.muted;
-    ctx.fillText(`“${bioText}”`, infoX, 310);
+    ctx.fillText(`“${bioText}”`, infoX, 308);
 
-    // Lost-pet Emergency Owner Contact Strip
-    drawRoundRect(ctx, 48, 342, W - 96, 82, 16);
+    // Owner Contact Bento Strip
+    drawRoundRect(ctx, 44, 340, W - 88, 86, 22);
     ctx.fillStyle = t.accent;
     ctx.fill();
-    ctx.lineWidth = 1.2;
-    ctx.strokeStyle = t.line;
-    ctx.stroke();
 
     ctx.fillStyle = t.badgeText;
-    ctx.font = 'bold 11.5px Poppins, system-ui, sans-serif';
-    ctx.fillText(i18n[currentLang]['id-lost-title'], 68, 362);
+    ctx.font = '800 11.5px "Plus Jakarta Sans", "Noto Sans TC", sans-serif';
+    ctx.fillText(i18n[currentLang]['id-lost-title'], 66, 362);
 
     const oName = ownerState.name || '—';
     const oPhone = ownerState.phone || '—';
     const oAddr = (ownerState.address || '—').slice(0, 44);
-    ctx.font = '600 14.5px Poppins, system-ui, sans-serif';
-    ctx.fillText(`${i18n[currentLang]['id-owner-short']}：${oName}    ${i18n[currentLang]['id-tel-short']}：${oPhone}`, 68, 386);
-    ctx.font = '500 13px Poppins, system-ui, sans-serif';
-    ctx.fillText(`${i18n[currentLang]['id-addr-short']}：${oAddr}`, 68, 409);
+    ctx.font = '700 14.5px "Plus Jakarta Sans", "Noto Sans TC", sans-serif';
+    ctx.fillText(`${i18n[currentLang]['id-owner-short']}：${oName}    ${i18n[currentLang]['id-tel-short']}：${oPhone}`, 66, 386);
+    ctx.font = '600 13px "Plus Jakarta Sans", "Noto Sans TC", sans-serif';
+    ctx.fillText(`${i18n[currentLang]['id-addr-short']}：${oAddr}`, 66, 409);
 
-    // Footer watermark
-    ctx.font = '600 11.5px Poppins, system-ui, sans-serif';
+    // Footer
+    ctx.font = '700 11.5px "Plus Jakarta Sans", "Noto Sans TC", sans-serif';
     ctx.fillStyle = t.muted;
-    ctx.fillText('Dog Profile Pro', 52, H - 30);
+    ctx.fillText('Dog Profile Pro', 48, H - 24);
     ctx.textAlign = 'right';
-    ctx.fillText(todayISO(), W - 52, H - 30);
+    ctx.fillText(todayISO(), W - 48, H - 24);
     ctx.textAlign = 'left';
 }
 
@@ -2385,7 +3518,6 @@ function addWeightRecord() {
     const date = document.getElementById('hw-date').value || todayISO();
     const value = parseFloat(document.getElementById('hw-value').value);
     if (isNaN(value) || value <= 0) return;
-
     const list = getWeights();
     list.push({ id: Date.now(), date, value: Math.round(value * 10) / 10 });
     list.sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id);
@@ -2402,21 +3534,30 @@ function deleteWeightRecord(id) {
 function renderWeightChart(list) {
     const wrap = document.getElementById('weight-chart-wrap');
     const badge = document.getElementById('weight-delta-badge');
+    const bannerVal = document.getElementById('hd-banner-val');
+    const bannerSub = document.getElementById('hd-banner-sub');
 
     if (list.length === 0) {
         badge.style.display = 'none';
         wrap.innerHTML = `<div class="weight-chart-empty">${i18n[currentLang]['hd-weight-empty']}</div>`;
+        bannerVal.innerText = i18n[currentLang]['hd-banner-empty'];
+        bannerSub.innerText = i18n[currentLang]['hd-banner-empty-sub'];
         return;
     }
 
     const latest = list[list.length - 1];
+    bannerVal.innerText = `${latest.value} kg`;
     if (list.length >= 2) {
         const prev = list[list.length - 2];
         const diff = Math.round((latest.value - prev.value) * 10) / 10;
         const sign = diff > 0 ? '+' : '';
         badge.innerText = `${latest.value} kg (${sign}${diff})`;
+        if (diff > 0) bannerSub.innerText = i18n[currentLang]['hd-banner-sub-up'];
+        else if (diff < 0) bannerSub.innerText = i18n[currentLang]['hd-banner-sub-down'];
+        else bannerSub.innerText = i18n[currentLang]['hd-banner-sub-flat'];
     } else {
         badge.innerText = `${latest.value} kg`;
+        bannerSub.innerText = i18n[currentLang]['hd-banner-sub-flat'];
     }
     badge.style.display = 'inline-block';
 
@@ -2437,29 +3578,108 @@ function renderWeightChart(list) {
         const y = padY + (1 - (d.value - minV) / range) * (h - padY * 2);
         return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), d };
     });
-
     const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
     const areaPath = `${linePath} L ${pts[pts.length - 1].x} ${h - padY} L ${pts[0].x} ${h - padY} Z`;
     const circles = pts.map(p =>
-        `<circle cx="${p.x}" cy="${p.y}" r="4.2" fill="#fffaf7" stroke="#5c4033" stroke-width="2"><title>${p.d.date}: ${p.d.value} kg</title></circle>`
+        `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#FFFFFF" stroke="#111111" stroke-width="2.2"><title>${p.d.date}: ${p.d.value} kg</title></circle>`
     ).join('');
 
     wrap.innerHTML = `
         <svg viewBox="0 0 ${w} ${h}" width="100%" height="128" role="img" aria-label="Weight trend chart">
             <defs>
                 <linearGradient id="weightAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#feded3" stop-opacity="0.85"/>
-                    <stop offset="100%" stop-color="#feded3" stop-opacity="0.05"/>
+                    <stop offset="0%" stop-color="#E8CCFF" stop-opacity="0.95"/>
+                    <stop offset="100%" stop-color="#E8CCFF" stop-opacity="0.08"/>
                 </linearGradient>
             </defs>
             <path d="${areaPath}" fill="url(#weightAreaGrad)"/>
-            <path d="${linePath}" fill="none" stroke="#5c4033" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="${linePath}" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
             ${circles}
-            <text x="${padX}" y="${h - 4}" font-size="10" fill="#8a736b">${list[0].date.slice(5)}</text>
-            <text x="${w - padX}" y="${h - 4}" font-size="10" fill="#8a736b" text-anchor="end">${latest.date.slice(5)}</text>
-            <text x="4" y="${padY + 4}" font-size="10" fill="#8a736b">${maxV}</text>
-            <text x="4" y="${h - padY + 2}" font-size="10" fill="#8a736b">${minV}</text>
+            <text x="${padX}" y="${h - 4}" font-size="10" fill="#8E8E9B">${list[0].date.slice(5)}</text>
+            <text x="${w - padX}" y="${h - 4}" font-size="10" fill="#8E8E9B" text-anchor="end">${latest.date.slice(5)}</text>
+            <text x="4" y="${padY + 4}" font-size="10" fill="#8E8E9B">${maxV}</text>
+            <text x="4" y="${h - padY + 2}" font-size="10" fill="#8E8E9B">${minV}</text>
         </svg>`;
+}
+
+function renderMoodCalendar() {
+    const wdEl = document.getElementById('cal-weekdays');
+    const gridEl = document.getElementById('cal-grid');
+    const detailEl = document.getElementById('cal-day-detail');
+    if (!wdEl || !gridEl) return;
+
+    const daysEn = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const daysZh = ['日', '一', '二', '三', '四', '五', '六'];
+    wdEl.innerHTML = (currentLang === 'zh' ? daysZh : daysEn).map(d => `<div>${d}</div>`).join('');
+
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth();
+    const firstDay = new Date(year, month, 1).getDay();
+    const totalDays = new Date(year, month + 1, 0).getDate();
+    const todayStr = todayISO();
+
+    const pet = getActivePet();
+    const moodLog = (pet && pet.moodLog) ? pet.moodLog : {};
+    const weightMap = {};
+    getWeights().forEach(w => { weightMap[w.date] = w.value; });
+    const careMap = {};
+    getCareList().forEach(c => { careMap[c.lastDate] = c.title; });
+
+    const miniFaces = {
+        happy:   `<svg width="20" height="20" viewBox="0 0 24 24"><circle cx="8.5" cy="9.5" r="1.7" fill="#111"/><circle cx="15.5" cy="9.5" r="1.7" fill="#111"/><path d="M8 14.5q4 4 8 0" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg>`,
+        playful: `<svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 9.5l2.5-1.5 2.5 1.5" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round"/><circle cx="15.5" cy="9.5" r="1.7" fill="#111"/><path d="M8.5 14.5q3.5 3.5 7 0" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg>`,
+        hyper:   `<svg width="20" height="20" viewBox="0 0 24 24"><path d="M6.5 8l4 2M17.5 8l-4 2" stroke="#111" stroke-width="1.8" stroke-linecap="round"/><path d="M8.5 16q3.5-3 7 0" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg>`,
+        sleepy:  `<svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 10q2 2 4 0M13 10q2 2 4 0" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.8" fill="#111"/></svg>`,
+        bored:   `<svg width="20" height="20" viewBox="0 0 24 24"><circle cx="8.5" cy="9.5" r="1.6" fill="#111"/><circle cx="15.5" cy="9.5" r="1.6" fill="#111"/><path d="M8.5 15h7" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg>`
+    };
+
+    gridEl.innerHTML = '';
+    for (let i = 0; i < firstDay; i++) {
+        const blank = document.createElement('div');
+        blank.className = 'cal-cell empty';
+        gridEl.appendChild(blank);
+    }
+
+    for (let day = 1; day <= totalDays; day++) {
+        const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const moodKey = moodLog[iso];
+        const wt = weightMap[iso];
+        const careTitle = careMap[iso];
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `cal-cell${iso === todayStr ? ' today' : ''}`;
+
+        if (moodKey && QUICK_MOOD_META[moodKey]) {
+            btn.classList.add('filled');
+            btn.style.background = QUICK_MOOD_META[moodKey].color;
+            btn.innerHTML = miniFaces[moodKey];
+        } else if (wt) {
+            btn.classList.add('filled');
+            btn.style.background = '#E8CCFF';
+            btn.innerHTML = `<span>${day}</span>`;
+        } else if (careTitle) {
+            btn.classList.add('filled');
+            btn.style.background = '#FFD3A8';
+            btn.innerHTML = `<span>${day}</span>`;
+        } else {
+            btn.innerHTML = `<span>${day}</span>`;
+        }
+
+        btn.onclick = () => {
+            const parts = [iso];
+            if (moodKey && QUICK_MOOD_META[moodKey]) parts.push(QUICK_MOOD_META[moodKey][currentLang]);
+            if (wt) parts.push(`${wt} kg`);
+            if (careTitle) parts.push(careTitle);
+            detailEl.innerText = parts.length > 1
+                ? parts.join(' · ')
+                : `${iso} · ${i18n[currentLang]['hd-cal-hint']}`;
+        };
+        gridEl.appendChild(btn);
+    }
+
+    detailEl.innerText = i18n[currentLang]['hd-cal-hint'];
 }
 
 function addCareRecord() {
@@ -2468,7 +3688,6 @@ function addCareRecord() {
     const lastDate = document.getElementById('hc-date').value || todayISO();
     const cycleDays = parseInt(document.getElementById('hc-cycle').value, 10) || 30;
     const title = rawTitle || i18n[currentLang][`hc-${category}`];
-
     const list = getCareList();
     list.push({ id: Date.now(), category, title, lastDate, cycleDays });
     saveCareList(list);
@@ -2477,10 +3696,9 @@ function addCareRecord() {
 }
 
 function markCareDoneToday(id) {
-    const list = getCareList().map(item =>
+    saveCareList(getCareList().map(item =>
         item.id === id ? { ...item, lastDate: todayISO() } : item
-    );
-    saveCareList(list);
+    ));
     renderHealthDiary();
 }
 
@@ -2495,9 +3713,7 @@ function getDueInfo(lastDateStr, cycleDays) {
     const today = new Date(`${todayISO()}T00:00:00`);
     const diffDays = Math.round((next - today) / 86400000);
     const nextStr = `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, '0')}-${String(next.getDate()).padStart(2, '0')}`;
-
-    let label = '';
-    let cls = '';
+    let label = '', cls = '';
     if (diffDays < 0) {
         cls = 'overdue';
         label = currentLang === 'zh' ? `已逾期 ${Math.abs(diffDays)} 天` : `${Math.abs(diffDays)}d overdue`;
@@ -2515,7 +3731,14 @@ function getDueInfo(lastDateStr, cycleDays) {
 
 function renderHealthDiary() {
     const weights = getWeights();
+    const careList = getCareList();
     renderWeightChart(weights);
+    renderMoodCalendar();
+
+    const kpiRec = document.getElementById('kpi-records');
+    const kpiRem = document.getElementById('kpi-reminders');
+    if (kpiRec) kpiRec.innerText = String(weights.length);
+    if (kpiRem) kpiRem.innerText = String(careList.length);
 
     const wListEl = document.getElementById('weight-list');
     wListEl.innerHTML = '';
@@ -2531,7 +3754,6 @@ function renderHealthDiary() {
         sub.className = 'health-item-sub';
         sub.textContent = item.date;
         main.append(title, sub);
-
         const del = document.createElement('button');
         del.type = 'button';
         del.className = 'mini-del-btn';
@@ -2541,14 +3763,12 @@ function renderHealthDiary() {
         wListEl.appendChild(row);
     });
 
-    const careList = getCareList();
     const cListEl = document.getElementById('care-list');
     cListEl.innerHTML = '';
     if (careList.length === 0) {
         cListEl.innerHTML = `<div class="weight-chart-empty">${i18n[currentLang]['hd-care-empty']}</div>`;
         return;
     }
-
     const enriched = careList
         .map(item => ({ ...item, due: getDueInfo(item.lastDate, item.cycleDays) }))
         .sort((a, b) => a.due.diffDays - b.due.diffDays);
@@ -2556,7 +3776,6 @@ function renderHealthDiary() {
     enriched.forEach(item => {
         const row = document.createElement('div');
         row.className = 'health-item';
-
         const main = document.createElement('div');
         main.className = 'health-item-main';
         const title = document.createElement('span');
@@ -2582,7 +3801,6 @@ function renderHealthDiary() {
         del.className = 'mini-del-btn';
         del.textContent = '×';
         del.onclick = () => deleteCareRecord(item.id);
-
         actions.append(badge, doneBtn, del);
         row.append(main, actions);
         cListEl.appendChild(row);
@@ -2594,13 +3812,11 @@ async function askHealthSummary() {
     const careList = getCareList();
     const box = document.getElementById('health-ai-box');
     const btn = document.getElementById('health-ai-btn');
-
     if (weights.length === 0 && careList.length === 0) {
         box.style.display = 'block';
         box.textContent = i18n[currentLang]['hd-ai-empty'];
         return;
     }
-
     const breedEl = document.getElementById('breed');
     const ageEl = document.getElementById('age');
     const bodySizeEl = document.getElementById('bodySize');
