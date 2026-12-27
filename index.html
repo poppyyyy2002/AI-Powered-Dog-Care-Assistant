@@ -1075,14 +1075,18 @@
         .cal-cell.empty { background: transparent; cursor: default; pointer-events: none; }
         .cal-cell.today { box-shadow: 0 0 0 2px var(--ink); color: var(--ink); }
         .cal-cell.filled { color: var(--ink); }
-        /* Calendar Category Filter Pills */
+        /* Calendar Category Filter Pills (Clean single scrollable row) */
         .cal-filter-row {
             display: flex;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
+            overflow-x: auto;
             gap: 6px;
             margin-bottom: 12px;
+            padding-bottom: 2px;
+            scrollbar-width: none;
         }
-        .cal-filter-pill {
+        .cal-filter-row::-webkit-scrollbar { display: none; }
+        .cal-filter-pill { flex-shrink: 0; white-space: nowrap;
             border: none;
             background: var(--surface-soft);
             color: var(--ink-soft);
@@ -1096,7 +1100,7 @@
         }
         .cal-filter-pill:hover { transform: translateY(-1px); color: var(--ink); }
         .cal-filter-pill.active {
-            background: var(--lavender);
+            background: #DCDCE5;
             color: var(--ink);
         }
         .cal-filter-pill[data-filter="mood"].active { background: var(--pink); }
@@ -1105,6 +1109,8 @@
         .cal-filter-pill[data-filter="vaccine"].active { background: var(--mint); }
         .cal-filter-pill[data-filter="checkup"].active { background: var(--blue); }
         .cal-filter-pill[data-filter="care"].active { background: var(--peach); }
+        .cal-filter-pill[data-filter="expenses"].active { background: var(--yellow); }
+        .cal-filter-pill[data-filter="vetdiary"].active { background: var(--lavender); }
         .cal-cell svg.cal-stool-svg { width: 26px; height: 20px; display: block; }
         .cal-cell-wt { font-size: 10px; font-weight: 800; color: var(--ink); line-height: 1; }
 
@@ -1160,17 +1166,26 @@
             align-items: center;
         }
         .summary-face-deco svg {
-            width: 38px;
-            height: 38px;
-            margin-left: -10px;
+            width: 96px;
+            height: 88px;
             display: block;
+            cursor: pointer;
+            transition: transform 0.2s ease;
         }
-        .summary-face-deco svg:first-child { margin-left: 0; }
+        .summary-face-deco svg:hover { transform: scale(1.06) translateY(-2px); }
+        .pup-tail {
+            transform-origin: 78px 66px;
+            animation: tailWag 1.1s ease-in-out infinite;
+        }
+        @keyframes tailWag {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(16deg); }
+        }
 
-        /* Screen 3 3-Col Light Gray KPI Strip */
+        /* Overview 2x2 KPI Strip */
         .kpi-strip {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 10px;
             margin-bottom: 16px;
         }
@@ -1186,22 +1201,25 @@
 
         /* Health Internal Sub-Tab Switcher */
         .health-subnav {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
             gap: 4px;
             padding: 4px;
             margin-bottom: 16px;
             border-radius: 99px;
             background: var(--surface-soft);
+            scrollbar-width: none;
         }
-        .health-subbtn {
+        .health-subnav::-webkit-scrollbar { display: none; }
+        .health-subbtn { flex: 1 0 auto;
             border: none;
             background: transparent;
             color: var(--ink-soft);
             font-family: inherit;
             font-size: 11.5px;
             font-weight: 700;
-            padding: 8px 4px;
+            padding: 7px 11px;
             border-radius: 99px;
             cursor: pointer;
             white-space: nowrap;
@@ -1214,6 +1232,200 @@
         }
         .health-subpanel { display: none; }
         .health-subpanel.active { display: block; animation: fadeInUp 0.25s ease-out; }
+
+        /* New Modules: Expenses, Vet Diary w/ Attachment, Daily Routine */
+        .module-form-2 {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .module-form-3 {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+            gap: 8px;
+            align-items: center;
+        }
+        @media (max-width: 410px) {
+            .module-form-2, .module-form-3 { grid-template-columns: 1fr; }
+        }
+        .expense-total-pill {
+            font-size: 11.5px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 99px;
+            background: var(--yellow);
+            color: var(--ink);
+        }
+        .attach-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 13px;
+            border-radius: 99px;
+            background: #FFFFFF;
+            color: var(--ink);
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            margin: 8px 0 0 0;
+        }
+        .attach-preview-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 4px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #1B3B66;
+            text-decoration: none;
+            background: var(--blue);
+            padding: 3px 9px;
+            border-radius: 99px;
+            width: fit-content;
+        }
+        .attach-thumb {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .routine-check {
+            width: 22px;
+            height: 22px;
+            border-radius: 7px;
+            border: 2px solid #C8C8D4;
+            background: #FFFFFF;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--ink);
+            padding: 0;
+        }
+        .routine-check.done {
+            background: var(--mint);
+            border-color: var(--mint);
+        }
+        .routine-time-badge {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 99px;
+            background: var(--surface-soft);
+            color: var(--ink);
+            flex-shrink: 0;
+        }
+        .routine-done-text {
+            text-decoration: line-through;
+            color: var(--ink-muted);
+        }
+        .routine-cat-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin: 8px 0 4px 0;
+        }
+        .routine-cat-pill {
+            border: none;
+            background: #FFFFFF;
+            color: var(--ink-soft);
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 99px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .routine-cat-pill.active {
+            color: var(--ink);
+            box-shadow: 0 0 0 2px var(--ink);
+        }
+        .routine-cat-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .routine-tpl-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .routine-tpl-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--ink-muted);
+            margin-right: 2px;
+        }
+        .routine-tpl-btn {
+            border: none;
+            background: #FFFFFF;
+            color: var(--ink);
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 99px;
+            cursor: pointer;
+            transition: background 0.16s ease;
+        }
+        .routine-tpl-btn:hover { background: var(--yellow); }
+        .routine-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .routine-action-btn {
+            border: none;
+            border-radius: 99px;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: var(--ink);
+            transition: transform 0.16s ease;
+        }
+        .routine-action-btn:hover { transform: translateY(-1px); }
+        .routine-action-btn.png { background: var(--blue); }
+        .routine-action-btn.print { background: var(--yellow); }
+        .schedule-canvas-wrap {
+            display: none;
+            margin-top: 12px;
+            border-radius: 22px;
+            overflow: hidden;
+            background: #FFFFFF;
+            box-shadow: 0 12px 30px rgba(17, 17, 36, 0.08);
+        }
+        .schedule-canvas-wrap.show { display: block; }
+        #schedule-canvas { width: 100%; height: auto; display: block; }
+
+        @media print {
+            body { background: #FFFFFF !important; padding: 0 !important; }
+            .bottom-dock, .card > *:not(#tab-life) { display: none !important; }
+            #tab-life { display: block !important; }
+            #tab-life > *:not(#life-routine-card) { display: none !important; }
+            #life-routine-card > *:not(.schedule-canvas-wrap) { display: none !important; }
+            .card { box-shadow: none !important; border: none !important; padding: 0 !important; max-width: 100% !important; }
+            #life-routine-card { background: transparent !important; padding: 0 !important; margin: 0 !important; }
+            .schedule-canvas-wrap { display: block !important; box-shadow: none !important; margin: 0 !important; }
+        }
 
         /* Collapsible Completed Profile Summary on AI Vet Tab */
         .profile-summary-bar {
@@ -1602,6 +1814,51 @@
             margin-top: 18px;
         }
 
+        /* Mobile Save-to-Photos Preview Modal */
+        .img-save-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 17, 25, 0.55);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            z-index: 1200;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .img-save-modal.show { display: flex; }
+        .img-save-sheet {
+            background: #FFFFFF;
+            border-radius: 28px;
+            padding: 18px;
+            width: 100%;
+            max-width: 400px;
+            max-height: 88vh;
+            overflow-y: auto;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(17, 17, 36, 0.24);
+        }
+        .img-save-tip {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 0 0 12px 0;
+        }
+        .img-save-sheet img {
+            width: 100%;
+            height: auto;
+            border-radius: 18px;
+            display: block;
+            margin-bottom: 12px;
+            box-shadow: 0 6px 20px rgba(17, 17, 36, 0.08);
+        }
+        .img-save-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
         /* Light Airy Frosted-White Floating Bottom Navigation Dock */
         .bottom-dock {
             position: fixed;
@@ -1617,8 +1874,8 @@
             border-radius: 34px;
             padding: 7px 9px;
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 4px;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 2px;
             box-shadow: 0 14px 36px rgba(20, 20, 45, 0.09);
             z-index: 900;
         }
@@ -2028,6 +2285,7 @@
             <button type="button" class="health-subbtn" id="hsub-btn-weight" onclick="switchHealthSub('weight')" data-i18n="hsub-weight">Weight</button>
             <button type="button" class="health-subbtn" id="hsub-btn-care" onclick="switchHealthSub('care')" data-i18n="hsub-care">Care</button>
             <button type="button" class="health-subbtn" id="hsub-btn-stool" onclick="switchHealthSub('stool')" data-i18n="hsub-stool">Poop</button>
+            <button type="button" class="health-subbtn" id="hsub-btn-vetdiary" onclick="switchHealthSub('vetdiary')" data-i18n="hsub-vetdiary">Vet Diary</button>
         </div>
 
         <div id="health-sub-overview" class="health-subpanel active">
@@ -2047,32 +2305,38 @@
                 <div class="summary-sub" id="hd-banner-sub">Log your pup's weight below to unlock trend insights.</div>
             </div>
             <div class="summary-face-deco" aria-hidden="true">
-                <svg viewBox="0 0 60 60" style="transform:translateY(4px);">
-                    <circle cx="30" cy="30" r="26" fill="#B8F2B6"/>
-                    <path d="M18 27q4-5 8 0" fill="none" stroke="#111111" stroke-width="3.2" stroke-linecap="round"/>
-                    <path d="M34 27q4-5 8 0" fill="none" stroke="#111111" stroke-width="3.2" stroke-linecap="round"/>
-                    <path d="M19 36q11 10 22 0" fill="none" stroke="#111111" stroke-width="3.2" stroke-linecap="round"/>
-                </svg>
-                <svg viewBox="0 0 60 60" style="transform:translateY(-6px);">
-                    <circle cx="30" cy="30" r="26" fill="#DEC4FF"/>
-                    <ellipse cx="24" cy="26.5" rx="5.2" ry="6.4" transform="rotate(-8 24 26.5)" fill="#FFFFFF"/>
-                    <ellipse cx="36" cy="25.5" rx="5.2" ry="6.4" transform="rotate(-8 36 25.5)" fill="#FFFFFF"/>
-                    <circle cx="23.2" cy="28" r="2.6" fill="#111111"/>
-                    <circle cx="35.2" cy="27" r="2.6" fill="#111111"/>
-                    <ellipse cx="30" cy="40.5" rx="4.2" ry="5" fill="#111111"/>
-                </svg>
-                <svg viewBox="0 0 60 60" style="transform:translateY(5px);">
-                    <rect x="6" y="7" width="48" height="46" rx="16" transform="rotate(-6 30 30)" fill="#FFC2DC"/>
-                    <ellipse cx="24" cy="27.5" rx="5.2" ry="6.4" transform="rotate(-6 24 27.5)" fill="#FFFFFF"/>
-                    <ellipse cx="36" cy="26.5" rx="5.2" ry="6.4" transform="rotate(-6 36 26.5)" fill="#FFFFFF"/>
-                    <circle cx="24.6" cy="29" r="2.7" fill="#111111"/>
-                    <circle cx="36.6" cy="28" r="2.7" fill="#111111"/>
-                    <path d="M24 39.5q6 5.5 12 0" fill="none" stroke="#111111" stroke-width="3.2" stroke-linecap="round"/>
+                <svg viewBox="0 0 116 104" aria-hidden="true">
+                    <!-- Soft butter-yellow scale pad -->
+                    <rect x="20" y="84" width="76" height="12" rx="6" fill="#FFF0A6"/>
+                    <rect x="46" y="87" width="24" height="5" rx="2.5" fill="#E6CF67"/>
+                    <!-- Wagging tail -->
+                    <path class="pup-tail" d="M76 66q16-6 18-20" fill="none" stroke="#ADADB9" stroke-width="8" stroke-linecap="round"/>
+                    <!-- Rounded sitting puppy body -->
+                    <ellipse cx="56" cy="68" rx="25" ry="20" fill="#C8C8D2"/>
+                    <ellipse cx="56" cy="70" rx="14" ry="12" fill="#E3E3EA"/>
+                    <!-- Cute little front paws -->
+                    <ellipse cx="44" cy="84" rx="7.5" ry="4.8" fill="#ADADB9"/>
+                    <ellipse cx="68" cy="84" rx="7.5" ry="4.8" fill="#ADADB9"/>
+                    <!-- Floppy ears -->
+                    <ellipse cx="32" cy="30" rx="10.5" ry="19" transform="rotate(20 32 30)" fill="#ADADB9"/>
+                    <ellipse cx="80" cy="30" rx="10.5" ry="19" transform="rotate(-20 80 30)" fill="#ADADB9"/>
+                    <!-- Fluffy gray head -->
+                    <rect x="30" y="12" width="52" height="47" rx="22" fill="#C8C8D2"/>
+                    <!-- Signature oval eyes + black pupils -->
+                    <ellipse cx="46" cy="32" rx="5.8" ry="7" fill="#FFFFFF"/>
+                    <ellipse cx="66" cy="32" rx="5.8" ry="7" fill="#FFFFFF"/>
+                    <circle cx="46.8" cy="33" r="3" fill="#111111"/>
+                    <circle cx="65.2" cy="33" r="3" fill="#111111"/>
+                    <!-- Tiny blush + nose + happy smile -->
+                    <ellipse cx="39" cy="41" rx="4" ry="2.4" fill="#FFC2DC" opacity="0.85"/>
+                    <ellipse cx="73" cy="41" rx="4" ry="2.4" fill="#FFC2DC" opacity="0.85"/>
+                    <ellipse cx="56" cy="41.5" rx="4.6" ry="3.2" fill="#111111"/>
+                    <path d="M49.5 47.5q3.2 4 6.5 0.5q3.2 3.5 6.5-0.5" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
             </div>
         </div>
 
-        <!-- Screen 3 3-Column KPI Strip -->
+        <!-- Overview 2x2 KPI Strip -->
         <div class="kpi-strip">
             <div class="kpi-tile" onclick="switchHealthSub('weight')">
                 <div class="kpi-label" data-i18n="hd-kpi-records">Records</div>
@@ -2082,9 +2346,13 @@
                 <div class="kpi-label" data-i18n="hd-kpi-reminders">Reminders</div>
                 <div class="kpi-val" id="kpi-reminders">0</div>
             </div>
-            <div class="kpi-tile" onclick="switchTab('ai')">
-                <div class="kpi-label" data-i18n="hd-kpi-profile">Profile</div>
-                <div class="kpi-val" id="kpi-profile">0%</div>
+            <div class="kpi-tile" onclick="switchTab('life')">
+                <div class="kpi-label" data-i18n="hd-kpi-expense">This Month</div>
+                <div class="kpi-val" id="kpi-expense">$0</div>
+            </div>
+            <div class="kpi-tile" onclick="switchTab('life')">
+                <div class="kpi-label" data-i18n="hd-kpi-routine">Routine Today</div>
+                <div class="kpi-val" id="kpi-routine">0 / 0</div>
             </div>
         </div>
 
@@ -2185,9 +2453,119 @@
             <div id="stool-list" class="health-list"></div>
         </div>
         </div>
+
+        <!-- 看診日記與醫療檢查紀錄（Vet Diary & Medical Exams） -->
+        <div id="health-sub-vetdiary" class="health-subpanel">
+        <div class="health-card">
+            <div class="health-card-title">
+                <span class="health-card-title-left">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9l-5-5z"/><path d="M14 4v5h5"/><path d="M9 13h6M9 16.5h4"/></svg>
+                    <span data-i18n="vd-title">Vet Diary &amp; Medical Exams</span>
+                </span>
+            </div>
+            <div class="module-form-2">
+                <input type="date" id="vd-date">
+                <input type="text" id="vd-clinic" placeholder="Clinic / Vet name">
+            </div>
+            <div class="module-form-2">
+                <input type="text" id="vd-item" placeholder="Exam / visit reason">
+                <input type="text" id="vd-notes" placeholder="Notes / diagnosis">
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:4px;">
+                <label class="attach-label" for="vd-file">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                    <span id="vd-file-label" data-i18n="vd-attach">Attach PDF / Image</span>
+                </label>
+                <input type="file" id="vd-file" accept="image/*,application/pdf" style="display:none;" onchange="handleVetFile(event)">
+                <button type="button" class="health-add-btn" onclick="addVetDiaryRecord()" data-i18n="hd-add">Add</button>
+            </div>
+            <div id="vd-list" class="health-list"></div>
+        </div>
+        </div>
     </div>
 
-    <!-- ==================== TAB 4: DOG ID CARD ==================== -->
+    <!-- ==================== TAB 4: DAILY LIFE (Routine Poster & Expenses) ==================== -->
+    <div id="tab-life" class="tab-panel">
+        <div class="subpage-header">
+            <button type="button" class="circle-icon-btn" onclick="switchTab('profile')" aria-label="Back">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <div class="subpage-title-wrap">
+                <div class="subpage-title" data-i18n="life-page-title">Daily Life</div>
+                <div class="subpage-sub" id="life-sub-pet">My Dog</div>
+            </div>
+            <button type="button" class="circle-icon-btn" onclick="document.getElementById('rt-task').focus()" aria-label="Add routine">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+        </div>
+
+        <!-- 每日作息表（Daily Routine & Printable Schedule） -->
+        <div class="health-card" id="life-routine-card">
+            <div class="health-card-title">
+                <span class="health-card-title-left">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+                    <span data-i18n="rt-title">Daily Routine</span>
+                </span>
+            </div>
+            <div class="module-form-3">
+                <input type="time" id="rt-time" value="08:00">
+                <input type="text" id="rt-task" placeholder="e.g. Morning walk" onkeydown="if(event.key==='Enter') addRoutineItem()">
+                <button type="button" class="health-add-btn" onclick="addRoutineItem()" data-i18n="hd-add">Add</button>
+            </div>
+            <div class="routine-cat-row" id="rt-cat-row"></div>
+            <div class="routine-tpl-row">
+                <span class="routine-tpl-label" data-i18n="rt-tpl-label">Templates:</span>
+                <button type="button" class="routine-tpl-btn" onclick="applyRoutineTemplate('puppy')" data-i18n="rt-tpl-puppy">Puppy</button>
+                <button type="button" class="routine-tpl-btn" onclick="applyRoutineTemplate('adult')" data-i18n="rt-tpl-adult">Adult</button>
+                <button type="button" class="routine-tpl-btn" onclick="applyRoutineTemplate('senior')" data-i18n="rt-tpl-senior">Senior</button>
+            </div>
+            <div id="rt-list" class="health-list"></div>
+
+            <div class="routine-actions">
+                <button type="button" class="routine-action-btn png" onclick="downloadSchedulePng()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
+                    <span data-i18n="rt-save-png">Save PNG</span>
+                </button>
+                <button type="button" class="routine-action-btn print" onclick="printSchedule()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                    <span data-i18n="rt-print">Print</span>
+                </button>
+            </div>
+
+            <div class="schedule-canvas-wrap" id="schedule-canvas-wrap">
+                <canvas id="schedule-canvas" width="680" height="720"></canvas>
+            </div>
+        </div>
+
+        <!-- 花費紀錄（Expense Tracker） -->
+        <div class="health-card">
+            <div class="health-card-title">
+                <span class="health-card-title-left">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2.2"/></svg>
+                    <span data-i18n="exp-title">Expense Tracker</span>
+                </span>
+                <span id="exp-month-total" class="expense-total-pill">$0</span>
+            </div>
+            <div class="module-form-2">
+                <select id="exp-category">
+                    <option value="food" data-i18n="exp-food">Food &amp; Treats</option>
+                    <option value="vet" data-i18n="exp-vet">Vet &amp; Meds</option>
+                    <option value="grooming" data-i18n="exp-groom">Grooming</option>
+                    <option value="supplies" data-i18n="exp-supplies">Supplies</option>
+                    <option value="other" data-i18n="hc-other">Other</option>
+                </select>
+                <input type="text" id="exp-title-input" placeholder="e.g. Dog food bag">
+            </div>
+            <div class="module-form-3">
+                <input type="date" id="exp-date">
+                <input type="number" id="exp-amount" step="1" min="0" placeholder="$ Amount">
+                <button type="button" class="health-add-btn" onclick="addExpenseRecord()" data-i18n="hd-add">Add</button>
+            </div>
+            <div id="exp-list" class="health-list"></div>
+        </div>
+    </div>
+
+    <!-- ==================== TAB 5: DOG ID CARD ==================== -->
     <div id="tab-idcard" class="tab-panel">
         <div class="subpage-header">
             <button type="button" class="circle-icon-btn" onclick="switchTab('profile')" aria-label="Back">
@@ -2297,6 +2675,18 @@
 
 </div>
 
+<!-- Mobile Long-Press Save-to-Photos Modal -->
+<div class="img-save-modal" id="img-save-modal" onclick="if(event.target===this) closeImgSaveModal()">
+    <div class="img-save-sheet">
+        <div class="img-save-tip" id="img-save-tip">Long-press image to save to Photos</div>
+        <img id="img-save-preview" alt="Preview to save">
+        <div class="img-save-actions">
+            <a id="img-save-dl" class="routine-action-btn png" style="text-decoration:none;" download="image.png">Download</a>
+            <button type="button" class="routine-action-btn" style="background:var(--surface-soft);" onclick="closeImgSaveModal()" id="img-save-close">Close</button>
+        </div>
+    </div>
+</div>
+
 <!-- Jet-Black Floating Bottom Navigation Dock (Wellny Screens 2 & 3) -->
 <nav class="bottom-dock" aria-label="Primary navigation">
     <button type="button" class="dock-btn active" id="tab-btn-profile" onclick="switchTab('profile')">
@@ -2317,6 +2707,13 @@
             <path d="M8 2v4M16 2v4M3 10h18"/>
         </svg>
         <span data-i18n="nav-health">Health</span>
+    </button>
+    <button type="button" class="dock-btn" id="tab-btn-life" onclick="switchTab('life')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3.5 2"/>
+        </svg>
+        <span data-i18n="nav-life">Life</span>
     </button>
     <button type="button" class="dock-btn" id="tab-btn-idcard" onclick="switchTab('idcard')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2435,6 +2832,22 @@ const i18n = {
         "cf-all": "All", "cf-mood": "Mood", "cf-weight": "Weight",
         "cf-stool": "Poop", "cf-vaccine": "Vaccine", "cf-checkup": "Vet", "cf-care": "Care",
         "hsub-overview": "Overview", "hsub-weight": "Weight", "hsub-care": "Care", "hsub-stool": "Poop",
+        "hsub-expenses": "Expenses", "hsub-vetdiary": "Vet Diary", "hsub-routine": "Routine",
+        "nav-life": "Life", "life-page-title": "Daily Life",
+        "hd-kpi-expense": "This Month", "hd-kpi-routine": "Routine Today",
+        "cf-expenses": "Expenses", "cf-vetdiary": "Vet Diary",
+        "exp-title": "Expense Tracker", "exp-food": "Food & Treats", "exp-vet": "Vet & Meds", "exp-groom": "Grooming", "exp-supplies": "Supplies",
+        "exp-empty": "No expense records yet. Log food, vet bills, or grooming above!",
+        "vd-title": "Vet Diary & Medical Exams", "vd-attach": "Attach PDF / Image",
+        "vd-empty": "No vet visits or exam files yet. Add a visit or attach a lab report above!",
+        "vd-file-too-big": "File too large (max 1.5 MB).", "vd-view-file": "View file",
+        "rt-title": "Daily Routine", "rt-empty": "No routine items yet. Add meals, walks, or pick a template above!",
+        "rt-tpl-label": "Templates:", "rt-tpl-puppy": "Puppy", "rt-tpl-adult": "Adult", "rt-tpl-senior": "Senior",
+        "rt-cat-meal": "Meal", "rt-cat-walk": "Walk", "rt-cat-meds": "Meds", "rt-cat-play": "Play", "rt-cat-rest": "Rest", "rt-cat-other": "Other",
+        "rt-save-png": "Save PNG", "rt-print": "Print",
+        "rt-poster-title": "{name}'s Daily Schedule",
+        "rt-poster-sub": "Check off each step throughout the day!",
+        "rt-confirm-tpl": "Replace the current schedule with this template?",
         "profile-edit": "Edit", "profile-done-btn": "Done"
     },
     zh: {
@@ -2540,6 +2953,22 @@ const i18n = {
         "cf-all": "全部", "cf-mood": "心情", "cf-weight": "體重",
         "cf-stool": "便便", "cf-vaccine": "疫苗", "cf-checkup": "看醫生", "cf-care": "照護",
         "hsub-overview": "總覽", "hsub-weight": "體重", "hsub-care": "照護", "hsub-stool": "便便",
+        "hsub-expenses": "花費", "hsub-vetdiary": "看診日記", "hsub-routine": "每日作息",
+        "nav-life": "日常", "life-page-title": "日常管理",
+        "hd-kpi-expense": "本月花費", "hd-kpi-routine": "今日作息",
+        "cf-expenses": "花費", "cf-vetdiary": "看診日記",
+        "exp-title": "花費紀錄", "exp-food": "飼料零食", "exp-vet": "醫療看診", "exp-groom": "美容洗澡", "exp-supplies": "日用品",
+        "exp-empty": "還沒有花費紀錄，新增飼料、醫療或美容支出來追蹤吧！",
+        "vd-title": "看診日記與醫療檢查", "vd-attach": "上傳 PDF / 影像",
+        "vd-empty": "還沒有看診或檢查紀錄，可填寫診斷並附上報告檔案！",
+        "vd-file-too-big": "檔案太大（上限 1.5 MB）。", "vd-view-file": "查看檔案",
+        "rt-title": "每日作息表", "rt-empty": "還沒有作息項目，快新增行程或一鍵套用範例範本吧！",
+        "rt-tpl-label": "範例範本：", "rt-tpl-puppy": "幼犬", "rt-tpl-adult": "成犬", "rt-tpl-senior": "熟齡犬",
+        "rt-cat-meal": "吃飯", "rt-cat-walk": "散步", "rt-cat-meds": "吃藥", "rt-cat-play": "玩耍", "rt-cat-rest": "休息", "rt-cat-other": "其他",
+        "rt-save-png": "存成圖片", "rt-print": "列印",
+        "rt-poster-title": "{name} 的每日行程表",
+        "rt-poster-sub": "印出來貼冰箱，完成一項就打個勾！",
+        "rt-confirm-tpl": "要以這個範本覆蓋目前的作息表嗎？",
         "profile-edit": "修改", "profile-done-btn": "收合"
     }
 };
@@ -3029,6 +3458,8 @@ function updateHeaderTexts() {
     document.getElementById('id-sub-pet').innerText = dogName;
     const aiSub = document.getElementById('ai-sub-pet');
     if (aiSub) aiSub.innerText = dogName;
+    const lifeSub = document.getElementById('life-sub-pet');
+    if (lifeSub) lifeSub.innerText = dogName;
 
     const greetTpl = i18n[currentLang]['greeting-tpl'];
     document.getElementById('hero-greeting').innerText = greetTpl.replace('{name}', dogName);
@@ -3888,7 +4319,7 @@ let activeHealthSub = 'overview';
 
 function switchHealthSub(sub) {
     activeHealthSub = sub;
-    ['overview', 'weight', 'care', 'stool'].forEach(s => {
+    ['overview', 'weight', 'care', 'stool', 'vetdiary'].forEach(s => {
         const panel = document.getElementById(`health-sub-${s}`);
         const btn = document.getElementById(`hsub-btn-${s}`);
         if (panel) panel.classList.toggle('active', s === sub);
@@ -3913,11 +4344,12 @@ function focusActiveHealthInput() {
 }
 
 function switchTab(tab) {
-    ['profile', 'ai', 'health', 'idcard'].forEach(t => {
+    ['profile', 'ai', 'health', 'life', 'idcard'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle('active', tab === t);
         document.getElementById(`tab-btn-${t}`).classList.toggle('active', tab === t);
     });
     if (tab === 'health') renderHealthDiary();
+    if (tab === 'life') { renderExpenses(); renderRoutine(); }
     if (tab === 'idcard') renderIdCard();
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -4322,15 +4754,76 @@ function renderIdCard() {
     ctx.textAlign = 'left';
 }
 
+function openImgSaveModal(dataUrl, filename) {
+    const modal = document.getElementById('img-save-modal');
+    const img = document.getElementById('img-save-preview');
+    const tip = document.getElementById('img-save-tip');
+    const dl = document.getElementById('img-save-dl');
+    const closeBtn = document.getElementById('img-save-close');
+    if (!modal || !img || !dl) return;
+    img.src = dataUrl;
+    dl.href = dataUrl;
+    dl.download = filename;
+    dl.textContent = currentLang === 'zh' ? '下載檔案' : 'Download';
+    if (tip) tip.textContent = currentLang === 'zh' ? '長按上方圖片即可「加入照片／儲存至相簿」' : 'Long-press the image above to save to Photos';
+    if (closeBtn) closeBtn.textContent = currentLang === 'zh' ? '關閉' : 'Close';
+    modal.classList.add('show');
+}
+
+function closeImgSaveModal() {
+    const modal = document.getElementById('img-save-modal');
+    if (modal) modal.classList.remove('show');
+}
+
+async function saveCanvasToPhotos(canvas, filename) {
+    const dataUrl = canvas.toDataURL('image/png');
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '') || (navigator.maxTouchPoints > 1 && window.innerWidth <= 1024);
+
+    if (isMobile && canvas.toBlob) {
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        if (blob && typeof File === 'function' && navigator.share && navigator.canShare) {
+            const file = new File([blob], filename, { type: 'image/png' });
+            if (navigator.canShare({ files: [file] })) {
+                try {
+                    await navigator.share({ files: [file], title: filename });
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+        }
+        // Fallback for iOS/LINE/IG in-app browsers: open preview modal for 1-tap long-press save to Photos
+        openImgSaveModal(dataUrl, filename);
+        return;
+    }
+
+    // Desktop default: instant PNG download via Blob URL
+    if (canvas.toBlob) {
+        canvas.toBlob((blob) => {
+            if (!blob) return;
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = url;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }, 'image/png');
+    } else {
+        const link = document.createElement('a');
+        link.download = filename;
+        link.href = dataUrl;
+        link.click();
+    }
+}
+
 function downloadIdCard() {
     renderIdCard();
     const canvas = document.getElementById('id-card-canvas');
     const pet = getActivePet();
     const safeName = (pet.name || 'dog').replace(/[^\w\u4e00-\u9fff-]+/g, '-');
-    const link = document.createElement('a');
-    link.download = `${safeName}-id-card.png`;
-    link.href = canvas.toDataURL('image/png');
-    link.click();
+    saveCanvasToPhotos(canvas, `${safeName}-id-card.png`);
 }
 
 function addWeightRecord() {
@@ -4422,7 +4915,7 @@ function renderWeightChart(list) {
 }
 
 let activeCalFilter = 'all';
-const CAL_FILTERS = ['all', 'mood', 'weight', 'stool', 'vaccine', 'checkup', 'care'];
+const CAL_FILTERS = ['all', 'mood', 'weight', 'stool', 'vaccine', 'checkup', 'care', 'expenses', 'vetdiary'];
 
 function setCalFilter(filterKey) {
     activeCalFilter = filterKey;
@@ -4459,6 +4952,15 @@ function renderMoodCalendar() {
     getWeights().forEach(w => { weightMap[w.date] = w.value; });
     const stoolMap = {};
     getStoolLogs().forEach(s => { stoolMap[s.date] = s; });
+    const expenseMap = {};
+    getExpenses().forEach(e => {
+        expenseMap[e.date] = (expenseMap[e.date] || 0) + (Number(e.amount) || 0);
+    });
+    const vetDiaryMap = {};
+    getVetDiary().forEach(v => {
+        if (!vetDiaryMap[v.date]) vetDiaryMap[v.date] = [];
+        vetDiaryMap[v.date].push(v.item || v.clinic || 'Vet');
+    });
 
     const vaccineMap = {};
     const checkupMap = {};
@@ -4501,6 +5003,8 @@ function renderMoodCalendar() {
         const vets = checkupMap[iso];
         const others = careOtherMap[iso];
         const allCare = careAllMap[iso];
+        const expSum = expenseMap[iso];
+        const vdItems = vetDiaryMap[iso];
 
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -4549,35 +5053,25 @@ function renderMoodCalendar() {
                 btn.innerHTML = `<span>${day}</span>`;
                 rendered = true;
             }
-        } else {
-            if (moodKey && QUICK_MOOD_META[moodKey]) {
-                btn.classList.add('filled');
-                btn.style.background = QUICK_MOOD_META[moodKey].color;
-                btn.innerHTML = miniFaces[moodKey];
-                rendered = true;
-            } else if (stool) {
+        } else if (activeCalFilter === 'expenses') {
+            if (expSum) {
                 btn.classList.add('filled');
                 btn.style.background = '#FFF0A6';
-                btn.innerHTML = getStoolSvg(stool.shape, getStoolColorHex(stool.color)).replace('<svg ', '<svg class="cal-stool-svg" ');
+                btn.innerHTML = `<span class="cal-cell-wt">$${expSum}</span>`;
                 rendered = true;
-            } else if (wt) {
+            }
+        } else if (activeCalFilter === 'vetdiary') {
+            if (vdItems && vdItems.length) {
                 btn.classList.add('filled');
                 btn.style.background = '#DEC4FF';
                 btn.innerHTML = `<span>${day}</span>`;
                 rendered = true;
-            } else if (vacs && vacs.length) {
+            }
+        } else {
+            const hasAny = (moodKey && QUICK_MOOD_META[moodKey]) || stool || wt || (allCare && allCare.length) || expSum || (vdItems && vdItems.length);
+            if (hasAny) {
                 btn.classList.add('filled');
-                btn.style.background = '#B8F2B6';
-                btn.innerHTML = `<span>${day}</span>`;
-                rendered = true;
-            } else if (vets && vets.length) {
-                btn.classList.add('filled');
-                btn.style.background = '#B8E0FF';
-                btn.innerHTML = `<span>${day}</span>`;
-                rendered = true;
-            } else if (allCare && allCare.length) {
-                btn.classList.add('filled');
-                btn.style.background = '#FFBE98';
+                btn.style.background = '#DCDCE5';
                 btn.innerHTML = `<span>${day}</span>`;
                 rendered = true;
             }
@@ -4591,6 +5085,8 @@ function renderMoodCalendar() {
             if (wt) parts.push(`${wt} kg`);
             if (stool) parts.push(`${i18n[currentLang]['stool-shape-' + stool.shape]}/${i18n[currentLang]['stool-color-' + stool.color]}`);
             if (allCare && allCare.length) parts.push(allCare.join(', '));
+            if (expSum) parts.push(`$${expSum.toLocaleString()}`);
+            if (vdItems && vdItems.length) parts.push(vdItems.join(', '));
             detailEl.innerText = parts.length > 1
                 ? parts.join(' · ')
                 : `${iso} · ${i18n[currentLang]['hd-cal-hint']}`;
@@ -4834,6 +5330,9 @@ function renderHealthDiary() {
     renderMoodCalendar();
     renderStoolPickers();
     renderStoolList();
+    renderExpenses();
+    renderVetDiary();
+    renderRoutine();
 
     const kpiRec = document.getElementById('kpi-records');
     const kpiRem = document.getElementById('kpi-reminders');
@@ -4961,12 +5460,557 @@ async function askHealthSummary() {
     }
 }
 
+let pendingVetFile = null;
+
+function getExpenses() {
+    const pet = getActivePet();
+    return pet ? (pet.expenses || []) : [];
+}
+function saveExpenses(list) {
+    const pet = getActivePet();
+    if (!pet) return;
+    pet.expenses = list;
+    savePetsState();
+}
+function addExpenseRecord() {
+    const cat = document.getElementById('exp-category').value;
+    const rawTitle = document.getElementById('exp-title-input').value.trim();
+    const date = document.getElementById('exp-date').value || todayISO();
+    const amount = parseFloat(document.getElementById('exp-amount').value);
+    if (isNaN(amount) || amount < 0) return;
+    const title = rawTitle || i18n[currentLang][`exp-${cat}`] || cat;
+    const list = getExpenses();
+    list.push({ id: Date.now(), cat, title, date, amount: Math.round(amount) });
+    list.sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
+    saveExpenses(list);
+    document.getElementById('exp-title-input').value = '';
+    document.getElementById('exp-amount').value = '';
+    renderExpenses();
+}
+function deleteExpenseRecord(id) {
+    saveExpenses(getExpenses().filter(i => i.id !== id));
+    renderExpenses();
+}
+function renderExpenses() {
+    const listEl = document.getElementById('exp-list');
+    const totalEl = document.getElementById('exp-month-total');
+    if (!listEl || !totalEl) return;
+    const list = getExpenses();
+    const ym = todayISO().slice(0, 7);
+    const monthSum = list.filter(i => (i.date || '').startsWith(ym)).reduce((acc, i) => acc + (Number(i.amount) || 0), 0);
+    totalEl.innerText = `$${monthSum.toLocaleString()}`;
+    const kpiExp = document.getElementById('kpi-expense');
+    if (kpiExp) kpiExp.innerText = `$${monthSum.toLocaleString()}`;
+    listEl.innerHTML = '';
+    if (list.length === 0) {
+        listEl.innerHTML = `<div class="weight-chart-empty">${i18n[currentLang]['exp-empty']}</div>`;
+        return;
+    }
+    list.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'health-item';
+        const main = document.createElement('div');
+        main.className = 'health-item-main';
+        const title = document.createElement('span');
+        title.className = 'health-item-title';
+        title.textContent = item.title;
+        const sub = document.createElement('span');
+        sub.className = 'health-item-sub';
+        sub.textContent = `${item.date} · ${i18n[currentLang]['exp-' + item.cat] || item.cat}`;
+        main.append(title, sub);
+        const right = document.createElement('div');
+        right.className = 'health-item-actions';
+        const amt = document.createElement('span');
+        amt.className = 'due-badge';
+        amt.style.background = '#FFF0A6';
+        amt.textContent = `$${Number(item.amount).toLocaleString()}`;
+        const del = document.createElement('button');
+        del.type = 'button'; del.className = 'mini-del-btn'; del.textContent = '×';
+        del.onclick = () => deleteExpenseRecord(item.id);
+        right.append(amt, del);
+        row.append(main, right);
+        listEl.appendChild(row);
+    });
+}
+
+function getVetDiary() {
+    const pet = getActivePet();
+    return pet ? (pet.vetDiary || []) : [];
+}
+function saveVetDiary(list) {
+    const pet = getActivePet();
+    if (!pet) return;
+    pet.vetDiary = list;
+    savePetsState();
+}
+function handleVetFile(event) {
+    const file = event.target.files && event.target.files[0];
+    const lbl = document.getElementById('vd-file-label');
+    if (!file) { pendingVetFile = null; if (lbl) lbl.innerText = i18n[currentLang]['vd-attach']; return; }
+    if (file.size > 1.5 * 1024 * 1024) {
+        alert(i18n[currentLang]['vd-file-too-big']);
+        event.target.value = '';
+        pendingVetFile = null;
+        return;
+    }
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        pendingVetFile = { name: file.name, type: file.type, dataUrl: e.target.result };
+        if (lbl) lbl.innerText = file.name.slice(0, 18);
+    };
+    reader.readAsDataURL(file);
+}
+function addVetDiaryRecord() {
+    const date = document.getElementById('vd-date').value || todayISO();
+    const clinic = document.getElementById('vd-clinic').value.trim();
+    const item = document.getElementById('vd-item').value.trim();
+    const notes = document.getElementById('vd-notes').value.trim();
+    if (!clinic && !item && !notes && !pendingVetFile) return;
+    const list = getVetDiary();
+    list.push({ id: Date.now(), date, clinic, item: item || clinic || 'Vet Visit', notes, file: pendingVetFile });
+    list.sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
+    saveVetDiary(list);
+    pendingVetFile = null;
+    document.getElementById('vd-clinic').value = '';
+    document.getElementById('vd-item').value = '';
+    document.getElementById('vd-notes').value = '';
+    document.getElementById('vd-file').value = '';
+    const lbl = document.getElementById('vd-file-label');
+    if (lbl) lbl.innerText = i18n[currentLang]['vd-attach'];
+    renderVetDiary();
+}
+function deleteVetDiaryRecord(id) {
+    saveVetDiary(getVetDiary().filter(i => i.id !== id));
+    renderVetDiary();
+}
+function renderVetDiary() {
+    const listEl = document.getElementById('vd-list');
+    if (!listEl) return;
+    const list = getVetDiary();
+    listEl.innerHTML = '';
+    if (list.length === 0) {
+        listEl.innerHTML = `<div class="weight-chart-empty">${i18n[currentLang]['vd-empty']}</div>`;
+        return;
+    }
+    list.forEach(entry => {
+        const row = document.createElement('div');
+        row.className = 'health-item';
+        const left = document.createElement('div');
+        left.className = 'stool-item-left';
+        if (entry.file && entry.file.type && entry.file.type.startsWith('image/')) {
+            const img = document.createElement('img');
+            img.src = entry.file.dataUrl; img.className = 'attach-thumb'; img.alt = entry.file.name || 'Exam';
+            left.appendChild(img);
+        }
+        const main = document.createElement('div');
+        main.className = 'health-item-main';
+        const title = document.createElement('span');
+        title.className = 'health-item-title';
+        title.textContent = entry.item;
+        const sub = document.createElement('span');
+        sub.className = 'health-item-sub';
+        sub.textContent = [entry.date, entry.clinic, entry.notes].filter(Boolean).join(' · ');
+        main.append(title, sub);
+        if (entry.file && entry.file.dataUrl) {
+            const link = document.createElement('a');
+            link.href = entry.file.dataUrl;
+            link.download = entry.file.name || 'exam-file';
+            link.target = '_blank';
+            link.className = 'attach-preview-link';
+            link.textContent = `${i18n[currentLang]['vd-view-file']}: ${(entry.file.name || 'file').slice(0, 16)}`;
+            main.appendChild(link);
+        }
+        left.appendChild(main);
+        const del = document.createElement('button');
+        del.type = 'button'; del.className = 'mini-del-btn'; del.textContent = '×';
+        del.onclick = () => deleteVetDiaryRecord(entry.id);
+        row.append(left, del);
+        listEl.appendChild(row);
+    });
+}
+
+const ROUTINE_CATS = [
+    { key: 'meal',  color: '#FFBE98' },
+    { key: 'walk',  color: '#B8F2B6' },
+    { key: 'meds',  color: '#FFC2DC' },
+    { key: 'play',  color: '#FFF0A6' },
+    { key: 'rest',  color: '#B8E0FF' },
+    { key: 'other', color: '#DEC4FF' }
+];
+let selectedRoutineCat = 'walk';
+
+const ROUTINE_TEMPLATES = {
+    puppy: {
+        en: [
+            { time: '07:30', task: 'Potty break & breakfast', cat: 'meal' },
+            { time: '09:00', task: 'Short training & play', cat: 'play' },
+            { time: '10:30', task: 'Morning nap', cat: 'rest' },
+            { time: '12:30', task: 'Lunch & fresh water', cat: 'meal' },
+            { time: '16:00', task: 'Gentle leash walk', cat: 'walk' },
+            { time: '18:30', task: 'Dinner', cat: 'meal' },
+            { time: '21:30', task: 'Final potty & bedtime', cat: 'rest' }
+        ],
+        zh: [
+            { time: '07:30', task: '如廁與早餐', cat: 'meal' },
+            { time: '09:00', task: '短時間互動訓練', cat: 'play' },
+            { time: '10:30', task: '上午補眠休息', cat: 'rest' },
+            { time: '12:30', task: '午餐與換新水', cat: 'meal' },
+            { time: '16:00', task: '溫和散步練習', cat: 'walk' },
+            { time: '18:30', task: '晚餐時間', cat: 'meal' },
+            { time: '21:30', task: '睡前如廁與熄燈', cat: 'rest' }
+        ]
+    },
+    adult: {
+        en: [
+            { time: '07:30', task: 'Morning walk', cat: 'walk' },
+            { time: '08:15', task: 'Breakfast & fresh water', cat: 'meal' },
+            { time: '13:00', task: 'Enrichment toy / sniff', cat: 'play' },
+            { time: '18:00', task: 'Evening walk', cat: 'walk' },
+            { time: '19:00', task: 'Dinner', cat: 'meal' },
+            { time: '21:00', task: 'Brushing / teeth care', cat: 'other' },
+            { time: '22:30', task: 'Bedtime', cat: 'rest' }
+        ],
+        zh: [
+            { time: '07:30', task: '晨間散步', cat: 'walk' },
+            { time: '08:15', task: '早餐與換新水', cat: 'meal' },
+            { time: '13:00', task: '嗅聞墊／益智玩具', cat: 'play' },
+            { time: '18:00', task: '傍晚散步放電', cat: 'walk' },
+            { time: '19:00', task: '晚餐時間', cat: 'meal' },
+            { time: '21:00', task: '梳毛與刷牙', cat: 'other' },
+            { time: '22:30', task: '準備睡覺', cat: 'rest' }
+        ]
+    },
+    senior: {
+        en: [
+            { time: '08:00', task: 'Gentle sniff walk', cat: 'walk' },
+            { time: '08:40', task: 'Breakfast & supplements', cat: 'meds' },
+            { time: '12:30', task: 'Warm rest & water check', cat: 'rest' },
+            { time: '16:30', task: 'Short slow stroll', cat: 'walk' },
+            { time: '18:00', task: 'Light dinner & meds', cat: 'meal' },
+            { time: '21:00', task: 'Gentle paw/coat wipe', cat: 'other' },
+            { time: '22:00', task: 'Quiet bedtime', cat: 'rest' }
+        ],
+        zh: [
+            { time: '08:00', task: '慢步嗅聞散步', cat: 'walk' },
+            { time: '08:40', task: '早餐與保健品／藥物', cat: 'meds' },
+            { time: '12:30', task: '午睡與補充水分', cat: 'rest' },
+            { time: '16:30', task: '短程輕鬆走走', cat: 'walk' },
+            { time: '18:00', task: '晚餐與晚間用藥', cat: 'meal' },
+            { time: '21:00', task: '擦腳與輕柔梳毛', cat: 'other' },
+            { time: '22:00', task: '安靜就寢', cat: 'rest' }
+        ]
+    }
+};
+
+function getRoutineCatColor(key) {
+    const found = ROUTINE_CATS.find(c => c.key === key);
+    return found ? found.color : '#DEC4FF';
+}
+
+function renderRoutineCatPicker() {
+    const row = document.getElementById('rt-cat-row');
+    if (!row) return;
+    row.innerHTML = ROUTINE_CATS.map(c => `
+        <button type="button" class="routine-cat-pill${selectedRoutineCat === c.key ? ' active' : ''}" onclick="selectRoutineCat('${c.key}')">
+            <span class="routine-cat-dot" style="background:${c.color};"></span>
+            <span>${i18n[currentLang]['rt-cat-' + c.key]}</span>
+        </button>
+    `).join('');
+}
+
+function selectRoutineCat(cat) {
+    selectedRoutineCat = cat;
+    renderRoutineCatPicker();
+}
+
+function applyRoutineTemplate(type) {
+    const current = getRoutineList();
+    if (current.length > 0 && !confirm(i18n[currentLang]['rt-confirm-tpl'])) return;
+    const tpl = (ROUTINE_TEMPLATES[type] && ROUTINE_TEMPLATES[type][currentLang]) || [];
+    const items = tpl.map((item, idx) => ({
+        id: Date.now() + idx,
+        time: item.time,
+        task: item.task,
+        cat: item.cat,
+        lastDone: ''
+    }));
+    saveRoutineList(items);
+    renderRoutine();
+}
+
+function getRoutineList() {
+    const pet = getActivePet();
+    return pet ? (pet.routines || []) : [];
+}
+function saveRoutineList(list) {
+    const pet = getActivePet();
+    if (!pet) return;
+    pet.routines = list;
+    savePetsState();
+}
+function addRoutineItem() {
+    const time = document.getElementById('rt-time').value || '08:00';
+    const task = document.getElementById('rt-task').value.trim();
+    if (!task) return;
+    const list = getRoutineList();
+    list.push({ id: Date.now(), time, task, cat: selectedRoutineCat, lastDone: '' });
+    list.sort((a, b) => a.time.localeCompare(b.time));
+    saveRoutineList(list);
+    document.getElementById('rt-task').value = '';
+    renderRoutine();
+}
+function toggleRoutineDone(id) {
+    const today = todayISO();
+    saveRoutineList(getRoutineList().map(item =>
+        item.id === id ? { ...item, lastDone: item.lastDone === today ? '' : today } : item
+    ));
+    renderRoutine();
+}
+function deleteRoutineItem(id) {
+    saveRoutineList(getRoutineList().filter(i => i.id !== id));
+    renderRoutine();
+}
+
+function drawGrayDogHeadOnCtx(ctx, cx, cy, scale) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(scale, scale);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    ctx.fillStyle = '#ADADB9';
+    ctx.save(); ctx.translate(-34, -8); ctx.rotate(0.32);
+    ctx.beginPath(); ctx.ellipse(0, 0, 15, 27, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    ctx.save(); ctx.translate(34, -8); ctx.rotate(-0.32);
+    ctx.beginPath(); ctx.ellipse(0, 0, 15, 27, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    drawRoundRect(ctx, -35, -36, 70, 68, 30);
+    ctx.fillStyle = '#C8C8D2';
+    ctx.fill();
+
+    const eye = (ex, ey, pxOff, pyOff) => {
+        ctx.beginPath(); ctx.ellipse(ex, ey, 7.6, 9.2, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFFFFF'; ctx.fill();
+        ctx.beginPath(); ctx.arc(ex + pxOff, ey + pyOff, 3.8, 0, Math.PI * 2);
+        ctx.fillStyle = '#111111'; ctx.fill();
+    };
+    eye(-13, -6, 0.8, 1.2);
+    eye(13, -6, -0.8, 1.2);
+
+    ctx.beginPath(); ctx.ellipse(0, 8, 6.2, 4.4, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#111111'; ctx.fill();
+
+    ctx.strokeStyle = '#111111'; ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    ctx.moveTo(-10, 16);
+    ctx.quadraticCurveTo(-5, 22, 0, 17);
+    ctx.quadraticCurveTo(5, 22, 10, 16);
+    ctx.stroke();
+    ctx.restore();
+}
+
+function renderScheduleCanvas() {
+    const canvas = document.getElementById('schedule-canvas');
+    const wrap = document.getElementById('schedule-canvas-wrap');
+    if (!canvas || !wrap) return;
+    const list = getRoutineList();
+    if (list.length === 0) {
+        wrap.classList.remove('show');
+        return;
+    }
+
+    const rowH = 68;
+    const W = 680;
+    const headerH = 162;
+    const footerH = 104;
+    const H = Math.max(420, headerH + list.length * rowH + footerH);
+    canvas.width = W;
+    canvas.height = H;
+
+    const ctx = canvas.getContext('2d');
+    const fontFamily = '"Plus Jakarta Sans", "Noto Sans TC", sans-serif';
+    const pet = getActivePet();
+    const dogName = (pet && pet.name) ? pet.name : i18n[currentLang]['pet-default'];
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.textBaseline = 'middle';
+
+    // Crisp pure white rounded poster
+    drawRoundRect(ctx, 2, 2, W - 4, H - 4, 34);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#EAEAEF';
+    ctx.stroke();
+
+    // Header mascot & title
+    drawGrayDogHeadOnCtx(ctx, 84, 76, 0.72);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#111111';
+    ctx.font = `800 30px ${fontFamily}`;
+    ctx.fillText(i18n[currentLang]['rt-poster-title'].replace('{name}', dogName).slice(0, 22), 144, 64);
+
+    ctx.fillStyle = '#7E7E8D';
+    ctx.font = `600 13.5px ${fontFamily}`;
+    ctx.fillText(i18n[currentLang]['rt-poster-sub'], 144, 96);
+
+    // Mini parade of 6 cute mascots
+    const parade = ['happy', 'hyper', 'surprised', 'playful', 'bored', 'sweet'];
+    parade.forEach((kind, i) => drawCuteMascot(ctx, kind, W - 166 + i * 24, 34, 18));
+
+    // Hairline divider
+    ctx.strokeStyle = '#EFEFF4';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(40, 134); ctx.lineTo(W - 40, 134); ctx.stroke();
+
+    // Vertical timeline connector
+    const lineX = 164;
+    if (list.length > 1) {
+        ctx.strokeStyle = '#E6E5EE';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(lineX, headerH + 22);
+        ctx.lineTo(lineX, headerH + (list.length - 1) * rowH + 22);
+        ctx.stroke();
+    }
+
+    // Timeline rows
+    list.forEach((item, idx) => {
+        const cy = headerH + idx * rowH + 22;
+        const catColor = getRoutineCatColor(item.cat || 'other');
+
+        // Time pill
+        drawRoundRect(ctx, 44, cy - 17, 94, 34, 17);
+        ctx.fillStyle = '#F5F4F9';
+        ctx.fill();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#111111';
+        ctx.font = `800 15px ${fontFamily}`;
+        ctx.fillText(item.time, 91, cy + 1);
+
+        // Colored pastel timeline dot
+        ctx.beginPath();
+        ctx.arc(lineX, cy, 10, 0, Math.PI * 2);
+        ctx.fillStyle = catColor;
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.stroke();
+
+        // Row card
+        drawRoundRect(ctx, 192, cy - 23, W - 236, 46, 16);
+        ctx.fillStyle = '#F7F7FA';
+        ctx.fill();
+
+        // Task text
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#111111';
+        ctx.font = `700 16px ${fontFamily}`;
+        ctx.fillText(String(item.task).slice(0, 26), 210, cy + 1);
+
+        // Printable blank checkbox
+        drawRoundRect(ctx, W - 88, cy - 12, 24, 24, 7);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#C8C8D4';
+        ctx.stroke();
+    });
+
+    // Footer bar (Owner contact if filled!)
+    const fy = H - 76;
+    ctx.strokeStyle = '#EFEFF4';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(40, fy - 12); ctx.lineTo(W - 40, fy - 12); ctx.stroke();
+
+    const contactParts = [];
+    if (ownerState.name) contactParts.push(`${i18n[currentLang]['id-owner-short']}: ${ownerState.name}`);
+    if (ownerState.phone) contactParts.push(`${i18n[currentLang]['id-tel-short']}: ${ownerState.phone}`);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#555562';
+    ctx.font = `700 13px ${fontFamily}`;
+    ctx.fillText(contactParts.length ? contactParts.join('   ·   ') : 'Dog Profile Pro', 44, fy + 22);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#8E8E9B';
+    ctx.font = `600 12px ${fontFamily}`;
+    ctx.fillText(todayISO(), W - 44, fy + 22);
+    ctx.textAlign = 'left';
+
+    wrap.classList.add('show');
+}
+
+function downloadSchedulePng() {
+    renderScheduleCanvas();
+    const list = getRoutineList();
+    if (!list.length) return;
+    const canvas = document.getElementById('schedule-canvas');
+    const pet = getActivePet();
+    const safeName = ((pet && pet.name) || 'dog').replace(/[^\w\u4e00-\u9fff-]+/g, '-');
+    saveCanvasToPhotos(canvas, `${safeName}-daily-schedule.png`);
+}
+
+function printSchedule() {
+    renderScheduleCanvas();
+    if (!getRoutineList().length) return;
+    window.print();
+}
+
+function renderRoutine() {
+    renderRoutineCatPicker();
+    const listEl = document.getElementById('rt-list');
+    if (!listEl) return;
+    const list = getRoutineList();
+    const today = todayISO();
+    const doneCnt = list.filter(i => i.lastDone === today).length;
+    const kpiRt = document.getElementById('kpi-routine');
+    if (kpiRt) kpiRt.innerText = `${doneCnt} / ${list.length}`;
+    listEl.innerHTML = '';
+    if (list.length === 0) {
+        listEl.innerHTML = `<div class="weight-chart-empty">${i18n[currentLang]['rt-empty']}</div>`;
+        renderScheduleCanvas();
+        return;
+    }
+    list.forEach(item => {
+        const isDone = item.lastDone === today;
+        const row = document.createElement('div');
+        row.className = 'health-item';
+        const left = document.createElement('div');
+        left.className = 'stool-item-left';
+        const chk = document.createElement('button');
+        chk.type = 'button';
+        chk.className = `routine-check${isDone ? ' done' : ''}`;
+        chk.textContent = isDone ? '✓' : '';
+        chk.onclick = () => toggleRoutineDone(item.id);
+        const dot = document.createElement('span');
+        dot.className = 'routine-cat-dot';
+        dot.style.background = getRoutineCatColor(item.cat || 'other');
+        const badge = document.createElement('span');
+        badge.className = 'routine-time-badge';
+        badge.textContent = item.time;
+        const title = document.createElement('span');
+        title.className = `health-item-title${isDone ? ' routine-done-text' : ''}`;
+        title.textContent = item.task;
+        left.append(chk, dot, badge, title);
+        const del = document.createElement('button');
+        del.type = 'button'; del.className = 'mini-del-btn'; del.textContent = '×';
+        del.onclick = () => deleteRoutineItem(item.id);
+        row.append(left, del);
+        listEl.appendChild(row);
+    });
+    renderScheduleCanvas();
+}
+
 window.onload = () => {
     populateBreeds();
     const today = todayISO();
     document.getElementById('hw-date').value = today;
     document.getElementById('hc-date').value = today;
     document.getElementById('stool-date').value = today;
+    document.getElementById('exp-date').value = today;
+    document.getElementById('vd-date').value = today;
     loadPetsState();
     applyActivePetToUI();
 };
