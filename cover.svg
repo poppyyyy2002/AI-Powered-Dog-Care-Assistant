@@ -1,0 +1,311 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="AI-Powered Dog Care Assistant Portfolio Cover">
+  <defs>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Segoe UI", "Noto Sans TC", sans-serif; }
+    </style>
+    <filter id="cardShadow" x="-12%" y="-12%" width="128%" height="132%">
+      <feDropShadow dx="0" dy="26" stdDeviation="30" flood-color="#1A1830" flood-opacity="0.11"/>
+    </filter>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#1A1830" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Soft Gallery Off-White Lavender Backdrop -->
+  <rect width="1600" height="900" fill="#F1F0F6"/>
+
+  <!-- Subtle Pastel Ambient Blobs -->
+  <circle cx="1380" cy="140" r="240" fill="#DEC4FF" opacity="0.28"/>
+  <circle cx="1040" cy="790" r="220" fill="#B8E0FF" opacity="0.28"/>
+  <circle cx="140" cy="820" r="180" fill="#FFC2DC" opacity="0.22"/>
+  <circle cx="720" cy="90" r="130" fill="#B8F2B6" opacity="0.22"/>
+
+  <!-- ==================== LEFT COPY AREA ==================== -->
+  <g transform="translate(106, 224)">
+    <!-- Badge Pill -->
+    <rect x="0" y="0" width="286" height="44" rx="22" fill="#FFFFFF" filter="url(#softShadow)"/>
+    <circle cx="24" cy="22" r="6" fill="#B8F2B6"/>
+    <circle cx="40" cy="22" r="6" fill="#FFF0A6"/>
+    <circle cx="56" cy="22" r="6" fill="#DEC4FF"/>
+    <text x="74" y="27" class="font" font-size="14" font-weight="800" fill="#5A5A68" letter-spacing="1.2">PORTFOLIO · WEB APP</text>
+
+    <!-- Main Headline -->
+    <text x="0" y="132" class="font" font-size="72" font-weight="800" fill="#141419" letter-spacing="-2.5">AI-Powered</text>
+    <text x="0" y="214" class="font" font-size="72" font-weight="800" fill="#141419" letter-spacing="-2.5">Dog Care</text>
+    <text x="0" y="296" class="font" font-size="72" font-weight="800" fill="#141419" letter-spacing="-2.5">Assistant</text>
+
+    <!-- Subtitle -->
+    <text x="2" y="358" class="font" font-size="24" font-weight="600" fill="#636372">Bilingual Pet Health, Daily Routine &amp;</text>
+    <text x="2" y="392" class="font" font-size="24" font-weight="600" fill="#636372">AI Vet Companion — Dog Profile Pro</text>
+
+    <!-- Feature Chips -->
+    <g transform="translate(0, 434)">
+      <rect x="0" y="0" width="134" height="42" rx="21" fill="#B8F2B6"/>
+      <text x="67" y="26" text-anchor="middle" class="font" font-size="15" font-weight="800" fill="#141419">Gemini AI</text>
+
+      <rect x="148" y="0" width="144" height="42" rx="21" fill="#FFF0A6"/>
+      <text x="220" y="26" text-anchor="middle" class="font" font-size="15" font-weight="800" fill="#141419">5-Tab App</text>
+
+      <rect x="306" y="0" width="128" height="42" rx="21" fill="#FFC2DC"/>
+      <text x="370" y="26" text-anchor="middle" class="font" font-size="15" font-weight="800" fill="#141419">EN / 繁中</text>
+    </g>
+
+    <!-- Author -->
+    <text x="2" y="520" class="font" font-size="16" font-weight="700" fill="#8C8C9A">Designed &amp; Built by Poppy H.</text>
+  </g>
+
+  <!-- ==================== RIGHT PHONE MOCKUPS ==================== -->
+  <!-- Back Phone: Health & Calendar -->
+  <g transform="translate(1152, 130) rotate(5)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="330" height="650" rx="46" fill="#FFFFFF"/>
+    <!-- Header -->
+    <circle cx="38" cy="46" r="16" fill="#F5F4F9"/>
+    <path d="M41 40l-6 6 6 6" fill="none" stroke="#141419" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="165" y="45" text-anchor="middle" class="font" font-size="17" font-weight="800" fill="#141419">Health Summary</text>
+    <text x="165" y="64" text-anchor="middle" class="font" font-size="11" font-weight="600" fill="#8E8E9B">December 2026</text>
+
+    <!-- Filter pills -->
+    <rect x="22" y="84" width="42" height="24" rx="12" fill="#DCDCE5"/>
+    <rect x="70" y="84" width="54" height="24" rx="12" fill="#FFC2DC"/>
+    <rect x="130" y="84" width="60" height="24" rx="12" fill="#F5F4F9"/>
+    <rect x="196" y="84" width="50" height="24" rx="12" fill="#F5F4F9"/>
+    <rect x="252" y="84" width="58" height="24" rx="12" fill="#F5F4F9"/>
+
+    <!-- Colorful mini calendar grid -->
+    <g transform="translate(22, 124)">
+      <rect x="0" y="0" width="36" height="36" rx="10" fill="#F5F4F9"/>
+      <rect x="42" y="0" width="36" height="36" rx="10" fill="#B8F2B6"/>
+      <rect x="84" y="0" width="36" height="36" rx="10" fill="#F5F4F9"/>
+      <rect x="126" y="0" width="36" height="36" rx="10" fill="#FFF0A6"/>
+      <rect x="168" y="0" width="36" height="36" rx="10" fill="#DEC4FF"/>
+      <rect x="210" y="0" width="36" height="36" rx="10" fill="#F5F4F9"/>
+      <rect x="252" y="0" width="36" height="36" rx="10" fill="#B8E0FF"/>
+
+      <rect x="0" y="42" width="36" height="36" rx="10" fill="#FFC2DC"/>
+      <rect x="42" y="42" width="36" height="36" rx="10" fill="#F5F4F9"/>
+      <rect x="84" y="42" width="36" height="36" rx="10" fill="#FFBE98"/>
+      <rect x="126" y="42" width="36" height="36" rx="10" fill="#B8F2B6"/>
+      <rect x="168" y="42" width="36" height="36" rx="10" fill="#F5F4F9"/>
+      <rect x="210" y="42" width="36" height="36" rx="10" fill="#DEC4FF"/>
+      <rect x="252" y="42" width="36" height="36" rx="10" fill="#FFF0A6"/>
+
+      <rect x="0" y="84" width="36" height="36" rx="10" fill="#F5F4F9"/>
+      <rect x="42" y="84" width="36" height="36" rx="10" fill="#B8E0FF"/>
+      <rect x="84" y="84" width="36" height="36" rx="10" fill="#F5F4F9"/>
+      <rect x="126" y="84" width="36" height="36" rx="10" fill="#FFC2DC"/>
+      <rect x="168" y="84" width="36" height="36" rx="10" fill="#B8F2B6"/>
+      <rect x="210" y="84" width="36" height="36" rx="10" fill="#F5F4F9"/>
+      <rect x="252" y="84" width="36" height="36" rx="10" fill="#FFBE98"/>
+    </g>
+
+    <!-- Weight Status Banner with Sitting Gray Puppy -->
+    <g transform="translate(22, 266)">
+      <rect x="0" y="0" width="286" height="122" rx="24" fill="#F5F4F9"/>
+      <text x="18" y="34" class="font" font-size="11" font-weight="700" fill="#8E8E9B">Weight Status</text>
+      <text x="18" y="70" class="font" font-size="30" font-weight="800" fill="#141419">6.2 kg</text>
+      <text x="18" y="96" class="font" font-size="12" font-weight="600" fill="#636372">Steady &amp; healthy!</text>
+
+      <!-- Sitting gray pup on yellow scale -->
+      <g transform="translate(178, 12)">
+        <rect x="16" y="84" width="76" height="11" rx="5.5" fill="#FFF0A6"/>
+        <path d="M74 66q15-6 17-19" fill="none" stroke="#ADADB9" stroke-width="8" stroke-linecap="round"/>
+        <ellipse cx="54" cy="68" rx="24" ry="19" fill="#C8C8D2"/>
+        <ellipse cx="54" cy="70" rx="13" ry="11" fill="#E3E3EA"/>
+        <ellipse cx="42" cy="83" rx="7" ry="4.5" fill="#ADADB9"/>
+        <ellipse cx="66" cy="83" rx="7" ry="4.5" fill="#ADADB9"/>
+        <ellipse cx="30" cy="30" rx="10" ry="18" transform="rotate(20 30 30)" fill="#ADADB9"/>
+        <ellipse cx="78" cy="30" rx="10" ry="18" transform="rotate(-20 78 30)" fill="#ADADB9"/>
+        <rect x="28" y="12" width="52" height="46" rx="22" fill="#C8C8D2"/>
+        <ellipse cx="44" cy="31" rx="5.6" ry="6.8" fill="#FFFFFF"/>
+        <ellipse cx="64" cy="31" rx="5.6" ry="6.8" fill="#FFFFFF"/>
+        <circle cx="44.8" cy="32" r="2.8" fill="#111111"/>
+        <circle cx="63.2" cy="32" r="2.8" fill="#111111"/>
+        <ellipse cx="37" cy="40" rx="3.8" ry="2.2" fill="#FFC2DC"/>
+        <ellipse cx="71" cy="40" rx="3.8" ry="2.2" fill="#FFC2DC"/>
+        <ellipse cx="54" cy="40.5" rx="4.4" ry="3" fill="#111111"/>
+        <path d="M48 46.5q3 3.8 6 0.4q3 3.4 6-0.4" fill="none" stroke="#111111" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- 2x2 KPI tiles -->
+    <g transform="translate(22, 404)">
+      <rect x="0" y="0" width="138" height="72" rx="18" fill="#F5F4F9"/>
+      <text x="16" y="26" class="font" font-size="11" font-weight="600" fill="#8E8E9B">Records</text>
+      <text x="16" y="54" class="font" font-size="22" font-weight="800" fill="#141419">12</text>
+
+      <rect x="148" y="0" width="138" height="72" rx="18" fill="#F5F4F9"/>
+      <text x="164" y="26" class="font" font-size="11" font-weight="600" fill="#8E8E9B">Reminders</text>
+      <text x="164" y="54" class="font" font-size="22" font-weight="800" fill="#141419">4</text>
+
+      <rect x="0" y="82" width="138" height="72" rx="18" fill="#F5F4F9"/>
+      <text x="16" y="108" class="font" font-size="11" font-weight="600" fill="#8E8E9B">This Month</text>
+      <text x="16" y="136" class="font" font-size="22" font-weight="800" fill="#141419">$2,450</text>
+
+      <rect x="148" y="82" width="138" height="72" rx="18" fill="#F5F4F9"/>
+      <text x="164" y="108" class="font" font-size="11" font-weight="600" fill="#8E8E9B">Routine Today</text>
+      <text x="164" y="136" class="font" font-size="22" font-weight="800" fill="#141419">5 / 7</text>
+    </g>
+
+    <!-- Bottom floating white dock -->
+    <rect x="20" y="582" width="290" height="48" rx="24" fill="#FFFFFF" stroke="#ECEBF2" stroke-width="1.5"/>
+    <circle cx="70" cy="606" r="6" fill="#C8C8D4"/>
+    <circle cx="118" cy="606" r="6" fill="#C8C8D4"/>
+    <rect x="144" y="591" width="44" height="30" rx="15" fill="#F3F2F8"/>
+    <circle cx="166" cy="606" r="6" fill="#141419"/>
+    <circle cx="214" cy="606" r="6" fill="#C8C8D4"/>
+    <circle cx="262" cy="606" r="6" fill="#C8C8D4"/>
+  </g>
+
+  <!-- Front Phone: Home Dashboard -->
+  <g transform="translate(808, 102) rotate(-4)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="352" height="694" rx="48" fill="#FFFFFF"/>
+
+    <!-- Top bar -->
+    <circle cx="42" cy="46" r="18" fill="#F5F4F9"/>
+    <text x="42" y="51" text-anchor="middle" class="font" font-size="14" font-weight="800" fill="#141419">M</text>
+    <text x="70" y="42" class="font" font-size="10.5" font-weight="600" fill="#8E8E9B">Welcome back</text>
+    <text x="70" y="58" class="font" font-size="14" font-weight="800" fill="#141419">Melody</text>
+
+    <rect x="242" y="30" width="84" height="32" rx="16" fill="#F5F4F9"/>
+    <rect x="246" y="34" width="36" height="24" rx="12" fill="#FFFFFF"/>
+    <text x="264" y="50" text-anchor="middle" class="font" font-size="10.5" font-weight="800" fill="#141419">EN</text>
+    <text x="303" y="50" text-anchor="middle" class="font" font-size="10.5" font-weight="700" fill="#6E6E7C">繁中</text>
+
+    <!-- Pet Switcher Pills -->
+    <rect x="24" y="80" width="74" height="30" rx="15" fill="#FFF0A6"/>
+    <text x="61" y="100" text-anchor="middle" class="font" font-size="12" font-weight="800" fill="#141419">Melody</text>
+    <rect x="106" y="80" width="66" height="30" rx="15" fill="#F5F4F9"/>
+    <text x="139" y="100" text-anchor="middle" class="font" font-size="12" font-weight="700" fill="#5A5A68">Mango</text>
+    <rect x="180" y="80" width="70" height="30" rx="15" fill="#F5F4F9"/>
+    <text x="215" y="100" text-anchor="middle" class="font" font-size="12" font-weight="700" fill="#5A5A68">Pomelo</text>
+    <rect x="258" y="80" width="68" height="30" rx="15" fill="#FFFFFF" stroke="#D6D5E0" stroke-width="1.5"/>
+    <text x="292" y="100" text-anchor="middle" class="font" font-size="12" font-weight="700" fill="#141419">+ Add</text>
+
+    <!-- Greeting -->
+    <text x="24" y="140" class="font" font-size="11.5" font-weight="600" fill="#8E8E9B">Dec 30, 2026</text>
+    <text x="24" y="172" class="font" font-size="25" font-weight="800" fill="#141419" letter-spacing="-0.6">How is Melody</text>
+    <text x="24" y="202" class="font" font-size="25" font-weight="800" fill="#141419" letter-spacing="-0.6">feeling today?</text>
+
+    <!-- 6 Cute Mascots Row -->
+    <g transform="translate(26, 224)">
+      <!-- 1 Happy Green Circle -->
+      <g transform="translate(22, 22)">
+        <circle r="21" fill="#B8F2B6"/>
+        <path d="M-9-2q3.5-4.5 7 0M2-2q3.5-4.5 7 0" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M-8 6q8 7 16 0" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+      <!-- 2 Hyper Peach Square -->
+      <g transform="translate(72, 22) rotate(7)">
+        <rect x="-19" y="-19" width="38" height="38" rx="13" fill="#FFBE98"/>
+        <ellipse cx="-6" cy="0" rx="4.2" ry="5" fill="#fff"/>
+        <ellipse cx="6" cy="0" rx="4.2" ry="5" fill="#fff"/>
+        <circle cx="-5.5" cy="1" r="2.2" fill="#111"/>
+        <circle cx="5.5" cy="1" r="2.2" fill="#111"/>
+        <path d="M-11-8l7 3M11-8l-7 3" stroke="#111" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M-6 11q6-4.5 12 0" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <!-- 3 Surprised Lavender Circle -->
+      <g transform="translate(124, 22)">
+        <circle r="21" fill="#DEC4FF"/>
+        <ellipse cx="-5.5" cy="-3" rx="4.2" ry="5.2" fill="#fff"/>
+        <ellipse cx="5.5" cy="-4" rx="4.2" ry="5.2" fill="#fff"/>
+        <circle cx="-6" cy="-1.5" r="2.1" fill="#111"/>
+        <circle cx="5" cy="-2.5" r="2.1" fill="#111"/>
+        <ellipse cx="0" cy="8.5" rx="3.4" ry="4" fill="#111"/>
+      </g>
+      <!-- 4 Playful Yellow Square -->
+      <g transform="translate(176, 22) rotate(5)">
+        <rect x="-19" y="-19" width="38" height="38" rx="13" fill="#FFF0A6"/>
+        <path d="M-9-2l3.2-4.5 3.2 4.5M2.6-2l3.2-4.5 3.2 4.5" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-8 6q8 7 16 0" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+      <!-- 5 Bored Blue Circle -->
+      <g transform="translate(228, 22)">
+        <circle r="21" fill="#B8E0FF"/>
+        <ellipse cx="-5.5" cy="-2" rx="4.2" ry="5.2" fill="#fff"/>
+        <ellipse cx="5.5" cy="-2" rx="4.2" ry="5.2" fill="#fff"/>
+        <circle cx="-6.5" cy="-0.5" r="2.1" fill="#111"/>
+        <circle cx="4.5" cy="-0.5" r="2.1" fill="#111"/>
+        <path d="M-6 9l11-1" stroke="#111" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+      <!-- 6 Sweet Pink Square -->
+      <g transform="translate(278, 22) rotate(-6)">
+        <rect x="-19" y="-19" width="38" height="38" rx="13" fill="#FFC2DC"/>
+        <ellipse cx="-5.5" cy="-2" rx="4.2" ry="5.2" fill="#fff"/>
+        <ellipse cx="5.5" cy="-3" rx="4.2" ry="5.2" fill="#fff"/>
+        <circle cx="-5" cy="-0.5" r="2.1" fill="#111"/>
+        <circle cx="6" cy="-1.5" r="2.1" fill="#111"/>
+        <path d="M-5 8q5 4.5 10 0" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- 2-Col Bento Stats -->
+    <g transform="translate(24, 294)">
+      <!-- Peach Daily Water -->
+      <rect x="0" y="0" width="146" height="162" rx="26" fill="#FFBE98"/>
+      <text x="16" y="30" class="font" font-size="12" font-weight="800" fill="#141419">Daily Water</text>
+      <rect x="18" y="68" width="12" height="36" rx="6" fill="#DE8654" opacity="0.72"/>
+      <rect x="36" y="48" width="12" height="56" rx="6" fill="#DE8654"/>
+      <rect x="54" y="60" width="12" height="44" rx="6" fill="#DE8654" opacity="0.72"/>
+      <rect x="72" y="40" width="12" height="64" rx="6" fill="#DE8654"/>
+      <rect x="90" y="54" width="12" height="50" rx="6" fill="#DE8654" opacity="0.72"/>
+      <rect x="108" y="46" width="12" height="58" rx="6" fill="#DE8654"/>
+      <text x="16" y="132" class="font" font-size="22" font-weight="800" fill="#141419">300–360</text>
+      <text x="16" y="149" class="font" font-size="11" font-weight="600" fill="#5E3A25">ml / day</text>
+
+      <!-- Lavender Daily Calories -->
+      <rect x="158" y="0" width="146" height="162" rx="26" fill="#DEC4FF"/>
+      <text x="174" y="30" class="font" font-size="12" font-weight="800" fill="#141419">Daily Calories</text>
+      <rect x="176" y="84" width="14" height="20" rx="7" fill="#9D7AD6" opacity="0.45"/>
+      <rect x="196" y="74" width="14" height="30" rx="7" fill="#9D7AD6" opacity="0.6"/>
+      <rect x="216" y="64" width="14" height="40" rx="7" fill="#9D7AD6" opacity="0.75"/>
+      <rect x="236" y="52" width="14" height="52" rx="7" fill="#9D7AD6"/>
+      <rect x="256" y="42" width="14" height="62" rx="7" fill="#9D7AD6"/>
+      <text x="174" y="132" class="font" font-size="22" font-weight="800" fill="#141419">430</text>
+      <text x="174" y="149" class="font" font-size="11" font-weight="600" fill="#46336B">kcal / day</text>
+    </g>
+
+    <!-- Sky Blue Mood Quiz Card -->
+    <g transform="translate(24, 472)">
+      <rect x="0" y="0" width="304" height="132" rx="26" fill="#B8E0FF"/>
+      <text x="18" y="30" class="font" font-size="13.5" font-weight="800" fill="#141419">★  Doggy Mood Quiz</text>
+      <rect x="226" y="14" width="60" height="22" rx="11" fill="#FFFFFF" opacity="0.7"/>
+      <text x="256" y="29" text-anchor="middle" class="font" font-size="10.5" font-weight="800" fill="#1B3B66">0 – 100</text>
+      <rect x="18" y="46" width="268" height="32" rx="14" fill="#FFFFFF" opacity="0.88"/>
+      <text x="152" y="67" text-anchor="middle" class="font" font-size="14" font-weight="800" fill="#141419">88</text>
+      <rect x="18" y="88" width="129" height="30" rx="13" fill="#FFFFFF"/>
+      <text x="82.5" y="108" text-anchor="middle" class="font" font-size="12" font-weight="800" fill="#141419">Check Mood</text>
+      <rect x="157" y="88" width="129" height="30" rx="13" fill="#FFF0A6"/>
+      <text x="221.5" y="108" text-anchor="middle" class="font" font-size="12" font-weight="800" fill="#141419">Random</text>
+    </g>
+
+    <!-- Light Frosted Bottom Dock -->
+    <rect x="20" y="622" width="312" height="52" rx="26" fill="#FFFFFF" stroke="#ECEBF2" stroke-width="1.5"/>
+    <rect x="30" y="630" width="56" height="36" rx="18" fill="#F3F2F8"/>
+    <circle cx="58" cy="648" r="6.5" fill="#141419"/>
+    <circle cx="118" cy="648" r="6.5" fill="#C8C8D4"/>
+    <circle cx="176" cy="648" r="6.5" fill="#C8C8D4"/>
+    <circle cx="234" cy="648" r="6.5" fill="#C8C8D4"/>
+    <circle cx="292" cy="648" r="6.5" fill="#C8C8D4"/>
+  </g>
+
+  <!-- Floating Cute Accent Mascots -->
+  <g transform="translate(756, 174) rotate(-14)" filter="url(#softShadow)">
+    <circle r="34" fill="#B8F2B6"/>
+    <path d="M-15-4q6-7 12 0M3-4q6-7 12 0" fill="none" stroke="#111" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M-13 9q13 11 26 0" fill="none" stroke="#111" stroke-width="3.6" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(1480, 260) rotate(12)" filter="url(#softShadow)">
+    <rect x="-28" y="-28" width="56" height="56" rx="19" fill="#FFC2DC"/>
+    <ellipse cx="-8" cy="-3" rx="6" ry="7.4" fill="#fff"/>
+    <ellipse cx="8" cy="-4.5" rx="6" ry="7.4" fill="#fff"/>
+    <circle cx="-7.2" cy="-1" r="3" fill="#111"/>
+    <circle cx="8.8" cy="-2.5" r="3" fill="#111"/>
+    <path d="M-7 12q7 6 14 0" fill="none" stroke="#111" stroke-width="3.4" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(720, 742) rotate(10)" filter="url(#softShadow)">
+    <rect x="-26" y="-26" width="52" height="52" rx="17" fill="#FFF0A6"/>
+    <path d="M-12-2l4.5-6 4.5 6M3-2l4.5-6 4.5 6" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-11 9q11 9 22 0" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+</svg>
